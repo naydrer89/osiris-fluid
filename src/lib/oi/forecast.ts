@@ -6,7 +6,7 @@
 import type { Estimate, Frame, Report, RoundStat, WorldPoint } from './types';
 
 /** Outcome colours for a choice question: OI's violet and magenta first, then hues that stay distinct beside them. */
-export const OUTCOME_COLORS = ['#B388FF', '#FF5CCB', '#6E8BFF', '#6FE3C1', '#FFB86B', '#E3DDF2'];
+export const OUTCOME_COLORS = ['#9D94C9', '#C98BA8', '#6E8BFF', '#6FE3C1', '#FFB86B', '#E3DDF2'];
 
 export const outcomeColor = (i: number) => OUTCOME_COLORS[((i % OUTCOME_COLORS.length) + OUTCOME_COLORS.length) % OUTCOME_COLORS.length];
 

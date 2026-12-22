@@ -107,7 +107,7 @@ export default function OiPanel(props: OiPanelProps) {
   const reset = () => { oi.clear(); onSelect(null); setShowHistory(false); setTab(null); };
 
   const errorBox = oi.error ? (
-    <div role="alert" className="mx-4 mt-3 rounded-md pl-3 pr-2 py-2 text-[11.5px] leading-snug flex items-start gap-2 border-l-2" style={{ color: T.text, background: 'rgba(255,61,61,0.06)', borderColor: T.red }}>
+    <div role="alert" className="mx-4 mt-3 rounded-md pl-3 pr-2 py-2 text-[11.5px] leading-snug flex items-start gap-2 border-l-2" style={{ color: T.text, background: 'rgba(224, 96, 79,0.06)', borderColor: T.red }}>
       <span className="flex-1">{oi.error}</span>
       <button onClick={() => oi.setError('')} className="text-[var(--text-secondary)] hover:text-[var(--text-heading)]" aria-label="Dismiss"><X className="w-3.5 h-3.5" /></button>
     </div>

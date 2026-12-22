@@ -65,7 +65,7 @@ const formatChange = (change: number | undefined) => {
   if (change === undefined) return null;
   const isUp = change >= 0;
   return (
-    <span className={`text-[9px] ${isUp ? 'text-[#00E676]' : 'text-[#FF3D57]'}`}>
+    <span className={`text-[9px] ${isUp ? 'text-[#7FA873]' : 'text-[#FF3D57]'}`}>
       {isUp ? '▲' : '▼'}{Math.abs(change).toFixed(1)}%
     </span>
   );
@@ -218,8 +218,8 @@ export default function GlobalStatusBar({ revealed = true }: { revealed?: boolea
 
           {/* Status indicator */}
           <div className="h-full px-3 flex items-center gap-1.5">
-            <div className="w-1.5 h-1.5 rounded-full bg-[#00E676] animate-pulse" />
-            <span className="text-[#00E676]/70 text-[9px] tracking-[0.2em]">ONLINE</span>
+            <div className="w-1.5 h-1.5 rounded-full bg-[#7FA873] animate-pulse" />
+            <span className="text-[#7FA873]/70 text-[9px] tracking-[0.2em]">ONLINE</span>
           </div>
         </div>
       </div>

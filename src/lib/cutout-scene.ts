@@ -33,8 +33,8 @@ export interface CutoutScene {
 /** What is under the pointer: the ground, and the water on it in the current water mode. */
 export interface Hover { lng: number; lat: number; z: number; water: number | null }
 
-const GOLD = '#D4AF37';
-const COLOR = { cctv: '#00E676', net: '#FF3B6B' } as const;
+const GOLD = '#D9B382';
+const COLOR = { cctv: '#7FA873', net: '#FF3B6B' } as const;
 
 const ICON = {
   cctv: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>',

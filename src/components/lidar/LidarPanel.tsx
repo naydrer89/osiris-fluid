@@ -21,13 +21,13 @@ import { ELEVATION_RAMP } from '@/lib/lidar/grid';
  * relief across the whole map sits below them.
  */
 
-const GOLD = '#D4AF37';
+const GOLD = '#D9B382';
 const label = 'text-[9px] font-mono tracking-[0.2em] uppercase text-[var(--text-muted)]';
 const box = 'rounded-lg border border-white/[0.06] bg-white/[0.02] p-2.5';
 const btn = 'flex items-center justify-center gap-1.5 rounded-md border px-2 py-1.5 text-[10px] font-mono font-bold tracking-widest uppercase transition-colors disabled:opacity-40';
-const goldBtn = `${btn} border-[#D4AF37]/40 bg-[#D4AF37]/10 text-[#D4AF37] hover:bg-[#D4AF37]/20`;
+const goldBtn = `${btn} border-[#D9B382]/40 bg-[#D9B382]/10 text-[#D9B382] hover:bg-[#D9B382]/20`;
 const quietBtn = `${btn} border-white/10 bg-white/[0.03] text-white/70 hover:bg-white/[0.07] hover:text-white`;
-const input = 'w-full rounded-md border border-white/10 bg-black/60 px-2 py-1.5 text-[11px] font-mono text-white tabular-nums focus:border-[#D4AF37]/50 focus:outline-none';
+const input = 'w-full rounded-md border border-white/10 bg-black/60 px-2 py-1.5 text-[11px] font-mono text-white tabular-nums focus:border-[#D9B382]/50 focus:outline-none';
 
 const gradient = (stops: typeof ELEVATION_RAMP) => `linear-gradient(to right, ${stops.map(([t, r, g, b]) => `rgb(${r},${g},${b}) ${t * 100}%`).join(', ')})`;
 const fmt = (v: number, d = 0) => v.toLocaleString(undefined, { minimumFractionDigits: d, maximumFractionDigits: d });
@@ -91,22 +91,22 @@ export default function LidarPanel({ mapBounds, onSatellite, onFlyTo }: {
               onClick={() => toggleTool(t.id)}
               aria-pressed={on}
               data-tool={t.id}
-              className={`flex items-center gap-2.5 rounded-lg border px-2.5 py-2 text-left transition-colors ${on ? 'border-[#D4AF37]/60 bg-[#D4AF37]/15' : 'border-white/10 bg-white/[0.03] hover:border-white/20 hover:bg-white/[0.06]'}`}
+              className={`flex items-center gap-2.5 rounded-lg border px-2.5 py-2 text-left transition-colors ${on ? 'border-[#D9B382]/60 bg-[#D9B382]/15' : 'border-white/10 bg-white/[0.03] hover:border-white/20 hover:bg-white/[0.06]'}`}
             >
-              <span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-md border ${on ? 'border-[#D4AF37]/60 bg-[#D4AF37]/20 text-[#D4AF37]' : 'border-white/10 bg-black/40 text-white/75'}`}>
+              <span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-md border ${on ? 'border-[#D9B382]/60 bg-[#D9B382]/20 text-[#D9B382]' : 'border-white/10 bg-black/40 text-white/75'}`}>
                 <t.Icon className="h-3.5 w-3.5" />
               </span>
               <span className="min-w-0 flex-1">
-                <span className={`block text-[11px] font-mono font-bold uppercase tracking-[0.18em] ${on ? 'text-[#D4AF37]' : 'text-white/90'}`}>{t.name}</span>
+                <span className={`block text-[11px] font-mono font-bold uppercase tracking-[0.18em] ${on ? 'text-[#D9B382]' : 'text-white/90'}`}>{t.name}</span>
                 <span className="block text-[10px] font-mono leading-snug text-white/45">{t.blurb}</span>
               </span>
               {on && <span className="shrink-0 text-[9px] font-mono uppercase tracking-widest text-white/50">Cancel</span>}
             </button>
           );
         })}
-        {tool && <p className="px-1 text-[10px] font-mono leading-relaxed text-[#D4AF37]/90">{tool.hint}</p>}
+        {tool && <p className="px-1 text-[10px] font-mono leading-relaxed text-[#D9B382]/90">{tool.hint}</p>}
         {idle && onFlyTo && (
-          <button onClick={tryExample} className="flex items-center gap-1.5 self-start px-1 text-[10px] font-mono text-white/55 hover:text-[#D4AF37]">
+          <button onClick={tryExample} className="flex items-center gap-1.5 self-start px-1 text-[10px] font-mono text-white/55 hover:text-[#D9B382]">
             <MapPin className="h-3 w-3" />New here? Try it on an example field
           </button>
         )}
@@ -160,7 +160,7 @@ function ReliefSection() {
               aria-checked={sel}
               data-mode={c.id}
               onClick={() => (c.id === 'off' ? setRelief({ opacity: 0 }) : setRelief({ mode: c.id, opacity: s.relief.opacity || 0.75 }))}
-              className={`rounded-md border px-2 py-1 text-[9.5px] font-mono font-bold uppercase tracking-wider transition-colors ${sel ? 'border-[#D4AF37]/60 bg-[#D4AF37]/20 text-[#D4AF37]' : 'border-white/10 bg-black/30 text-white/60 hover:border-white/25 hover:text-white'}`}
+              className={`rounded-md border px-2 py-1 text-[9.5px] font-mono font-bold uppercase tracking-wider transition-colors ${sel ? 'border-[#D9B382]/60 bg-[#D9B382]/20 text-[#D9B382]' : 'border-white/10 bg-black/30 text-white/60 hover:border-white/25 hover:text-white'}`}
             >
               {c.label}
             </button>
@@ -260,7 +260,7 @@ function CursorReadout() {
   if (!c) return null;
   return (
     <div className="mt-2 flex items-center gap-1.5 border-t border-white/[0.06] pt-2 text-[10px] font-mono tabular-nums text-white/80">
-      <Crosshair className="h-3 w-3 text-[#D4AF37]" />
+      <Crosshair className="h-3 w-3 text-[#D9B382]" />
       <span className="font-bold text-white">{ft(c.m).toFixed(2)} ft</span>
       <span className="text-[var(--text-muted)]">({c.m.toFixed(2)} m)</span>
     </div>
@@ -311,12 +311,12 @@ function ProfileCard({ p }: { p: ProfileState }) {
       {p.status === 'ready' && geom && (
         <>
           <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} className="mt-2 w-full cursor-crosshair rounded bg-black/40" onMouseMove={onMove} onMouseLeave={() => setProfileHover(null)}>
-            <path d={geom.area} fill="rgba(0,229,255,0.12)" />
-            <path d={geom.line} fill="none" stroke="#00E5FF" strokeWidth={1.4} />
+            <path d={geom.area} fill="rgba(132, 164, 170,0.12)" />
+            <path d={geom.line} fill="none" stroke="#84A4AA" strokeWidth={1.4} />
             {hover && hover.z !== null && (
               <>
                 <line x1={geom.X(hover.distM)} x2={geom.X(hover.distM)} y1={0} y2={H} stroke="rgba(255,255,255,0.35)" strokeWidth={0.8} />
-                <circle cx={geom.X(hover.distM)} cy={geom.Y(hover.z)} r={3} fill="#00E5FF" stroke="#000" />
+                <circle cx={geom.X(hover.distM)} cy={geom.Y(hover.z)} r={3} fill="#84A4AA" stroke="#000" />
               </>
             )}
           </svg>
@@ -349,7 +349,7 @@ function Stat({ k, v, color }: { k: string; v: string; color?: string }) {
 }
 
 function Busy({ text }: { text: string }) {
-  return <div className="mt-2 flex items-center gap-2 text-[10px] font-mono text-[#D4AF37]"><Loader2 className="h-3 w-3 animate-spin" />{text}</div>;
+  return <div className="mt-2 flex items-center gap-2 text-[10px] font-mono text-[#D9B382]"><Loader2 className="h-3 w-3 animate-spin" />{text}</div>;
 }
 
 function Failed({ text, onRetry }: { text: string; onRetry?: () => void }) {
@@ -357,7 +357,7 @@ function Failed({ text, onRetry }: { text: string; onRetry?: () => void }) {
     <div className="mt-2 flex items-start gap-2">
       <p className="flex-1 text-[10px] font-mono leading-relaxed text-red-400">{text}</p>
       {onRetry && (
-        <button onClick={onRetry} className={`${btn} shrink-0 border-white/15 text-white/80 hover:border-[#D4AF37]/50 hover:text-[#D4AF37]`}>
+        <button onClick={onRetry} className={`${btn} shrink-0 border-white/15 text-white/80 hover:border-[#D9B382]/50 hover:text-[#D9B382]`}>
           <RotateCw className="h-3 w-3" />Try again
         </button>
       )}
@@ -379,7 +379,7 @@ function FieldCard({ f, drawing }: { f: FieldState; drawing: string | null }) {
         <div className="mt-2">
           <Busy text={`Downloading lidar… ${f.progress[0]}/${f.progress[1]}`} />
           <div className="mt-1.5 h-1 overflow-hidden rounded-full bg-white/10">
-            <div className="h-full bg-[#D4AF37] transition-all" style={{ width: `${(f.progress[0] / Math.max(1, f.progress[1])) * 100}%` }} />
+            <div className="h-full bg-[#D9B382] transition-all" style={{ width: `${(f.progress[0] / Math.max(1, f.progress[1])) * 100}%` }} />
           </div>
         </div>
       )}
@@ -403,7 +403,7 @@ function FieldCard({ f, drawing }: { f: FieldState; drawing: string | null }) {
               <button
                 key={m}
                 onClick={() => setFieldMode(m)}
-                className={`rounded-md py-1.5 text-[9px] font-mono font-bold uppercase tracking-widest transition-colors ${f.mode === m ? 'bg-[#D4AF37]/20 text-[#D4AF37]' : 'text-white/55 hover:text-white'}`}
+                className={`rounded-md py-1.5 text-[9px] font-mono font-bold uppercase tracking-widest transition-colors ${f.mode === m ? 'bg-[#D9B382]/20 text-[#D9B382]' : 'text-white/55 hover:text-white'}`}
               >
                 {m === 'elevation' ? 'Elevation' : m === 'drainage' ? 'Drainage' : 'Cut / Fill'}
               </button>
@@ -526,7 +526,7 @@ function CutFillView({ f, drawing }: { f: FieldState; drawing: string | null }) 
               {cf.sections.map((s, k) => {
                 const ac = acres(s.section.areaM2);
                 return (
-                  <tr key={k} onClick={() => selectSection(k)} className={`cursor-pointer ${k === cf.selected ? 'bg-[#D4AF37]/15 text-[#F1D77A]' : 'text-white/80 hover:bg-white/[0.05]'}`}>
+                  <tr key={k} onClick={() => selectSection(k)} className={`cursor-pointer ${k === cf.selected ? 'bg-[#D9B382]/15 text-[#F1D77A]' : 'text-white/80 hover:bg-white/[0.05]'}`}>
                     <td className="px-1.5 py-1 font-bold">S{k + 1}</td>
                     <td className="px-1 text-right">{ac.toFixed(1)}</td>
                     <td className="px-1 text-right">{fmt(yd3(s.result.cutM3))}</td>

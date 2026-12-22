@@ -13,37 +13,37 @@ export const maxDuration = 60;
 
 // Mission classification by NORAD name keywords
 const MISSION_CLASSIFY: Record<string, { mission: string; color: string }> = {
-  'USA': { mission: 'Military Recon', color: '#FF3D3D' },
-  'NROL': { mission: 'NRO Classified', color: '#FF3D3D' },
-  'LACROSSE': { mission: 'SAR Imaging', color: '#00E5FF' },
+  'USA': { mission: 'Military Recon', color: '#E0604F' },
+  'NROL': { mission: 'NRO Classified', color: '#E0604F' },
+  'LACROSSE': { mission: 'SAR Imaging', color: '#84A4AA' },
   'MENTOR': { mission: 'SIGINT', color: '#FFFFFF' },
   'ORION': { mission: 'SIGINT', color: '#FFFFFF' },
   'TRUMPET': { mission: 'SIGINT', color: '#FFFFFF' },
-  'GPS': { mission: 'Navigation', color: '#448AFF' },
-  'NAVSTAR': { mission: 'Navigation', color: '#448AFF' },
-  'GLONASS': { mission: 'Navigation', color: '#448AFF' },
-  'GALILEO': { mission: 'Navigation', color: '#448AFF' },
-  'BEIDOU': { mission: 'Navigation', color: '#448AFF' },
+  'GPS': { mission: 'Navigation', color: '#7C9CC4' },
+  'NAVSTAR': { mission: 'Navigation', color: '#7C9CC4' },
+  'GLONASS': { mission: 'Navigation', color: '#7C9CC4' },
+  'GALILEO': { mission: 'Navigation', color: '#7C9CC4' },
+  'BEIDOU': { mission: 'Navigation', color: '#7C9CC4' },
   'SBIRS': { mission: 'Early Warning', color: '#FF00FF' },
   'DSP': { mission: 'Early Warning', color: '#FF00FF' },
-  'STARLINK': { mission: 'Commercial Comms', color: '#00E676' },
-  'ONEWEB': { mission: 'Commercial Comms', color: '#00E676' },
-  'PLANET': { mission: 'Earth Imaging', color: '#00E676' },
-  'WORLDVIEW': { mission: 'Commercial Imaging', color: '#00E676' },
-  'ISS': { mission: 'Space Station', color: '#FFD700' },
-  'TIANGONG': { mission: 'Space Station', color: '#FFD700' },
+  'STARLINK': { mission: 'Commercial Comms', color: '#7FA873' },
+  'ONEWEB': { mission: 'Commercial Comms', color: '#7FA873' },
+  'PLANET': { mission: 'Earth Imaging', color: '#7FA873' },
+  'WORLDVIEW': { mission: 'Commercial Imaging', color: '#7FA873' },
+  'ISS': { mission: 'Space Station', color: '#D9B382' },
+  'TIANGONG': { mission: 'Space Station', color: '#D9B382' },
   'COSMOS': { mission: 'Russian Military', color: '#FF6B6B' },
   'YAOGAN': { mission: 'Chinese Recon', color: '#FF6B6B' },
   'FENGYUN': { mission: 'Weather', color: '#87CEEB' },
   'GOES': { mission: 'Weather', color: '#87CEEB' },
   'NOAA': { mission: 'Weather', color: '#87CEEB' },
   'METEOSAT': { mission: 'Weather', color: '#87CEEB' },
-  'LANDSAT': { mission: 'Earth Observation', color: '#90EE90' },
-  'SENTINEL': { mission: 'Earth Observation', color: '#90EE90' },
-  'TERRA': { mission: 'Earth Science', color: '#90EE90' },
-  'AQUA': { mission: 'Earth Science', color: '#90EE90' },
-  'HUBBLE': { mission: 'Space Telescope', color: '#FFD700' },
-  'JAMES WEBB': { mission: 'Space Telescope', color: '#FFD700' },
+  'LANDSAT': { mission: 'Earth Observation', color: '#A9C48F' },
+  'SENTINEL': { mission: 'Earth Observation', color: '#A9C48F' },
+  'TERRA': { mission: 'Earth Science', color: '#A9C48F' },
+  'AQUA': { mission: 'Earth Science', color: '#A9C48F' },
+  'HUBBLE': { mission: 'Space Telescope', color: '#D9B382' },
+  'JAMES WEBB': { mission: 'Space Telescope', color: '#D9B382' },
 };
 
 function classifySatellite(name: string): { mission: string; color: string } {
@@ -51,7 +51,7 @@ function classifySatellite(name: string): { mission: string; color: string } {
   for (const [keyword, info] of Object.entries(MISSION_CLASSIFY)) {
     if (upper.includes(keyword)) return info;
   }
-  return { mission: 'Unknown', color: '#00E5FF' };
+  return { mission: 'Unknown', color: '#84A4AA' };
 }
 
 /**

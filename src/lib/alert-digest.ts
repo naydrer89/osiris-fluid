@@ -28,9 +28,9 @@ export type AlertKind = 'rocket' | 'event' | 'news';
 
 /** How each kind is marked, on the map and in the feed. */
 export const ALERT_KINDS: Record<AlertKind, { label: string; color: string }> = {
-  rocket: { label: 'ROCKET', color: '#FF3D3D' },
-  event: { label: 'EVENT', color: '#FF9500' },
-  news: { label: 'NEWS', color: '#00E5FF' },
+  rocket: { label: 'ROCKET', color: '#E0604F' },
+  event: { label: 'EVENT', color: '#D99A4E' },
+  news: { label: 'NEWS', color: '#84A4AA' },
 };
 
 export interface DigestReport {

@@ -118,7 +118,7 @@ describe('persistence', () => {
     }]);
     const [s] = deserializeShapes(raw);
     expect(s.areaKm2).toBe(0);
-    expect(s.color).toBe('#00E5FF');
+    expect(s.color).toBe('#84A4AA');
     expect(Number.isFinite(s.createdAt)).toBe(true);
   });
 });

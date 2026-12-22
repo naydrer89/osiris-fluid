@@ -61,21 +61,21 @@ export const MAP_VARS: Record<MapPaletteKey, string> = {
  * suite pins the two copies together.
  */
 export const MAP_DEFAULTS: MapPalette = {
-  cctv: '#00e676',
-  satComms: '#00e676',
-  satMilitary: '#ff3d3d',
-  satNavigation: '#448aff',
-  satEarth: '#90ee90',
-  satScience: '#ffd700',
-  satOther: '#00e5ff',
-  flightCivil: '#00e5ff',
-  flightPrivate: '#ffd700',
-  flightGov: '#ff9500',
-  flightMilitary: '#ff0000',
-  flightUnknown: '#546e7a',
-  oiSupport: '#b388ff',
-  oiOppose: '#ff5ccb',
-  oiNeutral: '#8c7cff',
+  cctv: '#7fa873',
+  satComms: '#7fa873',
+  satMilitary: '#e0604f',
+  satNavigation: '#7c9cc4',
+  satEarth: '#a9c48f',
+  satScience: '#d9b382',
+  satOther: '#84a4aa',
+  flightCivil: '#84a4aa',
+  flightPrivate: '#d9b382',
+  flightGov: '#d99a4e',
+  flightMilitary: '#d9604f',
+  flightUnknown: '#6b6b63',
+  oiSupport: '#9d94c9',
+  oiOppose: '#c98ba8',
+  oiNeutral: '#7d7fa8',
   netIntel: '#000000',
 };
 
@@ -120,8 +120,8 @@ function canonical(hex: string): string {
  * Resolve a colour the CSS build may have rewritten.
  *
  * Lightning CSS minifies hex to a keyword wherever that is shorter, so
- * `--map-flight-military: #ff0000` comes back out of getComputedStyle as
- * `red`. Comparing that against the defaults would report the category as
+ * comes back out of getComputedStyle as a keyword or short hex.
+ * Comparing that against the defaults would report the category as
  * customised and quietly discard the mission colours, so the value has to be
  * parsed rather than pattern-matched. A 2d context is the browser's own
  * parser; assigning a colour and reading it back yields `#rrggbb`.

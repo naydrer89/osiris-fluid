@@ -286,7 +286,7 @@ export function toWarning(raw: unknown): WarningAlert | null {
   };
 }
 
-const SEVERITY_COLORS: Record<WarningAlert['severity'], string> = { high: '#FF3D3D', medium: '#FF9500', low: '#FFD700' };
+const SEVERITY_COLORS: Record<WarningAlert['severity'], string> = { high: '#E0604F', medium: '#D99A4E', low: '#D9B382' };
 
 /** Which of two alerts posted in the same minute a reader needs first. */
 export function urgency(item: AlertItem): number {
@@ -295,8 +295,8 @@ export function urgency(item: AlertItem): number {
   return item.flag ? 3 : item.alertKind === 'rocket' ? 2 : 1;
 }
 
-const quakeColor = (m: number) => (m >= 6 ? '#FF3D3D' : m >= 5 ? '#FF9500' : m >= 4 ? '#FFD700' : '#9CCC65');
-const PAGER_COLORS: Record<string, string> = { green: '#00E676', yellow: '#FFD700', orange: '#FF9500', red: '#FF3D3D' };
+const quakeColor = (m: number) => (m >= 6 ? '#E0604F' : m >= 5 ? '#D99A4E' : m >= 4 ? '#D9B382' : '#9CCC65');
+const PAGER_COLORS: Record<string, string> = { green: '#7FA873', yellow: '#D9B382', orange: '#D99A4E', red: '#E0604F' };
 const blocColor = (b: Bloc | null) => (b ? BLOCS[b].color : '#5C5A54');
 
 function compactCount(n: number): string {
@@ -352,7 +352,7 @@ function NewsCard({ item, now, open, wide, onToggle, onLocate }: {
         </div>
 
         <h4 className={`mt-1 font-sans text-[12.5px] font-medium leading-snug text-[#F2EFE8] ${open ? '' : 'line-clamp-3'}`}>
-          {item.flag && <span className="mr-1.5 inline-block translate-y-[-1px] rounded bg-[#FF3D3D]/15 px-1 text-[8.5px] font-mono font-bold tracking-wider text-[#FF6B6B]">BREAKING</span>}
+          {item.flag && <span className="mr-1.5 inline-block translate-y-[-1px] rounded bg-[#E0604F]/15 px-1 text-[8.5px] font-mono font-bold tracking-wider text-[#FF6B6B]">BREAKING</span>}
           {item.title}
         </h4>
         {!open && item.summary && (
@@ -374,7 +374,7 @@ function NewsCard({ item, now, open, wide, onToggle, onLocate }: {
             </Chip>
           )}
           {item.carriers.length > 0 && (
-            <Chip color="#00E5FF" title={`Also carried by ${item.carriers.map(c => c.source_name).join(', ')}`}>
+            <Chip color="#84A4AA" title={`Also carried by ${item.carriers.map(c => c.source_name).join(', ')}`}>
               <Layers className="w-2 h-2" /> +{item.carriers.length} channel{item.carriers.length > 1 ? 's' : ''}
             </Chip>
           )}
@@ -385,7 +385,7 @@ function NewsCard({ item, now, open, wide, onToggle, onLocate }: {
           )}
           {item.reply_to && <Chip><CornerDownRight className="w-2 h-2" /> reply</Chip>}
           {item.keywords.slice(0, 2).map(k => (
-            <Chip key={k} color="#FF9500" title="Matched by the conflict-keyword filter — a word match, not an assessment">{k}</Chip>
+            <Chip key={k} color="#D99A4E" title="Matched by the conflict-keyword filter — a word match, not an assessment">{k}</Chip>
           ))}
           {item.views != null && (
             <span className="ml-auto inline-flex items-center gap-0.5 text-[8.5px] font-mono text-[#5C5A54]" title={`${item.views.toLocaleString()} views`}>
@@ -550,7 +550,7 @@ function StatementCard({ speaker, items, now, open, wide, onToggle }: {
           </time>
         </div>
         <h4 className="mt-1 font-sans text-[12.5px] font-medium leading-snug text-[#F2EFE8]">
-          {items.some(i => i.flag) && <span className="mr-1.5 inline-block translate-y-[-1px] rounded bg-[#FF3D3D]/15 px-1 text-[8.5px] font-mono font-bold tracking-wider text-[#FF6B6B]">BREAKING</span>}
+          {items.some(i => i.flag) && <span className="mr-1.5 inline-block translate-y-[-1px] rounded bg-[#E0604F]/15 px-1 text-[8.5px] font-mono font-bold tracking-wider text-[#FF6B6B]">BREAKING</span>}
           {speaker}
           <span className="ml-1.5 whitespace-nowrap text-[9px] font-mono font-normal tracking-wider text-[#8A8880]">{items.length} STATEMENTS</span>
         </h4>
@@ -601,7 +601,7 @@ function QuakeCard({ item, now, onLocate }: { item: QuakeAlert; now: number; onL
           </div>
           {(item.tsunami || item.pager) && (
             <div className="mt-1 flex flex-wrap gap-1">
-              {item.tsunami && <Chip color="#448AFF"><Waves className="w-2 h-2" /> tsunami flag</Chip>}
+              {item.tsunami && <Chip color="#7C9CC4"><Waves className="w-2 h-2" /> tsunami flag</Chip>}
               {item.pager && <Chip color={PAGER_COLORS[item.pager] || '#8A8880'} title="USGS PAGER impact alert level">PAGER {item.pager}</Chip>}
             </div>
           )}
@@ -994,7 +994,7 @@ export default function LiveAlerts({ data, onLocate, onWatchFeed, onRefresh, pin
         <div className={maximized ? 'flex flex-wrap gap-1' : '-mx-3 flex gap-1 overflow-x-auto px-3 pb-0.5 styled-scrollbar'}>
           {threads.map(t => {
             const active = t.id === threadId;
-            const dot = t.perspective === 'cross' ? '#00E676' : t.perspective === 'single' ? '#FF9500' : '#5C5A54';
+            const dot = t.perspective === 'cross' ? '#7FA873' : t.perspective === 'single' ? '#D99A4E' : '#5C5A54';
             return (
               <button
                 key={t.id}
@@ -1166,7 +1166,7 @@ export default function LiveAlerts({ data, onLocate, onWatchFeed, onRefresh, pin
             <span
               title={sourcesTitle}
               className="flex items-center gap-1 cursor-help"
-              style={{ color: liveSources === sources.length ? '#00E676' : '#FF9500' }}
+              style={{ color: liveSources === sources.length ? '#7FA873' : '#D99A4E' }}
             >
               <span className="h-1.5 w-1.5 rounded-full animate-osiris-pulse" style={{ background: 'currentColor' }} />
               {liveSources}/{sources.length} SOURCES LIVE

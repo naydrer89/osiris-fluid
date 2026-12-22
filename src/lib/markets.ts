@@ -63,7 +63,7 @@ export function monthChange(spark?: number[]): number | null {
  */
 export function heat(pct: number, cap = 3): { background: string; border: string } {
   const strength = Number.isFinite(pct) ? Math.min(Math.abs(pct) / cap, 1) : 0;
-  const rgb = pct >= 0 ? '0,230,118' : '255,61,61';
+  const rgb = pct >= 0 ? '127, 168, 115' : '224, 96, 79';
   return {
     background: `rgba(${rgb},${(0.05 + strength * 0.35).toFixed(3)})`,
     border: `rgba(${rgb},${(0.15 + strength * 0.45).toFixed(3)})`,

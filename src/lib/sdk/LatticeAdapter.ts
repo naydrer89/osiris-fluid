@@ -58,10 +58,10 @@ const ALLEGIANCE_THREAT_MAP: Record<string, ThreatLevel> = {
 
 const ALLEGIANCE_COLOR_MAP: Record<string, string> = {
   'HOSTILE':  '#FF1744',
-  'SUSPECT':  '#FF9500',
-  'UNKNOWN':  '#FFD700',
+  'SUSPECT':  '#D99A4E',
+  'UNKNOWN':  '#D9B382',
   'NEUTRAL':  '#00BCD4',
-  'FRIENDLY': '#00E676',
+  'FRIENDLY': '#7FA873',
 };
 
 // ── Adapter Class ──────────────────────────────────────────────────
@@ -182,7 +182,7 @@ export class LatticeAdapter {
     const domain = LATTICE_DOMAIN_MAP[track.trackType] || Domain.LAND;
     const allegiance = track.allegiance || 'UNKNOWN';
     const threat = ALLEGIANCE_THREAT_MAP[allegiance] || ThreatLevel.ELEVATED;
-    const color = ALLEGIANCE_COLOR_MAP[allegiance] || '#FFD700';
+    const color = ALLEGIANCE_COLOR_MAP[allegiance] || '#D9B382';
 
     // Determine icon based on domain
     let icon = 'dot-gold';

@@ -353,12 +353,12 @@ export function AssistView(p: AssistViewProps) {
             {dictation.supported && (
               <button onClick={() => (dictation.listening ? dictation.stop() : dictation.start())} disabled={assist.busy} aria-pressed={dictation.listening}
                 title={dictation.listening ? 'Stop listening' : 'Talk to OI'} aria-label={dictation.listening ? 'Stop listening' : 'Talk to OI'}
-                className={`w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 transition-colors disabled:opacity-30 ${dictation.listening ? 'text-[var(--alert-red)] bg-[rgba(255,61,61,0.12)] animate-osiris-pulse' : 'text-[var(--text-secondary)] hover:text-[var(--cyan-primary)] hover:bg-[rgba(var(--cyan-rgb),0.08)]'}`}>
+                className={`w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 transition-colors disabled:opacity-30 ${dictation.listening ? 'text-[var(--alert-red)] bg-[rgba(224, 96, 79,0.12)] animate-osiris-pulse' : 'text-[var(--text-secondary)] hover:text-[var(--cyan-primary)] hover:bg-[rgba(var(--cyan-rgb),0.08)]'}`}>
                 <Mic className="w-4 h-4" />
               </button>
             )}
             {assist.busy ? (
-              <button onClick={assist.stop} title="Stop" aria-label="Stop" className="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 text-[var(--alert-red)] bg-[rgba(255,61,61,0.08)] hover:bg-[rgba(255,61,61,0.16)]"><Square className="w-3 h-3" /></button>
+              <button onClick={assist.stop} title="Stop" aria-label="Stop" className="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 text-[var(--alert-red)] bg-[rgba(224, 96, 79,0.08)] hover:bg-[rgba(224, 96, 79,0.16)]"><Square className="w-3 h-3" /></button>
             ) : (
               <button onClick={() => send(text)} disabled={!canSend} title="Send (Enter)" aria-label="Send"
                 className="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 transition-all disabled:opacity-35 disabled:pointer-events-none"

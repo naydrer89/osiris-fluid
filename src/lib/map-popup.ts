@@ -294,7 +294,7 @@ export function popupCard(c: PopupCard): string {
 
 /** A colour a feed handed us is only used if it is plainly a colour. */
 function cssColor(c: string): string {
-  return /^#[0-9a-f]{3,8}$/i.test(c) || /^rgba?\([\d\s.,%]+\)$/i.test(c) ? c : '#D4AF37';
+  return /^#[0-9a-f]{3,8}$/i.test(c) || /^rgba?\([\d\s.,%]+\)$/i.test(c) ? c : '#D9B382';
 }
 
 /** "45 min", "3 h 20 min", "2 d 4 h"; '' when either end is missing or the span is negative. */

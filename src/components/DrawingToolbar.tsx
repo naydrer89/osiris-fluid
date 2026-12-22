@@ -80,8 +80,8 @@ export function calculatePerimeter(coords: number[][]): number {
 }
 
 const POLYGON_COLORS = [
-  '#00E5FF', '#FF3D57', '#FFD700', '#00E676', '#E040FB',
-  '#FF6D00', '#40C4FF', '#69F0AE', '#FFAB40', '#7C4DFF',
+  '#84A4AA', '#FF3D57', '#D9B382', '#7FA873', '#B58CB5',
+  '#FF6D00', '#40C4FF', '#69F0AE', '#FFAB40', '#6F7FA8',
 ];
 
 export function getNextColor(existing: DrawnShape[]): string {
@@ -177,9 +177,9 @@ export default function DrawingToolbar({
         className="w-[280px] bg-black/90 backdrop-blur-xl border rounded-lg overflow-hidden flex flex-col glass-panel transition-all duration-500"
         style={{
           boxShadow: flash 
-            ? '0 0 20px #00E67666, 0 25px 50px -12px rgba(0,0,0,0.5)' 
+            ? '0 0 20px #7FA87366, 0 25px 50px -12px rgba(0,0,0,0.5)' 
             : '0 25px 50px -12px rgba(0,0,0,0.25)',
-          borderColor: flash ? 'var(--alert-green, #00E676)' : 'rgba(255, 255, 255, 0.06)'
+          borderColor: flash ? 'var(--alert-green, #7FA873)' : 'rgba(255, 255, 255, 0.06)'
         }}
       >
         {/* Header */}

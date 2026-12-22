@@ -2,16 +2,16 @@
   <defs>
     <radialGradient id="bg" cx="50%" cy="50%" r="50%">
       <stop offset="0%" stop-color="#0C0C14"/>
-      <stop offset="100%" stop-color="#06060C"/>
+      <stop offset="100%" stop-color="#101010"/>
     </radialGradient>
     <radialGradient id="iris" cx="50%" cy="50%" r="50%">
       <stop offset="0%" stop-color="#F5D76E"/>
-      <stop offset="60%" stop-color="#D4AF37"/>
+      <stop offset="60%" stop-color="#D9B382"/>
       <stop offset="100%" stop-color="#8B6914"/>
     </radialGradient>
     <radialGradient id="glow" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#D4AF37" stop-opacity="0.4"/>
-      <stop offset="100%" stop-color="#D4AF37" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#D9B382" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#D9B382" stop-opacity="0"/>
     </radialGradient>
     <filter id="f1" x="-50%" y="-50%" width="200%" height="200%">
       <feGaussianBlur stdDeviation="8" result="blur"/>
@@ -30,8 +30,8 @@
   <rect width="512" height="512" rx="96" fill="url(#bg)"/>
   
   <!-- Outer glow ring -->
-  <circle cx="256" cy="240" r="180" fill="none" stroke="#D4AF37" stroke-width="1" opacity="0.15"/>
-  <circle cx="256" cy="240" r="160" fill="none" stroke="#D4AF37" stroke-width="0.5" opacity="0.1"/>
+  <circle cx="256" cy="240" r="180" fill="none" stroke="#D9B382" stroke-width="1" opacity="0.15"/>
+  <circle cx="256" cy="240" r="160" fill="none" stroke="#D9B382" stroke-width="0.5" opacity="0.1"/>
   
   <!-- Ambient glow -->
   <ellipse cx="256" cy="240" rx="120" ry="60" fill="url(#glow)"/>
@@ -40,11 +40,11 @@
   <g filter="url(#f1)">
     <!-- Eye outline -->
     <path d="M76 240 Q166 140 256 160 Q346 140 436 240 Q346 340 256 320 Q166 340 76 240Z" 
-          fill="rgba(212,175,55,0.06)" stroke="#D4AF37" stroke-width="3" stroke-linejoin="round"/>
+          fill="rgba(212,175,55,0.06)" stroke="#D9B382" stroke-width="3" stroke-linejoin="round"/>
     
     <!-- Inner eye detail -->
     <path d="M110 240 Q183 170 256 180 Q329 170 402 240 Q329 310 256 300 Q183 310 110 240Z" 
-          fill="rgba(212,175,55,0.08)" stroke="#D4AF37" stroke-width="1.5" opacity="0.5"/>
+          fill="rgba(212,175,55,0.08)" stroke="#D9B382" stroke-width="1.5" opacity="0.5"/>
   </g>
   
   <!-- Iris -->
@@ -52,17 +52,17 @@
   
   <!-- Iris ring detail -->
   <circle cx="256" cy="240" r="52" fill="none" stroke="#F5D76E" stroke-width="2" opacity="0.6"/>
-  <circle cx="256" cy="240" r="44" fill="none" stroke="#D4AF37" stroke-width="0.8" opacity="0.3"/>
+  <circle cx="256" cy="240" r="44" fill="none" stroke="#D9B382" stroke-width="0.8" opacity="0.3"/>
   
   <!-- Pupil -->
-  <circle cx="256" cy="240" r="18" fill="#06060C"/>
-  <circle cx="256" cy="240" r="18" fill="none" stroke="#D4AF37" stroke-width="1" opacity="0.4"/>
+  <circle cx="256" cy="240" r="18" fill="#101010"/>
+  <circle cx="256" cy="240" r="18" fill="none" stroke="#D9B382" stroke-width="1" opacity="0.4"/>
   
   <!-- Pupil highlight -->
   <circle cx="248" cy="232" r="5" fill="white" opacity="0.3"/>
   
   <!-- Eye of Horus - Teardrop/Falcon markings -->
-  <g stroke="#D4AF37" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <g stroke="#D9B382" fill="none" stroke-linecap="round" stroke-linejoin="round">
     <!-- Main teardrop -->
     <path d="M256 292 L230 370 Q226 382 236 378 L256 360" stroke-width="4" opacity="0.9"/>
     <!-- Spiral curl -->
@@ -72,7 +72,7 @@
   </g>
   
   <!-- Corner tech accents -->
-  <g stroke="#D4AF37" stroke-width="1.5" opacity="0.25" fill="none">
+  <g stroke="#D9B382" stroke-width="1.5" opacity="0.25" fill="none">
     <!-- Top-left -->
     <path d="M40 80 L80 80 M40 80 L40 120"/>
     <!-- Top-right -->
@@ -85,5 +85,5 @@
   
   <!-- "OSIRIS" text at bottom -->
   <text x="256" y="460" text-anchor="middle" font-family="monospace" font-size="36" 
-        fill="#D4AF37" letter-spacing="12" font-weight="700" opacity="0.8">OSIRIS</text>
+        fill="#D9B382" letter-spacing="12" font-weight="700" opacity="0.8">OSIRIS</text>
 </svg>

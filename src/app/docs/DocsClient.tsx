@@ -132,7 +132,7 @@ export default function DocsClient() {
         className="pointer-events-none fixed inset-0 z-0"
         style={{
           background:
-            'radial-gradient(900px 480px at 12% -8%, rgba(212,175,55,0.07), transparent 65%), radial-gradient(760px 420px at 92% 4%, rgba(0,229,255,0.05), transparent 62%)',
+            'radial-gradient(900px 480px at 12% -8%, rgba(217, 179, 130,0.07), transparent 65%), radial-gradient(760px 420px at 92% 4%, rgba(132, 164, 170,0.05), transparent 62%)',
         }}
       />
 
@@ -144,7 +144,7 @@ export default function DocsClient() {
           <Link href="/" className="flex items-center gap-2.5 shrink-0 group">
             <svg
               viewBox="0 0 650 500"
-              className="w-6 h-6 text-[var(--gold-primary)] transition-all group-hover:drop-shadow-[0_0_10px_rgba(212,175,55,0.6)]"
+              className="w-6 h-6 text-[var(--gold-primary)] transition-all group-hover:drop-shadow-[0_0_10px_rgba(217, 179, 130,0.6)]"
               fill="currentColor"
               aria-hidden="true"
             >
@@ -527,7 +527,7 @@ docker compose up -d`}</Pre>
                 { k: 'Answers', v: 'Every run says what kind it is (binary, choice or number) and gives its answer in words, e.g. "62% YES", "Hold (55%)" or "86.4 USD per barrel (80–92)", alongside the figures.' },
               ].map(row => (
                 <div key={row.k} className="rounded-xl border border-white/[0.07] bg-white/[0.015] p-3.5">
-                  <div className="font-mono text-[11.5px] text-[#B388FF] mb-1.5">{row.k}</div>
+                  <div className="font-mono text-[11.5px] text-[#9D94C9] mb-1.5">{row.k}</div>
                   <div className="text-[12.5px] leading-[1.7] text-[var(--text-secondary)]">{row.v}</div>
                 </div>
               ))}

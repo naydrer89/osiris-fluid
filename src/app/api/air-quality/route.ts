@@ -36,11 +36,11 @@ export async function GET() {
         // AQI color coding based on PM2.5 (WHO/EPA scale)
         const val = pm25.value;
         let level = 'Good';
-        let color = '#00E676';
+        let color = '#7FA873';
         if (val > 150) { level = 'Hazardous'; color = '#8B0000'; }
         else if (val > 100) { level = 'Unhealthy'; color = '#FF1744'; }
-        else if (val > 55) { level = 'Unhealthy (Sensitive)'; color = '#FF9500'; }
-        else if (val > 35) { level = 'Moderate'; color = '#FFD700'; }
+        else if (val > 55) { level = 'Unhealthy (Sensitive)'; color = '#D99A4E'; }
+        else if (val > 35) { level = 'Moderate'; color = '#D9B382'; }
 
         stations.push({
           id: `aq-${loc.location}`,

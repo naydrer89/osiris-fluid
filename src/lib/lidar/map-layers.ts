@@ -41,9 +41,9 @@ function addFieldLayers(map: MapLibreMap) {
 }
 
 function addProfileLayers(map: MapLibreMap) {
-  map.addLayer({ id: 'lidar-profile-line', type: 'line', source: PROFILE, filter: kind('profile'), layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#00E5FF', 'line-width': 3 } });
-  map.addLayer({ id: 'lidar-profile-cursor', type: 'circle', source: PROFILE, filter: kind('profile-cursor'), paint: { 'circle-radius': 6, 'circle-color': '#00E5FF', 'circle-stroke-color': '#000', 'circle-stroke-width': 2 } });
-  map.addLayer({ id: 'lidar-profile-label', type: 'symbol', source: PROFILE, filter: kind('profile-cursor'), layout: { 'text-field': ['get', 'label'], 'text-font': FONT, 'text-size': 11, 'text-anchor': 'bottom', 'text-offset': [0, -1], 'text-allow-overlap': true }, paint: { 'text-color': '#00E5FF', 'text-halo-color': '#000', 'text-halo-width': 2 } });
+  map.addLayer({ id: 'lidar-profile-line', type: 'line', source: PROFILE, filter: kind('profile'), layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#84A4AA', 'line-width': 3 } });
+  map.addLayer({ id: 'lidar-profile-cursor', type: 'circle', source: PROFILE, filter: kind('profile-cursor'), paint: { 'circle-radius': 6, 'circle-color': '#84A4AA', 'circle-stroke-color': '#000', 'circle-stroke-width': 2 } });
+  map.addLayer({ id: 'lidar-profile-label', type: 'symbol', source: PROFILE, filter: kind('profile-cursor'), layout: { 'text-field': ['get', 'label'], 'text-font': FONT, 'text-size': 11, 'text-anchor': 'bottom', 'text-offset': [0, -1], 'text-allow-overlap': true }, paint: { 'text-color': '#84A4AA', 'text-halo-color': '#000', 'text-halo-width': 2 } });
 }
 
 /** Redraw relief tiles as their heights arrive, a batch at a time. */

@@ -7,74 +7,74 @@
    ═══════════════════════════════════════════════════════════════ */
 
 :root {
-  --gold-rgb: 212, 175, 55;
-  --cyan-rgb: 0, 229, 255;
-  /* ── Core Palette ── */
-  --bg-void: #04040A;
-  --bg-primary: #06060C;
-  --bg-secondary: #0C0E1A;
-  --bg-tertiary: #121628;
-  --bg-panel: rgba(8, 10, 20, 0.88);
-  --bg-panel-solid: #0C0E1A;
+  --gold-rgb: 217, 179, 130;
+  --cyan-rgb: 132, 164, 170;
+  /* ── Core Palette — neutral graphite, no navy cast ── */
+  --bg-void: #0C0C0B;
+  --bg-primary: #101010;
+  --bg-secondary: #181816;
+  --bg-tertiary: #21201E;
+  --bg-panel: rgba(24, 24, 22, 0.52);
+  --bg-panel-solid: #171715;
 
-  /* ── Gold Accent (Eye of Horus) ── */
-  --gold-primary: #D4AF37;
-  --gold-light: #F0D060;
-  --gold-dim: #8B7325;
-  --gold-glow: rgba(var(--gold-rgb), 0.3);
+  /* ── Sand Accent — muted, lamp-like, never acid ── */
+  --gold-primary: #D9B382;
+  --gold-light: #EFD6B0;
+  --gold-dim: #7E6747;
+  --gold-glow: rgba(var(--gold-rgb), 0.18);
 
-  /* ── Cyan Intel Stream ── */
-  --cyan-primary: #00E5FF;
-  --cyan-dim: #006B7A;
-  --cyan-glow: rgba(var(--cyan-rgb), 0.15);
+  /* ── Petrol Second Accent — quiet, replaces neon cyan ── */
+  --cyan-primary: #84A4AA;
+  --cyan-dim: #465B60;
+  --cyan-glow: rgba(var(--cyan-rgb), 0.14);
 
   /* ── Alert Colors ── */
-  --alert-red: #FF3D3D;
-  --alert-orange: #FF9500;
-  --alert-green: #00E676;
-  --alert-blue: #448AFF;
+  --alert-red: #E0604F;
+  --alert-orange: #D99A4E;
+  --alert-green: #7FA873;
+  --alert-blue: #7C9CC4;
 
   /* ── Accent Colors (layer-specific) ── */
-  --accent-weather: #E040FB;
-  --accent-nuclear: #76FF03;
+  --accent-weather: #B58CB5;
+  --accent-nuclear: #A6B67A;
 
   /* ── Map Layers ──
      What the map itself draws with. Mirrored in src/lib/map-palette.ts, which
      reads these back; the two copies are pinned together by its tests. */
-  --map-cctv: #00e676;
-  --map-sat-comms: #00e676;
-  --map-sat-military: #ff3d3d;
-  --map-sat-navigation: #448aff;
-  --map-sat-earth: #90ee90;
-  --map-sat-science: #ffd700;
-  --map-sat-other: #00e5ff;
-  --map-flight-civil: #00e5ff;
-  --map-flight-private: #ffd700;
-  --map-flight-gov: #ff9500;
-  --map-flight-military: #ff0000;
-  --map-flight-unknown: #546e7a;
-  --map-oi-support: #b388ff;
-  --map-oi-oppose: #ff5ccb;
-  --map-oi-neutral: #8c7cff;
+  --map-cctv: #7fa873;
+  --map-sat-comms: #7fa873;
+  --map-sat-military: #e0604f;
+  --map-sat-navigation: #7c9cc4;
+  --map-sat-earth: #a9c48f;
+  --map-sat-science: #d9b382;
+  --map-sat-other: #84a4aa;
+  --map-flight-civil: #84a4aa;
+  --map-flight-private: #d9b382;
+  --map-flight-gov: #d99a4e;
+  --map-flight-military: #d9604f;
+  --map-flight-unknown: #6b6b63;
+  --map-oi-support: #9d94c9;
+  --map-oi-oppose: #c98ba8;
+  --map-oi-neutral: #7d7fa8;
   --map-net-intel: #000000;
 
-  /* ── Borders ── */
-  --border-primary: rgba(var(--gold-rgb), 0.15);
-  --border-secondary: rgba(var(--gold-rgb), 0.08);
-  --border-active: rgba(var(--gold-rgb), 0.4);
-  --border-cyan: rgba(var(--cyan-rgb), 0.2);
+  /* ── Borders — hairlines first, accent only when active ── */
+  --border-primary: rgba(255, 255, 255, 0.10);
+  --border-secondary: rgba(255, 255, 255, 0.06);
+  --border-active: rgba(var(--gold-rgb), 0.45);
+  --border-cyan: rgba(var(--cyan-rgb), 0.22);
 
   /* ── Text ── */
-  --text-primary: #E8E6E0;
-  --text-secondary: #9B978E;
-  --text-muted: #5C5A54;
-  --text-heading: #F5F0E0;
-  --text-gold: #D4AF37;
-  --text-cyan: #00E5FF;
+  --text-primary: #E9E6DF;
+  --text-secondary: #A5A197;
+  --text-muted: #6E6B63;
+  --text-heading: #F4F1EA;
+  --text-gold: #D9B382;
+  --text-cyan: #84A4AA;
 
   /* ── Scrollbar ── */
-  --scrollbar-thumb: rgba(var(--gold-rgb), 0.2);
-  --scrollbar-thumb-hover: rgba(var(--gold-rgb), 0.4);
+  --scrollbar-thumb: rgba(255, 255, 255, 0.14);
+  --scrollbar-thumb-hover: rgba(255, 255, 255, 0.28);
 
   /* ── Hover ── */
   --hover-accent: rgba(var(--gold-rgb), 0.08);
@@ -92,58 +92,58 @@
    THEME TRANSITION SYSTEM
    🔥 */
 * {
-  transition: background-color 0.6s cubic-bezier(0.16, 1, 0.3, 1), 
-              border-color 0.6s cubic-bezier(0.16, 1, 0.3, 1),
-              color 0.6s cubic-bezier(0.16, 1, 0.3, 1),
-              box-shadow 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: background-color 0.22s ease,
+              border-color 0.22s ease,
+              color 0.22s ease,
+              box-shadow 0.22s ease;
 }
 
 /* ═══════════════════════════════════════════════════════════════
    THEME: GHOST PROTOCOL (DEEP VIOLET / PHANTOM OPS)
    ═══════════════════════════════════════════════════════════════ */
 body.theme-ghost {
-  --gold-rgb: 179, 136, 255;
-  --cyan-rgb: 124, 77, 255;
-  --bg-void: #05000F;
-  --bg-primary: #08001A;
-  --bg-secondary: #0D0025;
-  --bg-tertiary: #140033;
-  --bg-panel: rgba(8, 0, 26, 0.92);
-  --bg-panel-solid: #0D0025;
+  --gold-rgb: 158, 150, 224;
+  --cyan-rgb: 124, 146, 196;
+  --bg-void: #0B0B0E;
+  --bg-primary: #0F0F14;
+  --bg-secondary: #16161D;
+  --bg-tertiary: #1E1E27;
+  --bg-panel: rgba(20, 20, 27, 0.52);
+  --bg-panel-solid: #16161D;
 
-  --gold-primary: #B388FF;
-  --gold-light: #D1C4E9;
-  --gold-dim: #6A1B9A;
-  --gold-glow: rgba(179, 136, 255, 0.3);
+  --gold-primary: #9E96E0;
+  --gold-light: #C9C4F2;
+  --gold-dim: #5C5690;
+  --gold-glow: rgba(158, 150, 224, 0.18);
 
-  --cyan-primary: #7C4DFF;
-  --cyan-dim: #4A148C;
-  --cyan-glow: rgba(124, 77, 255, 0.2);
+  --cyan-primary: #7C92C4;
+  --cyan-dim: #43506E;
+  --cyan-glow: rgba(124, 146, 196, 0.14);
 
-  --border-primary: rgba(179, 136, 255, 0.2);
-  --border-secondary: rgba(179, 136, 255, 0.08);
-  --border-active: rgba(179, 136, 255, 0.45);
-  --border-cyan: rgba(124, 77, 255, 0.25);
+  --border-primary: rgba(255, 255, 255, 0.10);
+  --border-secondary: rgba(255, 255, 255, 0.06);
+  --border-active: rgba(158, 150, 224, 0.45);
+  --border-cyan: rgba(124, 146, 196, 0.22);
 
-  --text-primary: #E1BEE7;
-  --text-secondary: #9575CD;
-  --text-muted: #4A148C;
-  --text-heading: #B388FF;
-  --text-gold: #B388FF;
-  --text-cyan: #7C4DFF;
+  --text-primary: #DEDBE8;
+  --text-secondary: #9C98AE;
+  --text-muted: #6A6779;
+  --text-heading: #E6E3F0;
+  --text-gold: #9E96E0;
+  --text-cyan: #7C92C4;
 
-  --scrollbar-thumb: rgba(179, 136, 255, 0.25);
-  --scrollbar-thumb-hover: rgba(179, 136, 255, 0.5);
-  --hover-accent: rgba(179, 136, 255, 0.1);
+  --scrollbar-thumb: rgba(255, 255, 255, 0.14);
+  --scrollbar-thumb-hover: rgba(255, 255, 255, 0.28);
+  --hover-accent: rgba(158, 150, 224, 0.1);
 
   /* Phantom pulls the map's own layers into the violet range too. The
      satellite entries are deliberately left alone: they are the signal that
      nobody has overridden that category, so the feed's mission colours show. */
-  --map-cctv: #b388ff;
-  --map-flight-civil: #b388ff;
-  --map-flight-private: #ce93d8;
-  --map-flight-gov: #d500f9;
-  --map-flight-unknown: #b388ff;
+  --map-cctv: #9d94c9;
+  --map-flight-civil: #9d94c9;
+  --map-flight-private: #c2b3dd;
+  --map-flight-gov: #b88ab8;
+  --map-flight-unknown: #9d94c9;
 }
 
 @theme inline {
@@ -207,27 +207,28 @@ html:has(.docs-root) body {
    ═══════════════════════════════════════════════════════════════ */
 .glass-panel {
   background: var(--bg-panel);
-  backdrop-filter: blur(24px) saturate(1.3);
-  -webkit-backdrop-filter: blur(24px) saturate(1.3);
-  border: 1px solid var(--border-primary);
-  border-radius: 14px;
+  -webkit-backdrop-filter: blur(26px) saturate(1.8) brightness(1.06);
+  backdrop-filter: blur(26px) saturate(1.8) brightness(1.06);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-top-color: rgba(255, 255, 255, 0.14);
+  border-radius: 16px;
   box-shadow:
-    0 4px 30px rgba(0, 0, 0, 0.5),
-    0 1px 0 rgba(var(--gold-rgb), 0.06) inset,
-    0 -1px 0 rgba(0, 0, 0, 0.3) inset;
-  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    0 16px 40px rgba(0, 0, 0, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .glass-panel:hover {
-  border-color: rgba(var(--gold-rgb), 0.22);
+  border-color: rgba(255, 255, 255, 0.14);
 }
 
 .glass-panel-sm {
-  background: var(--bg-panel);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid var(--border-secondary);
-  border-radius: 10px;
+  background: rgba(26, 26, 24, 0.46);
+  -webkit-backdrop-filter: blur(20px) saturate(1.7) brightness(1.05);
+  backdrop-filter: blur(20px) saturate(1.7) brightness(1.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-top-color: rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
 }
 
 /* ── Osiris Gold Glow ── */
@@ -615,11 +616,23 @@ html:has(.docs-root) body {
   position: fixed;
   bottom: 0; left: 0; right: 0;
   max-height: 55vh;
-  border-radius: 16px 16px 0 0;
+  border-radius: 22px 22px 0 0;
   overflow-y: auto;
   z-index: 400;
   transform: translateY(100%);
   transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* The bottom sheet: a thick frosted pane, not a tinted box. */
+.mobile-sheet {
+  background: rgba(22, 22, 20, 0.58) !important;
+  -webkit-backdrop-filter: blur(34px) saturate(180%) brightness(1.06) !important;
+  backdrop-filter: blur(34px) saturate(180%) brightness(1.06) !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border-left-color: transparent !important;
+  border-right-color: transparent !important;
+  border-bottom-color: transparent !important;
+  box-shadow: 0 -18px 50px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
 }
 
 .mobile-drawer.open {
@@ -651,7 +664,7 @@ html:has(.docs-root) body {
   display: none;
   padding: 0 4px;
   padding-bottom: env(safe-area-inset-bottom, 4px);
-  background: linear-gradient(180deg, transparent 0%, rgba(4,4,10,0.45) 45%, rgba(4,4,10,0.8) 100%);
+  background: linear-gradient(180deg, transparent 0%, rgba(12,12,11,0.3) 50%, rgba(12,12,11,0.72) 100%);
 }
 
 /* The dock is a floating translucent material over the map, not an opaque bar:
@@ -662,14 +675,14 @@ html:has(.docs-root) body {
   align-items: center;
   padding: 4px 2px;
   gap: 0;
-  margin: 0 4px 6px;
-  border-radius: 18px;
-  background: rgba(10, 12, 22, 0.62);
-  backdrop-filter: blur(28px) saturate(180%);
-  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  margin: 0 6px 8px;
+  border-radius: 22px;
+  background: rgba(26, 26, 24, 0.42);
+  -webkit-backdrop-filter: blur(32px) saturate(190%) brightness(1.08);
+  backdrop-filter: blur(32px) saturate(190%) brightness(1.08);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  border-top-color: rgba(255, 255, 255, 0.18);
-  box-shadow: 0 10px 34px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  border-top-color: rgba(255, 255, 255, 0.16);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 
 .mobile-nav-btn {
@@ -690,8 +703,8 @@ html:has(.docs-root) body {
 
 .mobile-nav-btn.active {
   color: var(--gold-light);
-  background: rgba(var(--gold-rgb), 0.12);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  background: rgba(var(--gold-rgb), 0.10);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
 }
 
 .mobile-nav-btn svg {
@@ -2950,12 +2963,12 @@ button, a, [role="button"] {
 /* Translucent chrome strips (view controls, desktop tool rail): a floating
    material over the map with a bright top edge and stronger blur. */
 .chrome-strip {
-  background: rgba(10, 12, 22, 0.58) !important;
-  backdrop-filter: blur(28px) saturate(180%) !important;
-  -webkit-backdrop-filter: blur(28px) saturate(180%) !important;
-  border: 1px solid rgba(255, 255, 255, 0.08) !important;
-  border-top-color: rgba(255, 255, 255, 0.18) !important;
-  box-shadow: 0 10px 34px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+  background: rgba(26, 26, 24, 0.44) !important;
+  -webkit-backdrop-filter: blur(30px) saturate(190%) brightness(1.08) !important;
+  backdrop-filter: blur(30px) saturate(190%) brightness(1.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.09) !important;
+  border-top-color: rgba(255, 255, 255, 0.16) !important;
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.07) !important;
 }
 
 /* Reduced motion: cut looping motion, keep the state change. */
@@ -2971,7 +2984,7 @@ button, a, [role="button"] {
 
 /* Reduced transparency: make glass surfaces solid and drop the blur. */
 @media (prefers-reduced-transparency: reduce) {
-  .glass-panel, .glass-panel-sm, .mobile-nav-inner, .chrome-strip {
+  .glass-panel, .glass-panel-sm, .mobile-nav-inner, .chrome-strip, .mobile-sheet {
     background: var(--bg-panel-solid) !important;
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
@@ -2986,7 +2999,7 @@ button, a, [role="button"] {
     --border-primary: rgba(var(--gold-rgb), 0.5);
     --border-secondary: rgba(var(--gold-rgb), 0.28);
   }
-  .glass-panel, .glass-panel-sm, .mobile-nav-inner, .chrome-strip {
+  .glass-panel, .glass-panel-sm, .mobile-nav-inner, .chrome-strip, .mobile-sheet {
     background: var(--bg-panel-solid) !important;
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;

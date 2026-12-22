@@ -76,25 +76,25 @@ export const FONT_MONO = [
 
 /** Neutral baseline: also the shape used to enumerate every var we own. */
 export const DEFAULTS: StyleSettings = {
-  accent: '#d4af37',
-  accent2: '#00e5ff',
-  alertRed: '#ff3d3d',
-  alertOrange: '#ff9500',
-  alertGreen: '#00e676',
-  alertBlue: '#448aff',
-  bg: '#04040a',
-  bgPrimary: '#06060c',
-  bgSecondary: '#0c0e1a',
-  bgTertiary: '#121628',
-  panelAlpha: 0.88,
-  borderAlpha: 0.15,
-  textPrimary: '#e8e6e0',
-  textSecondary: '#9b978e',
-  textMuted: '#5c5a54',
-  textHeading: '#f5f0e0',
+  accent: '#D9B382',
+  accent2: '#84A4AA',
+  alertRed: '#E0604F',
+  alertOrange: '#D99A4E',
+  alertGreen: '#7FA873',
+  alertBlue: '#7C9CC4',
+  bg: '#0c0c0b',
+  bgPrimary: '#101010',
+  bgSecondary: '#181816',
+  bgTertiary: '#21201e',
+  panelAlpha: 0.52,
+  borderAlpha: 0.10,
+  textPrimary: '#e9e6df',
+  textSecondary: '#a5a197',
+  textMuted: '#6e6b63',
+  textHeading: '#f4f1ea',
   fontUi: FONT_UI[0].value,
   fontMono: FONT_MONO[0].value,
-  glow: 0.3,
+  glow: 0.18,
   tracking: null,
   blur: null,
   radius: 1,
@@ -110,10 +110,10 @@ export type Preset = { label: string; patch: Partial<StyleSettings> };
 
 /** Presets carry a full surface ramp so they don't inherit the old one. */
 export const PRESETS: Preset[] = [
-  { label: 'HORUS', patch: { accent: '#d4af37', accent2: '#00e5ff', bg: '#04040a', bgPrimary: '#06060c', bgSecondary: '#0c0e1a', bgTertiary: '#121628', textPrimary: '#e8e6e0', textSecondary: '#9b978e', textMuted: '#5c5a54', textHeading: '#f5f0e0', glow: 0.3, scanlines: 0 } },
-  { label: 'PHANTOM', patch: { accent: '#b388ff', accent2: '#7c4dff', bg: '#05000f', bgPrimary: '#08001a', bgSecondary: '#0d0025', bgTertiary: '#140033', textPrimary: '#e1bee7', textSecondary: '#9575cd', textMuted: '#6a4c93', textHeading: '#b388ff', glow: 0.35, scanlines: 0 } },
+  { label: 'HORUS', patch: { accent: '#d9b382', accent2: '#84a4aa', bg: '#0c0c0b', bgPrimary: '#101010', bgSecondary: '#181816', bgTertiary: '#21201e', textPrimary: '#e9e6df', textSecondary: '#a5a197', textMuted: '#6e6b63', textHeading: '#f4f1ea', glow: 0.18, scanlines: 0 } },
+  { label: 'PHANTOM', patch: { accent: '#9D94C9', accent2: '#6F7FA8', bg: '#05000f', bgPrimary: '#08001a', bgSecondary: '#0d0025', bgTertiary: '#140033', textPrimary: '#e1bee7', textSecondary: '#9575cd', textMuted: '#6a4c93', textHeading: '#9D94C9', glow: 0.35, scanlines: 0 } },
   { label: 'TERMINAL', patch: { accent: '#00ff9c', accent2: '#00b36b', bg: '#000a06', bgPrimary: '#001410', bgSecondary: '#00201a', bgTertiary: '#002d24', textPrimary: '#c8ffe4', textSecondary: '#5fbf95', textMuted: '#2e6b52', textHeading: '#7dffc4', glow: 0.4, scanlines: 0.05 } },
-  { label: 'CRIMSON', patch: { accent: '#ff4d5a', accent2: '#ff9500', bg: '#0c0204', bgPrimary: '#140407', bgSecondary: '#1e070b', bgTertiary: '#2a0a10', textPrimary: '#ffd9dd', textSecondary: '#c98089', textMuted: '#6e3a42', textHeading: '#ff8f97', glow: 0.35, scanlines: 0 } },
+  { label: 'CRIMSON', patch: { accent: '#ff4d5a', accent2: '#D99A4E', bg: '#0c0204', bgPrimary: '#140407', bgSecondary: '#1e070b', bgTertiary: '#2a0a10', textPrimary: '#ffd9dd', textSecondary: '#c98089', textMuted: '#6e3a42', textHeading: '#ff8f97', glow: 0.35, scanlines: 0 } },
   { label: 'ARCTIC', patch: { accent: '#8fd3ff', accent2: '#4fc3f7', bg: '#04080f', bgPrimary: '#070d18', bgSecondary: '#0b1524', bgTertiary: '#101f33', textPrimary: '#e3f2fd', textSecondary: '#90a4b8', textMuted: '#4a5d70', textHeading: '#c9e7ff', glow: 0.25, scanlines: 0 } },
   { label: 'BLACKOUT', patch: { accent: '#9e9e9e', accent2: '#616161', bg: '#000000', bgPrimary: '#070707', bgSecondary: '#0e0e0e', bgTertiary: '#161616', textPrimary: '#e0e0e0', textSecondary: '#8a8a8a', textMuted: '#4a4a4a', textHeading: '#f0f0f0', glow: 0.08, scanlines: 0 } },
 ];
@@ -349,7 +349,7 @@ ${at} .rounded-full { border-radius: 9999px; }`,
 
 /**
  * Pull the alpha channel out of a token value. Chrome serialises a computed
- * `rgba(var(--gold-rgb), 0.2)` as `#b388ff33`, so both spellings have to work
+ * `rgba(var(--gold-rgb), 0.2)` as `#9D94C933`, so both spellings have to work
  * or every alpha-derived setting silently falls back to its default.
  */
 function parseAlpha(value: string, fallback: number) {

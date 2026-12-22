@@ -51,7 +51,7 @@ export interface DrawResult {
 }
 
 const PALETTE = [
-  '#00E5FF', '#FF3D57', '#FFD700', '#00E676', '#E040FB',
+  '#84A4AA', '#FF3D57', '#D9B382', '#7FA873', '#B58CB5',
   '#FF9800', '#29B6F6', '#AB47BC', '#26A69A', '#EC407A',
 ];
 

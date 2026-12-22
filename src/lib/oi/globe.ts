@@ -40,7 +40,7 @@ const LAYERS = ['oi-node-halo', 'oi-node-core', 'oi-label-actor', 'oi-label-agen
  * can change all three (see map-palette); these are the defaults.
  */
 export interface ToneColors { support: string; oppose: string; neutral: string }
-export const DEFAULT_TONES: ToneColors = { support: '#b388ff', oppose: '#ff5ccb', neutral: '#8c7cff' };
+export const DEFAULT_TONES: ToneColors = { support: '#9D94C9', oppose: '#C98BA8', neutral: '#7D7FA8' };
 
 /** A colour lifted toward white: actors read as the brightest points of the web. */
 function lift(hex: string, amount: number): string {
@@ -58,7 +58,7 @@ const LEAN_STOPS: [number, number, number][] = [[0x6e, 0x8b, 0xff], [0xb3, 0x88,
 
 /** OI's lean: indigo toward NO (or lower), magenta toward YES (or higher), violet between. */
 export function leanColor(p: number | null): string {
-  if (p === null || !Number.isFinite(p)) return '#b388ff';
+  if (p === null || !Number.isFinite(p)) return '#9D94C9';
   const x = Math.min(1, Math.max(0, p));
   const [a, b] = x <= 0.5 ? [LEAN_STOPS[0], LEAN_STOPS[1]] : [LEAN_STOPS[1], LEAN_STOPS[2]];
   const t = x <= 0.5 ? x / 0.5 : (x - 0.5) / 0.5;
@@ -71,7 +71,7 @@ export function leanColor(p: number | null): string {
  * question the outcome it works for.
  */
 export function actorTint(s: RunState, move: Move | undefined): string {
-  if (!move) return '#b388ff';
+  if (!move) return '#9D94C9';
   if (s.frame?.kind === 'choice' && move.favors) return outcomeColor(Math.max(0, s.frame.outcomes.indexOf(move.favors)));
   return leanColor(move.push === 'yes' ? 0.88 : move.push === 'no' ? 0.12 : 0.5);
 }

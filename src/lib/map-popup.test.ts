@@ -57,7 +57,7 @@ describe('popupCard', () => {
 
   it('refuses an accent that is not a colour', () => {
     const html = popupCard({ accent: 'red;background:url(x)', kind: 'K', title: 'T' });
-    expect(html).toContain('--osp-accent:#D4AF37');
+    expect(html).toContain('--osp-accent:#D9B382');
   });
 
   it('gives a field with no data no row', () => {

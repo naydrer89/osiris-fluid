@@ -104,7 +104,7 @@ export function Chip({ children, onClick, title, on = false, danger = false, dis
     <button onClick={onClick} title={title} aria-pressed={onClick && !danger ? on : undefined} disabled={disabled || !onClick}
       className={`inline-flex items-center gap-1.5 h-7 px-2.5 rounded-full border text-[9.5px] font-mono tracking-[0.12em] uppercase whitespace-nowrap transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-[var(--border-active)] disabled:cursor-default ${
         on ? 'border-[var(--border-active)] bg-[var(--gold-primary)]/10 text-[var(--gold-light)]'
-          : danger ? 'border-[var(--border-secondary)] text-[var(--text-secondary)] hover:border-[rgba(255,61,61,0.4)] hover:text-[var(--alert-red)] hover:bg-[rgba(255,61,61,0.06)]'
+          : danger ? 'border-[var(--border-secondary)] text-[var(--text-secondary)] hover:border-[rgba(224, 96, 79,0.4)] hover:text-[var(--alert-red)] hover:bg-[rgba(224, 96, 79,0.06)]'
             : 'border-[var(--border-secondary)] text-[var(--text-secondary)] hover:border-[var(--border-primary)] hover:text-[var(--text-heading)] hover:bg-[var(--hover-accent)]'}`}>
       {children}
     </button>

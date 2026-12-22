@@ -5,8 +5,8 @@ import { endpointId, type ApiEndpoint } from './apiCatalog';
 import { CodeBlock, CopyButton, type CodeTab } from './docsPrimitives';
 
 const METHOD_STYLES: Record<string, string> = {
-  GET: 'text-[#00E676] border-[#00E676]/30 bg-[#00E676]/10',
-  POST: 'text-[#FF9500] border-[#FF9500]/30 bg-[#FF9500]/10',
+  GET: 'text-[#7FA873] border-[#7FA873]/30 bg-[#7FA873]/10',
+  POST: 'text-[#D99A4E] border-[#D99A4E]/30 bg-[#D99A4E]/10',
   DELETE: 'text-[#FF5A52] border-[#FF5A52]/30 bg-[#FF5A52]/10',
 };
 
@@ -300,8 +300,8 @@ export default function EndpointCard({ ep, origin }: { ep: ApiEndpoint; origin: 
                 <span
                   className={`text-[10px] font-mono font-bold px-1.5 py-0.5 rounded border ${
                     result.ok
-                      ? 'text-[#00E676] border-[#00E676]/30 bg-[#00E676]/10'
-                      : 'text-[#FF3D3D] border-[#FF3D3D]/30 bg-[#FF3D3D]/10'
+                      ? 'text-[#7FA873] border-[#7FA873]/30 bg-[#7FA873]/10'
+                      : 'text-[#E0604F] border-[#E0604F]/30 bg-[#E0604F]/10'
                   }`}
                 >
                   {result.status || 'ERR'}

@@ -114,7 +114,7 @@ function Rain({ rain, onRain, running, onPlay, onReset, stats }: WaterPanelProps
       <div className="mt-2 text-[10px] tabular-nums text-white/70" aria-live="polite">
         {!started ? <span className="text-white/45">Ready · {totalIn.toFixed(2)} in over {clock(storm)}</span>
           : raining ? <><span style={{ color: BLUE }}>Raining {clock(stats!.time)}</span> of {clock(storm)} · <b className="text-white">{(stats!.fellM * M_TO_IN).toFixed(2)} in</b> fell</>
-          : <><span className="text-[#D4AF37]">Running off · {clock(stats!.time)}</span> · storm over, <b className="text-white">{(stats!.fellM * M_TO_IN).toFixed(2)} in</b> fell</>}
+          : <><span className="text-[#D9B382]">Running off · {clock(stats!.time)}</span> · storm over, <b className="text-white">{(stats!.fellM * M_TO_IN).toFixed(2)} in</b> fell</>}
       </div>
       {started && stats && (
         <dl className="mt-2 grid grid-cols-2 gap-1.5 text-[10px]">

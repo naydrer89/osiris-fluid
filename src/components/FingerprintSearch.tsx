@@ -33,17 +33,17 @@ interface Row {
 }
 
 const STATUS_META: Record<RowStatus, { label: string; color: string; rank: number }> = {
-  verified: { label: 'FOUND', color: '#00E676', rank: 0 },
+  verified: { label: 'FOUND', color: '#7FA873', rank: 0 },
   verifying: { label: 'VERIFYING', color: ACCENT, rank: 0 },
-  unverifiable: { label: 'UNSURE', color: '#FF9500', rank: 1 },
-  blocked: { label: 'BLOCKED', color: '#E040FB', rank: 2 },
-  error: { label: 'NO ANSWER', color: '#FF3D3D', rank: 3 },
+  unverifiable: { label: 'UNSURE', color: '#D99A4E', rank: 1 },
+  blocked: { label: 'BLOCKED', color: '#B58CB5', rank: 2 },
+  error: { label: 'NO ANSWER', color: '#E0604F', rank: 3 },
 };
 
 const CATEGORY_COLOR: Record<Category, string> = {
-  Social: '#3B82F6', Developer: '#87CEEB', Gaming: '#00E676', Video: '#FF3D3D', Music: '#E040FB',
-  Creative: '#FF9500', Writing: '#FFD700', Lifestyle: '#00BCD4', Commerce: '#F7931A',
-  Forums: '#B388FF', Other: '#8A8A85',
+  Social: '#3B82F6', Developer: '#87CEEB', Gaming: '#7FA873', Video: '#E0604F', Music: '#B58CB5',
+  Creative: '#D99A4E', Writing: '#D9B382', Lifestyle: '#00BCD4', Commerce: '#F7931A',
+  Forums: '#9D94C9', Other: '#8A8A85',
 };
 
 const MODES: { id: SearchType; label: string; icon: typeof AtSign; placeholder: string; covers: string }[] = [
@@ -492,7 +492,7 @@ export default function FingerprintSearch({ fp, isFullScreen }: { fp: Fingerprin
           disabled={!running && !fp.query.trim()}
           className="px-3.5 py-2 rounded-lg text-[10px] font-mono font-bold tracking-wider disabled:opacity-30 transition-all flex items-center justify-center gap-1.5 min-w-[88px]"
           style={running
-            ? { background: '#FF3D3D1f', border: '1px solid #FF3D3D55', color: '#FF3D3D' }
+            ? { background: '#E0604F1f', border: '1px solid #E0604F55', color: '#E0604F' }
             : { background: ACCENT, border: `1px solid ${ACCENT}`, color: '#fff' }}
         >
           {running ? <><Square className="w-3 h-3" />STOP</> : <><ArrowRight className="w-3.5 h-3.5" />SEARCH</>}
@@ -545,7 +545,7 @@ export default function FingerprintSearch({ fp, isFullScreen }: { fp: Fingerprin
               <td className="px-1 py-1.5 text-[var(--text-muted)]">{h.type}</td>
               <td className="px-1 py-1.5 text-right text-[var(--text-secondary)]">{h.count}</td>
               <td className="px-2 py-1.5">
-                <span style={{ color: h.status === 'done' ? '#00E676' : h.status === 'stopped' ? '#FF9500' : '#FF3D3D' }}>
+                <span style={{ color: h.status === 'done' ? '#7FA873' : h.status === 'stopped' ? '#D99A4E' : '#E0604F' }}>
                   {h.status === 'fail' ? 'fail' : h.status}
                 </span>
               </td>
@@ -716,7 +716,7 @@ export default function FingerprintSearch({ fp, isFullScreen }: { fp: Fingerprin
           </div>
           <div className="grid grid-cols-4 gap-1.5 mt-2.5">
             {[
-              { label: 'HITS', value: counts.hits, color: '#00E676' },
+              { label: 'HITS', value: counts.hits, color: '#7FA873' },
               { label: 'RULED OUT', value: fp.progress.ruledOut, color: 'var(--text-secondary)' },
               { label: 'BLOCKED', value: counts.blocked, color: STATUS_META.blocked.color },
               { label: 'ELAPSED', value: `${seconds}s`, color: 'var(--text-secondary)' },
@@ -805,12 +805,12 @@ export default function FingerprintSearch({ fp, isFullScreen }: { fp: Fingerprin
           <div key={s.id} className="flex items-center justify-between gap-2 px-3 py-2 border-b last:border-b-0 border-[var(--border-primary)]/60 text-[10px] font-mono">
             <span className="flex items-center gap-2 min-w-0">
               {s.state === 'pending' ? <Loader2 className="w-3 h-3 animate-spin" style={{ color: ACCENT }} />
-                : s.state === 'done' ? <CheckCircle className="w-3 h-3 text-[#00E676]" />
-                : <XCircle className="w-3 h-3 text-[#FF3D3D]" />}
+                : s.state === 'done' ? <CheckCircle className="w-3 h-3 text-[#7FA873]" />
+                : <XCircle className="w-3 h-3 text-[#E0604F]" />}
               <span className="text-[var(--text-primary)] font-bold">{s.label}</span>
               <span className="text-[var(--text-muted)] truncate">{s.via}</span>
             </span>
-            <span className="flex-shrink-0" style={{ color: s.state === 'done' ? '#00E676' : s.state === 'error' ? '#FF3D3D' : ACCENT }}>
+            <span className="flex-shrink-0" style={{ color: s.state === 'done' ? '#7FA873' : s.state === 'error' ? '#E0604F' : ACCENT }}>
               {s.state === 'pending' ? 'CHECKING' : s.state === 'done' ? 'DONE' : 'FAILED'}
             </span>
           </div>
@@ -827,20 +827,20 @@ export default function FingerprintSearch({ fp, isFullScreen }: { fp: Fingerprin
               <span className="text-[10px] font-mono font-bold tracking-widest text-[var(--text-primary)]">{s.label.toUpperCase()}</span>
             </div>
 
-            {s.state === 'error' && <div className="text-[10px] font-mono text-[#FF3D3D]">{s.error}</div>}
+            {s.state === 'error' && <div className="text-[10px] font-mono text-[#E0604F]">{s.error}</div>}
 
             {s.state === 'done' && s.id === 'breach' && (() => {
               const breaches: string[] = s.data?.breaches || [];
               const exposed: string[] = s.data?.data_exposed || [];
               return breaches.length === 0 ? (
-                <div className="text-[10px] font-mono text-[#00E676]">Not found in any known breach corpus.</div>
+                <div className="text-[10px] font-mono text-[#7FA873]">Not found in any known breach corpus.</div>
               ) : (
                 <>
-                  <div className="text-[10px] font-mono text-[#FF9500] mb-1.5">Appears in {breaches.length} known {breaches.length === 1 ? 'breach' : 'breaches'}</div>
+                  <div className="text-[10px] font-mono text-[#D99A4E] mb-1.5">Appears in {breaches.length} known {breaches.length === 1 ? 'breach' : 'breaches'}</div>
                   <div className="flex flex-wrap gap-1 mb-2">
                     {/* The corpus can list one breach name twice. */}
                     {breaches.map((b, i) => (
-                      <span key={`${b}-${i}`} className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-[#FF9500]/10 text-[#FF9500] border border-[#FF9500]/25">{b}</span>
+                      <span key={`${b}-${i}`} className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-[#D99A4E]/10 text-[#D99A4E] border border-[#D99A4E]/25">{b}</span>
                     ))}
                   </div>
                   {exposed.length > 0 && (
@@ -865,7 +865,7 @@ export default function FingerprintSearch({ fp, isFullScreen }: { fp: Fingerprin
                 <>
                   <div className="text-[10px] font-mono text-[var(--text-secondary)] mb-1.5 break-all">{s.data?.domain}</div>
                   {mx.length === 0 ? (
-                    <div className="text-[10px] font-mono text-[#FF9500]">
+                    <div className="text-[10px] font-mono text-[#D99A4E]">
                       {records.length ? 'Null MX — this domain declares it accepts no mail.' : 'No MX records — this domain cannot receive mail.'}
                     </div>
                   ) : (
@@ -883,7 +883,7 @@ export default function FingerprintSearch({ fp, isFullScreen }: { fp: Fingerprin
             {s.state === 'done' && s.id === 'number' && (
               <div className="grid grid-cols-2 gap-x-3 gap-y-1.5">
                 {[
-                  ['Status', s.data?.valid ? 'VALID NUMBER' : 'NOT A VALID NUMBER', s.data?.valid ? '#00E676' : '#FF3D3D'],
+                  ['Status', s.data?.valid ? 'VALID NUMBER' : 'NOT A VALID NUMBER', s.data?.valid ? '#7FA873' : '#E0604F'],
                   ['E.164', s.data?.number],
                   ['International', s.data?.international],
                   ['National', s.data?.national],
