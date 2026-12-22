@@ -94,10 +94,10 @@ describe('buildCss', () => {
     expect(buildCss(settings({ blur: 0 }))).toContain('blur(0px)');
   });
 
-  it('scales the radius utilities but never the pill radius', () => {
+  it('scales the shared radius tokens but never the pill radius', () => {
     const css = buildCss(settings({ radius: 2 }));
-    expect(css).toContain('.rounded-lg { border-radius: 16.0px; }');
-    expect(css).toContain('.rounded-full { border-radius: 9999px; }');
+    expect(css).toContain('--radius-lg: 32.0px;');
+    expect(css).toContain('--radius-pill: 999px;');
   });
 
   it('scopes every rule to the studio attribute', () => {

@@ -56,6 +56,8 @@ export interface StyleSettings {
   grain: number;
   /** The map's on-screen pan/zoom pad. Off leaves the wheel and drag alone. */
   mapControls: boolean;
+  /** Capsule (Apple-style default) or a 12px rounded rectangle. */
+  buttonShape: 'capsule' | 'rounded';
   /** Colours the map itself draws with — see ./map-palette. */
   map: MapPalette;
 }
@@ -103,6 +105,7 @@ export const DEFAULTS: StyleSettings = {
   vignette: 0,
   grain: 0,
   mapControls: true,
+  buttonShape: 'capsule',
   map: MAP_DEFAULTS,
 };
 
@@ -116,6 +119,9 @@ export const PRESETS: Preset[] = [
   { label: 'CRIMSON', patch: { accent: '#ff4d5a', accent2: '#D99A4E', bg: '#0c0204', bgPrimary: '#140407', bgSecondary: '#1e070b', bgTertiary: '#2a0a10', textPrimary: '#ffd9dd', textSecondary: '#c98089', textMuted: '#6e3a42', textHeading: '#ff8f97', glow: 0.35, scanlines: 0 } },
   { label: 'ARCTIC', patch: { accent: '#8fd3ff', accent2: '#4fc3f7', bg: '#04080f', bgPrimary: '#070d18', bgSecondary: '#0b1524', bgTertiary: '#101f33', textPrimary: '#e3f2fd', textSecondary: '#90a4b8', textMuted: '#4a5d70', textHeading: '#c9e7ff', glow: 0.25, scanlines: 0 } },
   { label: 'BLACKOUT', patch: { accent: '#9e9e9e', accent2: '#616161', bg: '#000000', bgPrimary: '#070707', bgSecondary: '#0e0e0e', bgTertiary: '#161616', textPrimary: '#e0e0e0', textSecondary: '#8a8a8a', textMuted: '#4a4a4a', textHeading: '#f0f0f0', glow: 0.08, scanlines: 0 } },
+  { label: 'APPLE', patch: { accent: '#e8e8ed', accent2: '#8e8e93', bg: '#0b0b0d', bgPrimary: '#111113', bgSecondary: '#1a1a1d', bgTertiary: '#242428', textPrimary: '#f5f5f7', textSecondary: '#a1a1a6', textMuted: '#6e6e73', textHeading: '#ffffff', glow: 0.12, scanlines: 0, radius: 1.15, buttonShape: 'capsule' } },
+  { label: 'OCEAN', patch: { accent: '#7fb4d6', accent2: '#5fd4c4', bg: '#04101a', bgPrimary: '#06141f', bgSecondary: '#0a1c2a', bgTertiary: '#102836', textPrimary: '#e3eef5', textSecondary: '#8aa3b2', textMuted: '#4c6372', textHeading: '#c9e7f7', glow: 0.22, scanlines: 0 } },
+  { label: 'SUNSET', patch: { accent: '#e89a6b', accent2: '#c98ba8', bg: '#120b0a', bgPrimary: '#180e0c', bgSecondary: '#21130f', bgTertiary: '#2d1a14', textPrimary: '#f2e7df', textSecondary: '#b39c8c', textMuted: '#6e5a4d', textHeading: '#ffd9c2', glow: 0.24, scanlines: 0 } },
 ];
 
 /* ── Colour helpers ── */
@@ -206,6 +212,7 @@ export function sanitize(input: unknown, base: StyleSettings): StyleSettings {
     vignette: normNum(o.vignette, base.vignette, 0, 1),
     grain: normNum(o.grain, base.grain, 0, 0.3),
     mapControls: normBool(o.mapControls, base.mapControls),
+    buttonShape: o.buttonShape === 'capsule' || o.buttonShape === 'rounded' ? o.buttonShape : base.buttonShape,
     map: normMap(o.map, base.map),
   };
 }
@@ -259,6 +266,7 @@ export function buildVars(s: StyleSettings): Record<string, string> {
     '--text-heading': s.textHeading,
     '--font-body': s.fontUi,
     '--font-hud': s.fontMono,
+    '--btn-radius': s.buttonShape === 'rounded' ? '12px' : '999px',
     ...Object.fromEntries(MAP_PALETTE_KEYS.map(k => [MAP_VARS[k], s.map[k]])),
   };
 }
@@ -298,12 +306,17 @@ export function buildCss(s: StyleSettings): string {
   if (s.radius !== 1) {
     const r = (px: number) => `${(px * s.radius).toFixed(1)}px`;
     blocks.push(
-      `${at} .rounded { border-radius: ${r(4)}; }
-${at} .rounded-md { border-radius: ${r(6)}; }
-${at} .rounded-lg { border-radius: ${r(8)}; }
-${at} .rounded-xl { border-radius: ${r(12)}; }
-${at} .rounded-2xl { border-radius: ${r(16)}; }
-${at} .rounded-full { border-radius: 9999px; }`,
+      `${at} {
+  --radius-xs: ${r(8)};
+  --radius-sm: ${r(10)};
+  --radius-md: ${r(12)};
+  --radius-lg: ${r(16)};
+  --radius-xl: ${r(22)};
+  --radius-2xl: ${r(22)};
+  --radius-3xl: ${r(22)};
+  --radius-4xl: ${r(22)};
+  --radius-pill: 999px;
+}`,
     );
   }
 

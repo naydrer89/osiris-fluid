@@ -164,6 +164,21 @@ function specimens(s: StyleSettings): { title: string; items: Specimen[] }[] {
       ],
     },
     {
+      title: 'Buttons',
+      items: [
+        {
+          k: 'buttonShape', label: 'Shape', where: 'Every button in the app: capsule or rounded.',
+          body: (
+            <>
+              <span className="btn btn-sm">Default</span>
+              <span className="btn btn-primary btn-sm">Primary</span>
+              <span className="btn btn-secondary btn-sm">Secondary</span>
+            </>
+          ),
+        },
+      ],
+    },
+    {
       title: 'Signal',
       items: [
         {

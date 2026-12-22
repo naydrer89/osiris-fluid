@@ -3,8 +3,9 @@
 import { memo, useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { motion } from 'framer-motion';
-import { X, RotateCcw, Copy, Check, ClipboardPaste, Undo2, Maximize2, Minimize2 } from 'lucide-react';
+import { X, RotateCcw, Copy, Check, ClipboardPaste, Undo2, Maximize2, Minimize2, Sparkles, Loader2 } from 'lucide-react';
 import { MAP_DEFAULTS, type MapPaletteKey } from '@/lib/map-palette';
+import { AI_PROMPTS, improveContrast } from '@/lib/ai-theme';
 import {
   applySettings,
   FONT_MONO,
@@ -195,6 +196,11 @@ function StyleStudio({ onClose, isMobile }: { onClose: () => void; isMobile?: bo
      `pointed` is the control in hand. */
   const [full, setFull] = useState(false);
   const [pointed, setPointed] = useState<ControlKey | null>(null);
+  const [aiPrompt, setAiPrompt] = useState('');
+  const [aiBusy, setAiBusy] = useState(false);
+  const [aiNote, setAiNote] = useState<string | null>(null);
+  const [aiBy, setAiBy] = useState<'gemini' | 'local' | null>(null);
+  const [aiError, setAiError] = useState<string | null>(null);
   const initialised = useRef(false);
   /**
    * Until the user actually changes something there is nothing to override.
@@ -279,6 +285,37 @@ function StyleStudio({ onClose, isMobile }: { onClose: () => void; isMobile?: bo
     } catch { /* not JSON, or clipboard blocked */ }
   };
 
+  const generateWithAi = async (q?: string) => {
+    const prompt = (q ?? aiPrompt).trim();
+    if (!prompt) return;
+    setAiBusy(true);
+    setAiError(null);
+    setAiNote(null);
+    try {
+      const res = await fetch('/api/ai/theme', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ prompt, current: s }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Theme generation failed');
+      if (data.patch) edit(sanitize(data.patch, s ?? readTheme()));
+      setAiNote(data.explanation || data.name || 'Theme applied');
+      setAiBy(data.generatedBy || 'local');
+    } catch (e) {
+      setAiError(e instanceof Error ? e.message : 'Theme generation failed');
+    } finally {
+      setAiBusy(false);
+    }
+  };
+
+  const fixContrast = () => {
+    if (!s) return;
+    edit(improveContrast(s));
+    setAiNote('Text contrast raised against the background');
+    setAiBy(null);
+  };
+
   const point = (row: Element | null | undefined) => {
     setPointed((row?.getAttribute('data-k') as ControlKey | undefined) ?? null);
   };
@@ -360,6 +397,57 @@ function StyleStudio({ onClose, isMobile }: { onClose: () => void; isMobile?: bo
         onPointerLeave={full ? e => { if (e.pointerType === 'mouse') point(document.activeElement?.closest('[data-k]')); } : undefined}
         onBlur={full ? e => point((e.relatedTarget as Element | null)?.closest('[data-k]') ?? e.currentTarget.querySelector('[data-k]:hover')) : undefined}
       >
+        <Section title="AI theme">
+          <div className="flex flex-col gap-1.5 pt-1">
+            <form
+              onSubmit={e => { e.preventDefault(); generateWithAi(); }}
+              className="flex items-center gap-1.5"
+            >
+              <input
+                value={aiPrompt}
+                onChange={e => setAiPrompt(e.target.value)}
+                placeholder="Describe a look: warm sunset, apple glass..."
+                aria-label="Describe a theme for AI"
+                maxLength={500}
+                className="min-w-0 flex-1 h-8 rounded-full border border-white/10 bg-white/[0.04] px-3 text-[11px] text-[var(--text-primary)] placeholder:text-white/25 outline-none focus:border-[var(--border-active)]"
+              />
+              <button
+                type="submit"
+                disabled={aiBusy || !aiPrompt.trim()}
+                className="btn btn-primary btn-sm shrink-0"
+                title="Generate a theme with AI"
+              >
+                {aiBusy ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Sparkles className="w-3.5 h-3.5" />}
+                Generate
+              </button>
+            </form>
+            <div className="flex flex-wrap gap-1">
+              {AI_PROMPTS.map(p => (
+                <button
+                  key={p}
+                  type="button"
+                  onClick={() => { setAiPrompt(p); generateWithAi(p); }}
+                  disabled={aiBusy}
+                  className="px-2 py-1 rounded-full border border-white/10 text-[9px] font-mono tracking-wide text-white/45 hover:text-white/80 hover:border-white/25 hover:bg-white/5 transition-colors disabled:opacity-40"
+                >
+                  {p}
+                </button>
+              ))}
+            </div>
+            <div className="flex items-center gap-1.5 min-w-0">
+              <button type="button" onClick={fixContrast} className="btn btn-ghost btn-sm shrink-0" title="Raise text contrast against the background">
+                Fix contrast
+              </button>
+              {aiNote && (
+                <span className="text-[9px] font-mono text-white/35 truncate flex-1" title={aiNote}>
+                  {aiBy === 'gemini' ? 'AI: ' : ''}{aiNote}
+                </span>
+              )}
+            </div>
+            {aiError && <span className="text-[9px] font-mono text-[var(--alert-red)]">{aiError}</span>}
+          </div>
+        </Section>
+
         <Section title="Preset">
           <div className="grid grid-cols-3 gap-1 pt-1">
             {PRESETS.map(p => (
@@ -433,6 +521,17 @@ function StyleStudio({ onClose, isMobile }: { onClose: () => void; isMobile?: bo
           <Row k="borderAlpha" label="Border"><Slider label="Border strength" value={s.borderAlpha} min={0} max={0.6} step={0.01} onChange={v => set('borderAlpha', v)} format={v => `${Math.round(v * 100)}%`} /></Row>
           <Row k="blur" label="Blur"><AutoSlider label="Backdrop blur" value={s.blur} min={0} max={64} step={1} whenEnabled={24} onChange={v => set('blur', v)} format={v => `${v}px`} /></Row>
           <Row k="radius" label="Radius"><Slider label="Corner radius" value={s.radius} min={0} max={2.5} step={0.05} onChange={v => set('radius', v)} format={v => `${v.toFixed(2)}x`} /></Row>
+        </Section>
+
+        <Section title="Buttons">
+          <Row k="buttonShape" label="Shape">
+            <Segmented
+              label="Button shape"
+              options={[{ label: 'CAPSULE', value: 'capsule' }, { label: 'ROUNDED', value: 'rounded' }]}
+              value={s.buttonShape}
+              onChange={v => set('buttonShape', v as StyleSettings['buttonShape'])}
+            />
+          </Row>
         </Section>
 
         <Section title="Text">
