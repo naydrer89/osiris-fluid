@@ -153,6 +153,21 @@ body.theme-ghost {
   --font-mono: var(--font-hud);
 }
 
+/* ── One corner-radius scale for the whole UI — Apple-style continuous steps ──
+   Small marks 8px, controls 10–12px, cards 16px, panels/sheets/dock 22px,
+   buttons and badges are capsules. Mirrored into Tailwind's radius utilities. */
+@theme {
+  --radius-xs: 8px;
+  --radius-sm: 10px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 22px;
+  --radius-2xl: 22px;
+  --radius-3xl: 22px;
+  --radius-4xl: 22px;
+  --radius-pill: 999px;
+}
+
 /* ── Base ── */
 * { box-sizing: border-box; }
 
@@ -211,7 +226,7 @@ html:has(.docs-root) body {
   backdrop-filter: blur(26px) saturate(1.8) brightness(1.06);
   border: 1px solid rgba(255, 255, 255, 0.09);
   border-top-color: rgba(255, 255, 255, 0.14);
-  border-radius: 16px;
+  border-radius: var(--radius-xl);
   box-shadow:
     0 16px 40px rgba(0, 0, 0, 0.42),
     inset 0 1px 0 rgba(255, 255, 255, 0.07);
@@ -228,7 +243,7 @@ html:has(.docs-root) body {
   backdrop-filter: blur(20px) saturate(1.7) brightness(1.05);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-top-color: rgba(255, 255, 255, 0.12);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
 }
 
 /* ── Osiris Gold Glow ── */
@@ -352,7 +367,7 @@ html:has(.docs-root) body {
   padding: 11px 14px 12px;
   background: rgba(0, 0, 0, 0.96);
   border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 3px;
+  border-radius: var(--radius-md);
   box-shadow: 0 14px 36px rgba(0, 0, 0, 0.7);
   color: #E8E6E0;
   font-family: var(--font-hud);
@@ -401,8 +416,8 @@ html:has(.docs-root) body {
 /* A time window: issued at the left, expiry at the right, a tick at now. */
 .osp-span { margin-top: 10px; padding: 9px 0 8px; border-top: 1px solid var(--osp-line); border-bottom: 1px solid var(--osp-line); }
 .osp-figs + .osp-span { margin-top: 0; border-top: 0; }
-.osp-span-bar { position: relative; height: 3px; border-radius: 2px; background: rgba(255, 255, 255, 0.08); }
-.osp-span-bar i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 2px; background: var(--osp-accent); opacity: 0.75; }
+.osp-span-bar { position: relative; height: 3px; border-radius: var(--radius-pill); background: rgba(255, 255, 255, 0.08); }
+.osp-span-bar i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: var(--radius-pill); background: var(--osp-accent); opacity: 0.75; }
 .osp-span-bar b { position: absolute; top: -3px; width: 2px; height: 9px; margin-left: -1px; background: #F2EFE8; box-shadow: 0 0 0 2px #000; }
 .osp-span-ends { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-top: 6px; font-size: 10px; color: var(--osp-dim); white-space: nowrap; }
 .osp-span-ends em { font-style: normal; font-weight: 600; color: #F2EFE8; }
@@ -581,7 +596,7 @@ html:has(.docs-root) body {
 
 /* ── Layer Toggle Switch ── */
 .layer-toggle {
-  position: relative; width: 28px; height: 14px; border-radius: 7px;
+  position: relative; width: 28px; height: 14px; border-radius: var(--radius-pill);
   background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.08);
   cursor: pointer; transition: all 0.3s ease; flex-shrink: 0;
 }
@@ -616,7 +631,7 @@ html:has(.docs-root) body {
   position: fixed;
   bottom: 0; left: 0; right: 0;
   max-height: 55vh;
-  border-radius: 22px 22px 0 0;
+  border-radius: var(--radius-xl) var(--radius-xl) 0 0;
   overflow-y: auto;
   z-index: 400;
   transform: translateY(100%);
@@ -644,7 +659,7 @@ html:has(.docs-root) body {
   position: relative;
   width: 44px; height: 5px;
   background: rgba(255, 255, 255, 0.3);
-  border-radius: 4px;
+  border-radius: var(--radius-pill);
   margin: 6px auto 2px;
   touch-action: none;
   cursor: grab;
@@ -676,7 +691,7 @@ html:has(.docs-root) body {
   padding: 4px 2px;
   gap: 0;
   margin: 0 6px 8px;
-  border-radius: 22px;
+  border-radius: var(--radius-xl);
   background: rgba(26, 26, 24, 0.42);
   -webkit-backdrop-filter: blur(32px) saturate(190%) brightness(1.08);
   backdrop-filter: blur(32px) saturate(190%) brightness(1.08);
@@ -687,7 +702,7 @@ html:has(.docs-root) body {
 
 .mobile-nav-btn {
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
-  min-height: 44px; padding: 4px 4px; border-radius: 12px;
+  min-height: 44px; padding: 4px 4px; border-radius: var(--radius-pill);
   font-family: var(--font-hud); font-size: 8px; line-height: 1; letter-spacing: 0.06em;
   color: var(--text-secondary); background: transparent;
   border: none; cursor: pointer;
@@ -744,7 +759,7 @@ html:has(.docs-root) body {
   .maplibregl-popup-close-button { font-size: 18px !important; padding: 4px 8px !important; }
 
   /* Glass panel mobile tweaks */
-  .glass-panel:not(.mobile-nav-inner) { border-radius: 12px; }
+  .glass-panel:not(.mobile-nav-inner) { border-radius: var(--radius-xl); }
 
   /* Status bar mobile */
   .status-bar-desktop { display: none !important; }
@@ -815,7 +830,7 @@ html:has(.docs-root) body {
   position: relative;
   overflow: hidden;
   background: var(--bg-tertiary);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
 }
 
 .skeleton-shimmer::after {
@@ -843,7 +858,7 @@ html:has(.docs-root) body {
   backdrop-filter: blur(24px) saturate(1.3);
   -webkit-backdrop-filter: blur(24px) saturate(1.3);
   border: 1px solid var(--border-primary);
-  border-radius: 14px;
+  border-radius: var(--radius-xl);
   box-shadow:
     0 4px 30px rgba(0, 0, 0, 0.5),
     0 1px 0 rgba(var(--gold-rgb), 0.06) inset,
@@ -1086,35 +1101,42 @@ html:has(.docs-root) body {
 .btn-tactical {
   position: relative;
   overflow: hidden;
-  font-family: var(--font-hud);
-  font-size: 11px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
   color: var(--text-primary);
-  background: rgba(var(--gold-rgb), 0.08);
-  border: 1px solid var(--border-primary);
-  border-radius: 8px;
-  padding: 10px 20px;
+  background: rgba(255, 255, 255, 0.08);
+  -webkit-backdrop-filter: blur(20px) saturate(1.6);
+  backdrop-filter: blur(20px) saturate(1.6);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-top-color: rgba(255, 255, 255, 0.22);
+  border-radius: var(--radius-pill);
+  padding: 10px 22px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 6px 18px rgba(0, 0, 0, 0.28);
   cursor: pointer;
   transition:
-    transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1),
-    box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1),
-    border-color 0.3s cubic-bezier(0.4, 0, 0.2, 1),
-    background 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  will-change: transform;
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.25s ease,
+    scale 0.18s cubic-bezier(0.2, 0.9, 0.25, 1.15);
+  will-change: scale;
 }
 
 .btn-tactical:hover {
-  background: rgba(var(--gold-rgb), 0.14);
-  border-color: var(--border-active);
-  box-shadow:
-    0 0 20px rgba(var(--gold-rgb), 0.12),
-    0 0 50px rgba(var(--gold-rgb), 0.06);
+  background: rgba(255, 255, 255, 0.13);
+  border-color: rgba(255, 255, 255, 0.22);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 8px 24px rgba(0, 0, 0, 0.32);
 }
 
 .btn-tactical:active {
-  transform: scale(0.97);
-  transition-duration: 0.08s;
+  scale: 0.96;
 }
 
 .btn-tactical:active::after {
@@ -1127,16 +1149,16 @@ html:has(.docs-root) body {
 }
 
 .btn-tactical--cyan {
-  background: rgba(var(--cyan-rgb), 0.08);
-  border-color: var(--border-cyan);
+  background: rgba(var(--cyan-rgb), 0.12);
+  border-color: rgba(var(--cyan-rgb), 0.26);
+  border-top-color: rgba(var(--cyan-rgb), 0.36);
+  color: #DCE7E9;
 }
 
 .btn-tactical--cyan:hover {
-  background: rgba(var(--cyan-rgb), 0.14);
-  border-color: rgba(var(--cyan-rgb), 0.4);
-  box-shadow:
-    0 0 20px rgba(var(--cyan-rgb), 0.1),
-    0 0 50px rgba(var(--cyan-rgb), 0.05);
+  background: rgba(var(--cyan-rgb), 0.18);
+  border-color: rgba(var(--cyan-rgb), 0.36);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 8px 24px rgba(0, 0, 0, 0.3);
 }
 
 /* ─────────────────────────────────────────────────────────────
@@ -1215,7 +1237,7 @@ html:has(.docs-root) body {
   letter-spacing: 0.14em;
   text-transform: uppercase;
   padding: 4px 10px;
-  border-radius: 6px;
+  border-radius: var(--radius-pill);
   border: 1px solid;
 }
 
@@ -1253,7 +1275,7 @@ html:has(.docs-root) body {
 .data-grid-cell {
   padding: 8px 12px;
   border: 1px solid transparent;
-  border-radius: 6px;
+  border-radius: var(--radius-md);
   font-family: var(--font-hud);
   font-size: 11px;
   color: var(--text-secondary);
@@ -1304,7 +1326,7 @@ html:has(.docs-root) body {
   backdrop-filter: blur(20px) saturate(1.2);
   -webkit-backdrop-filter: blur(20px) saturate(1.2);
   border: 1px solid var(--border-primary);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   box-shadow:
     0 8px 32px rgba(0, 0, 0, 0.6),
     0 0 12px rgba(var(--gold-rgb), 0.06);
@@ -1354,7 +1376,7 @@ html:has(.docs-root) body {
   width: 100%;
   height: 4px;
   background: var(--bg-tertiary);
-  border-radius: 4px;
+  border-radius: var(--radius-pill);
   overflow: hidden;
   border: 1px solid var(--border-secondary);
 }
@@ -1367,7 +1389,7 @@ html:has(.docs-root) body {
     var(--gold-primary) 50%,
     var(--gold-light) 100%
   );
-  border-radius: 4px;
+  border-radius: var(--radius-pill);
   box-shadow: 0 0 12px var(--gold-glow);
   transition: width 0.6s cubic-bezier(0.16, 1, 0.3, 1);
   position: relative;
@@ -1419,7 +1441,7 @@ html:has(.docs-root) body {
   position: relative;
   width: 42px;
   height: 22px;
-  border-radius: 12px;
+  border-radius: var(--radius-pill);
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid rgba(255, 255, 255, 0.1);
   cursor: pointer;
@@ -1469,7 +1491,7 @@ html:has(.docs-root) body {
   left: 6px;
   right: 6px;
   height: 12px;
-  border-radius: 6px;
+  border-radius: var(--radius-pill);
   background: linear-gradient(
     90deg,
     rgba(var(--gold-rgb), 0.05),
@@ -1781,7 +1803,7 @@ html:has(.docs-root) body {
   align-items: center;
   gap: 4px;
   padding: 2px 8px;
-  border-radius: 3px;
+  border-radius: var(--radius-pill);
   font-family: var(--font-hud);
   font-size: 9px;
   font-weight: 600;
@@ -1930,7 +1952,7 @@ html:has(.docs-root) body {
   justify-content: center;
   width: 32px;
   height: 32px;
-  border-radius: 6px;
+  border-radius: var(--radius-pill);
   border: 1px solid var(--border-secondary);
   background: transparent;
   color: var(--text-muted);
@@ -2212,7 +2234,7 @@ html:has(.docs-root) body {
   color: var(--text-secondary);
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid var(--border-secondary);
-  border-radius: 100px;
+  border-radius: var(--radius-pill);
   white-space: nowrap;
   transition:
     background 0.2s ease,
@@ -2487,7 +2509,7 @@ html:has(.docs-root) body {
   align-items: center;
   gap: 10px;
   padding: 8px 12px;
-  border-radius: 6px;
+  border-radius: var(--radius-md);
   font-family: var(--font-body);
   font-size: 12px;
   color: var(--text-secondary);
@@ -2533,7 +2555,7 @@ html:has(.docs-root) body {
   color: var(--text-muted);
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid var(--border-secondary);
-  border-radius: 4px;
+  border-radius: var(--radius-pill);
   line-height: 1.6;
   white-space: nowrap;
   vertical-align: middle;
@@ -2764,7 +2786,7 @@ input[type="range"]::-moz-range-thumb {
   letter-spacing: 0.18em;
   text-transform: uppercase;
   padding: 2px 6px;
-  border-radius: 4px;
+  border-radius: var(--radius-pill);
   border: 1px solid currentColor;
   opacity: 0.85;
 }
@@ -2777,7 +2799,7 @@ input[type="range"]::-moz-range-thumb {
   color: var(--text-secondary);
   background: rgba(var(--gold-rgb), 0.06);
   border: 1px solid rgba(var(--gold-rgb), 0.12);
-  border-radius: 4px;
+  border-radius: var(--radius-sm);
   padding: 1px 5px;
 }
 
@@ -2827,20 +2849,20 @@ body.theme-ghost {
   justify-content: center;
   gap: 8px;
   height: 40px;
-  padding: 0 18px;
-  border-radius: 8px;
-  font-family: var(--font-hud);
-  font-size: 11px;
+  padding: 0 20px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-body);
+  font-size: 14px;
   font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  letter-spacing: 0;
+  text-transform: none;
   color: #0B0B0B;
   background: linear-gradient(180deg, var(--gold-light), var(--gold-primary));
   box-shadow: 0 1px 0 rgba(255, 255, 255, 0.25) inset, 0 6px 18px rgba(var(--gold-rgb), 0.18);
   transition: filter 0.2s ease, box-shadow 0.2s ease, transform 0.08s ease;
 }
 .oi-btn-primary:hover, .tool-btn-primary:hover { filter: brightness(1.06); box-shadow: 0 1px 0 rgba(255, 255, 255, 0.3) inset, 0 8px 24px rgba(var(--gold-rgb), 0.28); }
-.oi-btn-primary:active, .tool-btn-primary:active { transform: scale(0.985); }
+.oi-btn-primary:active, .tool-btn-primary:active { scale: 0.96; }
 .oi-btn-primary:focus-visible, .tool-btn-primary:focus-visible { outline: 2px solid rgba(var(--gold-rgb), 0.6); outline-offset: 2px; }
 .oi-btn-primary:disabled, .tool-btn-primary:disabled { color: rgba(var(--gold-rgb), 0.55); background: rgba(var(--gold-rgb), 0.08); box-shadow: inset 0 0 0 1px rgba(var(--gold-rgb), 0.2); filter: none; cursor: default; }
 /* The quiet button beside it: a gold outline. */
@@ -2849,20 +2871,26 @@ body.theme-ghost {
   align-items: center;
   justify-content: center;
   gap: 6px;
-  height: 30px;
-  padding: 0 12px;
-  border-radius: 7px;
-  font-family: var(--font-hud);
-  font-size: 10px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--gold-light);
-  border: 1px solid rgba(var(--gold-rgb), 0.35);
-  background: rgba(var(--gold-rgb), 0.06);
-  transition: background 0.2s ease, border-color 0.2s ease;
+  height: 32px;
+  padding: 0 14px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--text-primary);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-top-color: rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.07);
+  -webkit-backdrop-filter: blur(18px) saturate(1.6);
+  backdrop-filter: blur(18px) saturate(1.6);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  transition: background-color 0.2s ease, border-color 0.2s ease, scale 0.18s cubic-bezier(0.2, 0.9, 0.25, 1.15);
 }
-.oi-btn:hover { background: rgba(var(--gold-rgb), 0.12); border-color: rgba(var(--gold-rgb), 0.55); }
-.oi-btn:focus-visible { outline: 2px solid rgba(var(--gold-rgb), 0.5); outline-offset: 2px; }
+.oi-btn:hover { background: rgba(255, 255, 255, 0.12); border-color: rgba(255, 255, 255, 0.22); }
+.oi-btn:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 2px; }
+.oi-btn:active:not(:disabled) { scale: 0.96; }
 .oi-btn:disabled { opacity: 0.4; pointer-events: none; }
 .oi-select option { background: var(--oi-solid); }
 /* Search and Directions sit over the busiest part of the map: nearly solid, so labels underneath never read through. */
@@ -2927,6 +2955,88 @@ path.oi-graph-in { animation: oi-edge-in 0.9s ease-out both; }
 }
 
 /* ═══════════════════════════════════════════════════════════════
+   UNIFIED RADIUS & APPLE-STYLE BUTTONS
+   One corner scale for surfaces; every button is a capsule control
+   with the same material, spring press and focus ring.
+   ═══════════════════════════════════════════════════════════════ */
+
+/* Tailwind's base `rounded` and the old arbitrary pixel radii resolve to the
+   same scale as everything else. */
+.rounded { border-radius: var(--radius-sm); }
+.rounded-\[1px\], .rounded-\[2px\], .rounded-\[4px\], .rounded-\[5px\] { border-radius: var(--radius-xs); }
+
+/* Base shape and motion for every button in the app. Colour comes from the
+   button's own classes; the shape and the press belong to the system. */
+button {
+  border-radius: var(--radius-pill);
+  transition:
+    background-color 0.22s ease,
+    border-color 0.22s ease,
+    color 0.22s ease,
+    box-shadow 0.22s ease,
+    filter 0.22s ease,
+    scale 0.18s cubic-bezier(0.2, 0.9, 0.25, 1.15);
+}
+
+/* Shared Apple-style capsule material. Add `btn` plus one variant, or use
+   `btn-icon` for a round icon button. */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 16px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-top-color: rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.08);
+  -webkit-backdrop-filter: blur(20px) saturate(1.6);
+  backdrop-filter: blur(20px) saturate(1.6);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 6px 18px rgba(0, 0, 0, 0.28);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0;
+  text-transform: none;
+  cursor: pointer;
+}
+.btn:hover { background: rgba(255, 255, 255, 0.13); border-color: rgba(255, 255, 255, 0.22); }
+.btn:active:not(:disabled) { scale: 0.96; }
+.btn:disabled { opacity: 0.4; cursor: default; }
+
+.btn-primary {
+  color: #17140F;
+  background: linear-gradient(180deg, var(--gold-light), var(--gold-primary));
+  border-color: rgba(255, 255, 255, 0.28);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 8px 22px rgba(var(--gold-rgb), 0.22);
+}
+.btn-primary:hover { background: linear-gradient(180deg, var(--gold-light), var(--gold-primary)); filter: brightness(1.06); }
+
+.btn-secondary {
+  color: var(--gold-light);
+  background: rgba(var(--gold-rgb), 0.12);
+  border-color: rgba(var(--gold-rgb), 0.28);
+  border-top-color: rgba(var(--gold-rgb), 0.4);
+}
+.btn-secondary:hover { background: rgba(var(--gold-rgb), 0.18); border-color: rgba(var(--gold-rgb), 0.42); }
+
+.btn-ghost {
+  color: var(--text-secondary);
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.btn-ghost:hover { color: var(--text-primary); background: rgba(255, 255, 255, 0.08); border-color: transparent; }
+
+.btn-sm { min-height: 28px; padding: 0 12px; font-size: 12px; }
+.btn-icon { width: 36px; height: 36px; padding: 0; }
+
+/* ═══════════════════════════════════════════════════════════════
    FLUID INTERFACE — Apple-style response, materials, typography
    ═══════════════════════════════════════════════════════════════ */
 
@@ -2980,6 +3090,7 @@ button, a, [role="button"] {
   }
   .crt-scanlines { display: none; }
   .animate-ticker { animation: none; }
+  button, .btn { transition: none; }
 }
 
 /* Reduced transparency: make glass surfaces solid and drop the blur. */

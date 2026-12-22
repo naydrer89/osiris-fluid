@@ -143,7 +143,7 @@ function ViewSegment({ active, onClick, title, icon: Icon, label, layoutId }: {
       title={title}
       aria-label={title}
       aria-pressed={active}
-      className={`relative flex items-center gap-1.5 px-3 py-1.5 rounded-md text-[10px] font-mono font-medium tracking-[0.18em] transition-colors duration-200 ${
+      className={`relative flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[10px] font-sans font-medium tracking-[0.06em] transition-colors duration-200 ${
         active ? 'text-[var(--gold-light)]' : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
       }`}
     >
@@ -151,7 +151,7 @@ function ViewSegment({ active, onClick, title, icon: Icon, label, layoutId }: {
         <motion.span
           layoutId={layoutId}
           transition={{ type: 'spring', bounce: 0, duration: 0.35 }}
-          className="absolute inset-0 rounded-md border border-[var(--border-active)] bg-[var(--gold-primary)]/10 shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_0_14px_var(--gold-glow)]"
+          className="absolute inset-0 rounded-full border border-[var(--border-active)] bg-[var(--gold-primary)]/10 shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_0_14px_var(--gold-glow)]"
         />
       )}
       <Icon className="w-3.5 h-3.5 relative z-10" />
@@ -1838,7 +1838,7 @@ export default function Dashboard() {
         style={{ left: isMobile ? '12px' : '120px' }}
       >
         {/* Unified Control Strip */}
-        <div className="chrome-strip flex items-center gap-[3px] p-[3px] pointer-events-auto rounded-xl">
+        <div className="chrome-strip flex items-center gap-[3px] p-[3px] pointer-events-auto rounded-full">
           <ViewSegment layoutId="view-projection" active={mapProjection === 'globe'} onClick={() => setMapProjection('globe')} title="3D Globe" icon={Globe} label="3D" />
           <ViewSegment layoutId="view-projection" active={mapProjection === 'mercator'} onClick={selectFlatMap} title="2D Map" icon={MapPinned} label="2D" />
           <div className="w-px h-5 mx-1 bg-[var(--border-secondary)]" />
