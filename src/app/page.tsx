@@ -2,7 +2,7 @@
 
 import { useEffect, useLayoutEffect, useState, useRef, useCallback, useMemo } from 'react';
 import dynamic from 'next/dynamic';
-import { motion, AnimatePresence, MotionConfig, useDragControls } from 'framer-motion';
+import { motion, AnimatePresence, MotionConfig, useDragControls, useReducedMotion } from 'framer-motion';
 import { Layers, BarChart3, Newspaper, Search, X, Globe, MapPinned, Route, Radar, Satellite, Moon, ExternalLink, AlertTriangle, Activity, Database, Wifi, Play, Network, Crosshair, Bluetooth, Pentagon, Radio , PenLine, Orbit, Mountain } from 'lucide-react';
 import { type TerrainStatus } from '@/lib/map-terrain';
 import { loadCameraCatalog, mergeCameraCatalog } from '@/lib/camera-catalog';
@@ -157,6 +157,50 @@ function ViewSegment({ active, onClick, title, icon: Icon, label, layoutId }: {
       <Icon className="w-3.5 h-3.5 relative z-10" />
       <span className="hidden md:inline relative z-10">{label}</span>
     </button>
+  );
+}
+
+interface DockButtonProps {
+  icon: React.ReactNode;
+  title: string;
+  tip: string;
+  tone?: 'gold' | 'cyan' | 'red';
+  active?: boolean;
+  onClick: () => void;
+  badge?: number;
+  subLabel?: string;
+  pulse?: boolean;
+  hideTip?: boolean;
+  searchToggle?: boolean;
+  itemRef?: React.Ref<HTMLDivElement>;
+  children?: React.ReactNode;
+}
+
+/* One tool in the right-hand floating dock: a circular material button with
+   press feedback on pointer-down, and a material tooltip that grows out of its
+   right edge. Any panel opened by the tool renders through AnimatePresence so
+   it materializes from the button instead of appearing in place. */
+function DockButton({ icon, title, tip, tone = 'gold', active = false, onClick, badge, subLabel, pulse, hideTip, searchToggle, itemRef, children }: DockButtonProps) {
+  return (
+    <div ref={itemRef} className="dock-item relative flex items-center justify-center">
+      <button
+        type="button"
+        onClick={onClick}
+        title={title}
+        aria-label={title}
+        aria-expanded={active}
+        data-search-toggle={searchToggle ? '' : undefined}
+        className={`dock-btn dock-btn--${tone} ${active ? 'is-active' : ''} ${subLabel ? 'dock-btn--main' : ''}`}
+      >
+        {icon}
+        {subLabel && <span className="dock-btn__sub">{subLabel}</span>}
+        {!!badge && <span className="dock-btn__badge">{badge}</span>}
+        {pulse && <span className="dock-btn__pulse animate-pulse" aria-hidden="true" />}
+        {active && <span className="dock-btn__marker" aria-hidden="true" />}
+      </button>
+      {!hideTip && <span className="dock-tip" role="presentation">{tip}</span>}
+      <AnimatePresence>{children}</AnimatePresence>
+    </div>
   );
 }
 
@@ -524,6 +568,13 @@ export default function Dashboard() {
   }, []);
 
   const isMobile = useIsMobile();
+  const prefersReduced = useReducedMotion();
+  const reduce = prefersReduced === true;
+  /* Dock panels materialize from the rail: they grow from the right edge with
+     no overshoot, and fall back to a short cross-fade when motion is reduced. */
+  const dockPanel = reduce
+    ? { initial: { opacity: 0 }, animate: { opacity: 1 }, exit: { opacity: 0, transition: { duration: 0.12 } }, transition: { duration: 0.16 } }
+    : { initial: { opacity: 0, scale: 0.96, x: 18 }, animate: { opacity: 1, scale: 1, x: 0 }, exit: { opacity: 0, scale: 0.97, x: 12, transition: { duration: 0.15 } }, transition: { type: 'spring' as const, bounce: 0, duration: 0.32 } };
   const startTime = useRef(Date.now());
   const geocodeCache = useRef<Map<string, string>>(new Map());
   const geocodeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -1923,22 +1974,25 @@ export default function Dashboard() {
 
 
 
-      {/* ── RIGHT TOOL STRIP (desktop only — mobile uses bottom nav) ── */}
-      {!isMobile && <motion.div data-hud initial={{ opacity: 0, x: 12 }} animate={revealed ? { opacity: 1, x: 0 } : { opacity: 0, x: 12 }} transition={hudIn(0.3)} className="chrome-strip absolute right-2 top-1/2 -translate-y-1/2 flex flex-col items-center gap-2 z-[250] pointer-events-auto p-1 rounded-full">
-        <div className="relative group">
-          <button onClick={() => { setShowIntel(!showIntel); setShowOi(false); setShowMarkets(false); setShowAlerts(false); }} className={`relative w-8 h-8 rounded-full flex items-center justify-center transition-all focus:outline-none focus-visible:ring-1 focus-visible:ring-white/50 border duration-200 ${showIntel ? 'bg-[var(--gold-primary)]/20 border-[var(--gold-primary)]/70 shadow-[0_0_18px_rgba(var(--gold-rgb),0.35)]' : 'bg-[var(--gold-primary)]/[0.07] border-[var(--gold-primary)]/35 hover:bg-[var(--gold-primary)]/15 hover:border-[var(--gold-primary)]/60 hover:shadow-[0_0_14px_rgba(var(--gold-rgb),0.25)]'}`} title="OSINT Recon — IP lookup, network sweep, geolocation" aria-label="OSINT Recon" aria-expanded={showIntel}>
-            <Radar className={`w-4 h-4 ${showIntel ? 'text-[var(--gold-light)]' : 'text-[var(--gold-primary)]'}`} />
+      {/* ── RIGHT TOOL DOCK (desktop only — mobile uses bottom nav) ── */}
+      {!isMobile && (
+        <motion.div
+          data-hud
+          initial={reduce ? { opacity: 0 } : { opacity: 0, x: 20, scale: 0.97 }}
+          animate={revealed ? { opacity: 1, x: 0, scale: 1 } : (reduce ? { opacity: 0 } : { opacity: 0, x: 20, scale: 0.97 })}
+          transition={reduce ? { duration: 0.18 } : { type: 'spring', bounce: 0, duration: 0.55, delay: 0.2 }}
+          className="apple-dock absolute right-3 top-1/2 z-[250] flex -translate-y-1/2 flex-col items-center gap-1.5 pointer-events-auto"
+        >
+          <DockButton
+            icon={<Radar />}
+            title="OSINT Recon — IP lookup, network sweep, geolocation"
+            tip="Recon"
+            tone="gold"
+            active={showIntel}
+            onClick={() => { setShowIntel(!showIntel); setShowOi(false); setShowMarkets(false); setShowAlerts(false); }}
+          >
             {showIntel && (
-              <span
-                aria-hidden="true"
-                className="absolute -right-1 top-1/2 -translate-y-1/2 h-4 w-[2px] rounded-full bg-current text-[var(--gold-primary)]"
-              />
-            )}
-          </button>
-          <span className="absolute right-11 top-1/2 -translate-y-1/2 px-2 py-1 text-[9px] font-mono tracking-wider text-white/80 bg-black/80 backdrop-blur-sm rounded whitespace-nowrap opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity pointer-events-none">RECON</span>
-          <AnimatePresence>
-            {showIntel && (
-              <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: 20 }} className="absolute right-12 top-1/2 -translate-y-1/2 w-80">
+              <motion.div {...dockPanel} className="dock-panel absolute right-[calc(100%+17px)] top-1/2 w-80 -translate-y-1/2">
                 <OsintPanel onSweepVisualize={setSweepData} onScanGeolocate={(target, data) => {
                   setScanTargets(prev => {
                     const existing = prev.filter(t => t.id !== target);
@@ -1948,102 +2002,77 @@ export default function Dashboard() {
                 }} />
               </motion.div>
             )}
-          </AnimatePresence>
-        </div>
+          </DockButton>
 
-        <div className="relative group">
-          <button onClick={() => { setShowIntel(false); setShowOi(false); setShowAlerts(false); setShowMarkets(false); setShowSpaceCam(v => !v); }} className={`relative w-8 h-8 rounded-full flex items-center justify-center transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-white/50 ${showSpaceCam ? 'bg-[#84A4AA]/20' : 'hover:bg-white/10'}`} title="Live from Space — 24/7 video downlink from the ISS" aria-label="Live from Space" aria-expanded={showSpaceCam}>
-            <Radio className={`w-4 h-4 ${showSpaceCam ? 'text-[#84A4AA]' : 'text-white/60'}`} />
+          <DockButton
+            icon={<Radio />}
+            title="Live from Space — 24/7 video downlink from the ISS"
+            tip="Space"
+            tone="cyan"
+            active={showSpaceCam}
+            onClick={() => { setShowIntel(false); setShowOi(false); setShowAlerts(false); setShowMarkets(false); setShowSpaceCam(v => !v); }}
+          >
             {showSpaceCam && (
-              <span
-                aria-hidden="true"
-                className="absolute -right-1 top-1/2 -translate-y-1/2 h-4 w-[2px] rounded-full bg-current text-[#84A4AA]"
-              />
-            )}
-          </button>
-          <span className="absolute right-11 top-1/2 -translate-y-1/2 px-2 py-1 text-[9px] font-mono tracking-wider text-white/80 bg-black/80 backdrop-blur-sm rounded whitespace-nowrap opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity pointer-events-none">SPACE</span>
-          <AnimatePresence>
-            {showSpaceCam && (
-              <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: 20 }} className="absolute right-12 top-1/2 -translate-y-1/2 w-80">
+              <motion.div {...dockPanel} className="dock-panel absolute right-[calc(100%+17px)] top-1/2 w-80 -translate-y-1/2">
                 <SpaceCam />
               </motion.div>
             )}
-          </AnimatePresence>
-        </div>
+          </DockButton>
 
-        <div ref={marketsAnchor} className="relative group">
-          <button onClick={() => { setShowMarkets(!showMarkets); setShowOi(false); setShowIntel(false); setShowAlerts(false); setShowSpaceCam(false); }} className={`relative w-8 h-8 rounded-full flex items-center justify-center transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-white/50 ${showMarkets ? 'bg-[var(--gold-primary)]/20' : 'hover:bg-white/10'}`} title="Markets — crypto prices, space weather, global indices" aria-label="Markets" aria-expanded={showMarkets}>
-            <BarChart3 className={`w-4 h-4 ${showMarkets ? 'text-[var(--gold-primary)]' : 'text-white/60'}`} />
+          <DockButton
+            itemRef={marketsAnchor}
+            icon={<BarChart3 />}
+            title="Markets — crypto prices, space weather, global indices"
+            tip="Markets"
+            tone="gold"
+            active={showMarkets}
+            onClick={() => { setShowMarkets(!showMarkets); setShowOi(false); setShowIntel(false); setShowAlerts(false); setShowSpaceCam(false); }}
+          >
             {showMarkets && (
-              <span
-                aria-hidden="true"
-                className="absolute -right-1 top-1/2 -translate-y-1/2 h-4 w-[2px] rounded-full bg-current text-[var(--gold-primary)]"
-              />
-            )}
-          </button>
-          <span className="absolute right-11 top-1/2 -translate-y-1/2 px-2 py-1 text-[9px] font-mono tracking-wider text-white/80 bg-black/80 backdrop-blur-sm rounded whitespace-nowrap opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity pointer-events-none">MARKETS</span>
-          <AnimatePresence>
-            {showMarkets && (
-              <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: 20 }} className="absolute right-12 w-[380px]" style={{ top: marketsTop }}>
+              <motion.div {...dockPanel} className="dock-panel absolute right-[calc(100%+17px)] w-[380px]" style={{ top: marketsTop }}>
                 <MarketsPanel data={data} spaceWeather={spaceWeather} />
               </motion.div>
             )}
-          </AnimatePresence>
-        </div>
+          </DockButton>
 
-        <div className="relative group">
-          <button onClick={() => { setShowAlerts(!showAlerts); setShowOi(false); setShowIntel(false); setShowMarkets(false); setShowDrawing(false); }} className={`relative w-8 h-8 rounded-full flex items-center justify-center transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-white/50 ${showAlerts ? 'bg-[#E0604F]/20' : 'hover:bg-white/10'}`} title="Live Alerts — earthquakes, conflicts, breaking news" aria-label="Live Alerts" aria-expanded={showAlerts}>
-            <AlertTriangle className={`w-4 h-4 ${showAlerts ? 'text-[#E0604F]' : 'text-white/60'}`} />
+          <DockButton
+            icon={<AlertTriangle />}
+            title="Live Alerts — earthquakes, conflicts, breaking news"
+            tip="Alerts"
+            tone="red"
+            active={showAlerts}
+            onClick={() => { setShowAlerts(!showAlerts); setShowOi(false); setShowIntel(false); setShowMarkets(false); setShowDrawing(false); }}
+          >
             {showAlerts && (
-              <span
-                aria-hidden="true"
-                className="absolute -right-1 top-1/2 -translate-y-1/2 h-4 w-[2px] rounded-full bg-current text-[#E0604F]"
-              />
-            )}
-          </button>
-          <span className="absolute right-11 top-1/2 -translate-y-1/2 px-2 py-1 text-[9px] font-mono tracking-wider text-white/80 bg-black/80 backdrop-blur-sm rounded whitespace-nowrap opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity pointer-events-none">ALERTS</span>
-          <AnimatePresence>
-            {showAlerts && (
-              <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: 20 }} className="absolute right-12 top-1/2 -translate-y-1/2 w-80">
+              <motion.div {...dockPanel} className="dock-panel absolute right-[calc(100%+17px)] top-1/2 w-80 -translate-y-1/2">
                 <LiveAlerts data={data} onLocate={(lat, lng, options) => setFlyToLocation({ lat, lng, zoom: options?.zoom, alertId: options?.alertId, ts: Date.now() })} pinsOn={activeLayers.alert_pins} onTogglePins={on => setActiveLayers(prev => ({ ...prev, alert_pins: on }))} onPinnedChange={setPinnedAlertIds} onWatchFeed={(url, name) => { setLiveFeedUrl(url); setLiveFeedName(name); }} onRefresh={() => fetchEndpoint('/api/news', newsTransform)} />
               </motion.div>
             )}
-          </AnimatePresence>
-        </div>
+          </DockButton>
 
-        <div className="relative group">
-          <button onClick={() => { setShowDrawing(!showDrawing); setShowIntel(false); setShowMarkets(false); setShowAlerts(false); setShowSpaceCam(false); }} className={`relative w-8 h-8 rounded-full flex items-center justify-center transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-white/50 ${showDrawing ? 'bg-[#84A4AA]/20' : 'hover:bg-white/10'}`} title="Draw — measure areas of interest on the map" aria-label="Draw" aria-expanded={showDrawing}>
-            <PenLine className={`w-4 h-4 ${showDrawing ? 'text-[#84A4AA]' : 'text-white/60'}`} />
-            {showDrawing && (
-              <span
-                aria-hidden="true"
-                className="absolute -right-1 top-1/2 -translate-y-1/2 h-4 w-[2px] rounded-full bg-current text-[#84A4AA]"
-              />
-            )}
-          </button>
-          <span className="absolute right-11 top-1/2 -translate-y-1/2 px-2 py-1 text-[9px] font-mono tracking-wider text-white/80 bg-black/80 backdrop-blur-sm rounded whitespace-nowrap opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity pointer-events-none">DRAW</span>
-        </div>
+          <DockButton
+            icon={<PenLine />}
+            title="Draw — measure areas of interest on the map"
+            tip="Draw"
+            tone="cyan"
+            active={showDrawing}
+            onClick={() => { setShowDrawing(!showDrawing); setShowIntel(false); setShowMarkets(false); setShowAlerts(false); setShowSpaceCam(false); }}
+          />
 
-        {/* A named group: the OI panel opens inside this wrapper, and an unnamed group would light every hover style in the panel at once. */}
-        <div ref={oiAnchor} className="relative group/oi">
-          {/* OI, the strip's main tool: bigger than the rest, in the middle of it, in its own colours. */}
-          <button onClick={() => { setShowOi(!showOi); setShowIntel(false); setShowMarkets(false); setShowAlerts(false); setShowSpaceCam(false); }}
-            className={`relative w-11 h-11 rounded-full flex flex-col items-center justify-center gap-[3px] border transition-all duration-200 focus:outline-none focus-visible:ring-1 focus-visible:ring-white/50 ${showOi ? 'bg-[var(--gold-primary)]/20 border-[var(--gold-primary)]/70 shadow-[0_0_18px_rgba(var(--gold-rgb),0.35)]' : 'bg-[var(--gold-primary)]/[0.07] border-[var(--gold-primary)]/35 hover:bg-[var(--gold-primary)]/15 hover:border-[var(--gold-primary)]/60 hover:shadow-[0_0_14px_rgba(var(--gold-rgb),0.25)]'}`}
-            title="OI — talk to it and it works the map for you, or run a forecast, on your own AI key (O)" aria-label="OI" aria-expanded={showOi}>
-            <OiMark size={18} live={oi.state?.status === 'running' || assist.busy} />
-            <span className={`text-[7.5px] font-mono font-semibold tracking-[0.2em] leading-none pl-[0.2em] ${showOi ? 'text-[var(--gold-light)]' : 'text-[var(--gold-primary)]'}`}>OI</span>
+          <DockButton
+            itemRef={oiAnchor}
+            icon={<OiMark size={18} live={oi.state?.status === 'running' || assist.busy} />}
+            title="OI — talk to it and it works the map for you, or run a forecast, on your own AI key (O)"
+            tip="OI · Assist & Forecast"
+            tone="gold"
+            active={showOi}
+            subLabel="OI"
+            pulse={oi.state?.status === 'running'}
+            hideTip={showOi}
+            onClick={() => { setShowOi(!showOi); setShowIntel(false); setShowMarkets(false); setShowAlerts(false); setShowSpaceCam(false); }}
+          >
             {showOi && (
-              <span
-                aria-hidden="true"
-                className="absolute -right-1 top-1/2 -translate-y-1/2 h-5 w-[2px] rounded-full bg-current text-[var(--gold-primary)]"
-              />
-            )}
-            {oi.state?.status === 'running' && <span aria-hidden="true" className="absolute top-0 right-0 w-2 h-2 rounded-full bg-[var(--gold-light)] border border-black/60 animate-pulse" />}
-          </button>
-          {!showOi && <span className="absolute right-14 top-1/2 -translate-y-1/2 px-2 py-1 text-[9px] font-mono tracking-wider text-white/80 bg-black/80 backdrop-blur-sm rounded whitespace-nowrap opacity-0 group-hover/oi:opacity-100 group-focus-within/oi:opacity-100 transition-opacity pointer-events-none">OI · ASSIST &amp; FORECAST</span>}
-          <AnimatePresence>
-            {showOi && (
-              <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: 20 }} className="absolute right-[60px] w-[412px]" style={{ top: oiTop }}>
+              <motion.div {...dockPanel} className="dock-panel absolute right-[calc(100%+17px)] w-[412px]" style={{ top: oiTop }}>
                 <OiPanel oi={oi} selected={oiSelected} onSelect={setOiSelected} onClose={() => { setShowOi(false); setOiTheater(false); setOiAutoFocus(false); }}
                   focus={oiFocus} onFocus={toggleOiFocus} onLocate={handleOiLocate}
                   theater={oiTheater} onTheater={setOiTheater} following={oiFollowing} onFollow={followOi}
@@ -2051,54 +2080,41 @@ export default function Dashboard() {
                   stage={oiStage} onStage={setOiStage} />
               </motion.div>
             )}
-          </AnimatePresence>
-        </div>
+          </DockButton>
 
-        <div className="relative group">
-          <button onClick={() => { setShowDirections(!showDirections); setRouteTarget(null); if (showDirections) { setActiveRoute(null); } setShowDesktopSearch(false); setShowIntel(false); setShowMarkets(false); setShowAlerts(false); setShowSpaceCam(false); setShowDrawing(false); }} className={`relative w-8 h-8 rounded-full flex items-center justify-center transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-white/50 ${showDirections ? 'bg-[var(--gold-primary)]/20' : 'hover:bg-white/10'}`} title="Directions — turn-by-turn routing" aria-label="Directions" aria-expanded={showDirections}>
-            <Route className={`w-4 h-4 ${showDirections ? 'text-[var(--gold-primary)]' : 'text-white/60'}`} />
-            {showDirections && (
-              <span
-                aria-hidden="true"
-                className="absolute -right-1 top-1/2 -translate-y-1/2 h-4 w-[2px] rounded-full bg-current text-[var(--gold-primary)]"
-              />
-            )}
-          </button>
-          <span className="absolute right-11 top-1/2 -translate-y-1/2 px-2 py-1 text-[9px] font-mono tracking-wider text-white/80 bg-black/80 backdrop-blur-sm rounded whitespace-nowrap opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity pointer-events-none">ROUTE</span>
-        </div>
+          <DockButton
+            icon={<Route />}
+            title="Directions — turn-by-turn routing"
+            tip="Route"
+            tone="gold"
+            active={showDirections}
+            onClick={() => { setShowDirections(!showDirections); setRouteTarget(null); if (showDirections) { setActiveRoute(null); } setShowDesktopSearch(false); setShowIntel(false); setShowMarkets(false); setShowAlerts(false); setShowSpaceCam(false); setShowDrawing(false); }}
+          />
 
-        <div className="relative group">
-          <button data-search-toggle onClick={() => { setShowDesktopSearch(!showDesktopSearch); setShowIntel(false); setShowMarkets(false); setShowAlerts(false); setShowSpaceCam(false); setShowDrawing(false); }} className={`relative w-8 h-8 rounded-full flex items-center justify-center transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-white/50 ${showDesktopSearch ? 'bg-[var(--gold-primary)]/20' : 'hover:bg-white/10'}`} title="Search — find locations, cities, coordinates" aria-label="Search" aria-expanded={showDesktopSearch}>
-            <Search className={`w-4 h-4 ${showDesktopSearch ? 'text-[var(--gold-primary)]' : 'text-white/60'}`} />
-            {showDesktopSearch && (
-              <span
-                aria-hidden="true"
-                className="absolute -right-1 top-1/2 -translate-y-1/2 h-4 w-[2px] rounded-full bg-current text-[var(--gold-primary)]"
-              />
-            )}
-          </button>
-          <span className="absolute right-11 top-1/2 -translate-y-1/2 px-2 py-1 text-[9px] font-mono tracking-wider text-white/80 bg-black/80 backdrop-blur-sm rounded whitespace-nowrap opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity pointer-events-none">SEARCH</span>
-        </div>
+          <DockButton
+            icon={<Search />}
+            title="Search — find locations, cities, coordinates"
+            tip="Search"
+            tone="gold"
+            active={showDesktopSearch}
+            searchToggle
+            onClick={() => { setShowDesktopSearch(!showDesktopSearch); setShowIntel(false); setShowMarkets(false); setShowAlerts(false); setShowSpaceCam(false); setShowDrawing(false); }}
+          />
 
-        {/* Separator */}
-        <div className="w-4 h-px bg-white/10 mx-auto" />
+          <div className="apple-dock__sep" aria-hidden="true" />
 
-        {/* ── ARCGIS INTEL ── */}
-        <div className="relative group">
-          <button onClick={() => { const open = !(showArcGIS && lidar.tab === 'layers'); setLidarTab('layers'); setShowArcGIS(open); setShowRemote(false); }} className={`relative w-8 h-8 rounded-full flex items-center justify-center transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-white/50 ${showArcGIS && lidar.tab === 'layers' ? 'bg-[var(--gold-primary)]/20' : 'hover:bg-white/10'}`} title="ArcGIS — search & import geospatial intel layers" aria-label="ArcGIS" aria-expanded={showArcGIS && lidar.tab === 'layers'}>
-            <Database className={`w-4 h-4 ${showArcGIS && lidar.tab === 'layers' ? 'text-[var(--gold-primary)]' : 'text-white/60'}`} />
-            {showArcGIS && lidar.tab === 'layers' && (
-              <span
-                aria-hidden="true"
-                className="absolute -right-1 top-1/2 -translate-y-1/2 h-4 w-[2px] rounded-full bg-current text-[var(--gold-primary)]"
-              />
-            )}
-            {arcgisLayers.length > 0 && <span className="absolute -top-0.5 -right-0.5 min-w-[14px] h-[14px] flex items-center justify-center rounded-full bg-[var(--gold-primary)] text-black text-[9px] font-mono font-bold leading-none px-0.5">{arcgisLayers.length}</span>}
-          </button>
-          <span className="absolute right-11 top-1/2 -translate-y-1/2 px-2 py-1 text-[9px] font-mono tracking-wider text-white/80 bg-black/80 backdrop-blur-sm rounded whitespace-nowrap opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity pointer-events-none">ARCGIS</span>
-          <AnimatePresence>
+          {/* ── ARCGIS INTEL + TERRAIN ── two tools, one panel, its own tab. */}
+          <DockButton
+            icon={<Database />}
+            title="ArcGIS — search & import geospatial intel layers"
+            tip="ArcGIS"
+            tone="gold"
+            badge={arcgisLayers.length > 0 ? arcgisLayers.length : undefined}
+            active={showArcGIS && lidar.tab === 'layers'}
+            onClick={() => { const open = !(showArcGIS && lidar.tab === 'layers'); setLidarTab('layers'); setShowArcGIS(open); setShowRemote(false); }}
+          >
             {showArcGIS && (
-              <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: 20 }} className="absolute right-12 top-1/2 -translate-y-1/2 w-[340px]">
+              <motion.div {...dockPanel} className="dock-panel absolute right-[calc(100%+17px)] top-1/2 w-[340px] -translate-y-1/2">
                 <div className="glass-panel p-3 max-h-[70vh] overflow-y-auto styled-scrollbar">
                   <ArcGISPanel
                     onImportLayer={(layer) => setArcgisLayers(prev => [...prev.filter(l => l.id !== layer.id), { ...layer, color: layer.color || '#D9B382', visible: true, opacity: layer.opacity ?? 0.8 }])}
@@ -2112,42 +2128,29 @@ export default function Dashboard() {
                 </div>
               </motion.div>
             )}
-          </AnimatePresence>
-        </div>
+          </DockButton>
 
+          <DockButton
+            icon={<Mountain />}
+            title="Terrain — lidar relief, profiles, field drainage, cut / fill, and cut-outs of the map in 3D"
+            tip="Terrain"
+            tone="gold"
+            active={showArcGIS && lidar.tab === 'terrain'}
+            onClick={() => { const open = !(showArcGIS && lidar.tab === 'terrain'); setLidarTab('terrain'); setShowArcGIS(open); setShowRemote(false); }}
+          />
 
-        {/* ── TERRAIN ── The ArcGIS panel's terrain tools, one click away. */}
-        <div className="relative group">
-          <button onClick={() => { const open = !(showArcGIS && lidar.tab === 'terrain'); setLidarTab('terrain'); setShowArcGIS(open); setShowRemote(false); }} className={`relative w-8 h-8 rounded-full flex items-center justify-center transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-white/50 ${showArcGIS && lidar.tab === 'terrain' ? 'bg-[var(--gold-primary)]/20' : 'hover:bg-white/10'}`} title="Terrain — lidar relief, profiles, field drainage, cut / fill, and cut-outs of the map in 3D" aria-label="Terrain" aria-expanded={showArcGIS && lidar.tab === 'terrain'}>
-            <Mountain className={`w-4 h-4 ${showArcGIS && lidar.tab === 'terrain' ? 'text-[var(--gold-primary)]' : 'text-white/60'}`} />
-            {showArcGIS && lidar.tab === 'terrain' && (
-              <span
-                aria-hidden="true"
-                className="absolute -right-1 top-1/2 -translate-y-1/2 h-4 w-[2px] rounded-full bg-current text-[var(--gold-primary)]"
-              />
-            )}
-          </button>
-          <span className="absolute right-11 top-1/2 -translate-y-1/2 px-2 py-1 text-[9px] font-mono tracking-wider text-white/80 bg-black/80 backdrop-blur-sm rounded whitespace-nowrap opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity pointer-events-none">TERRAIN</span>
-        </div>
+          <div className="apple-dock__sep" aria-hidden="true" />
 
-        {/* Separator */}
-        <div className="w-4 h-px bg-white/10 mx-auto" />
-
-        {/* ── WORLD REMOTE ── */}
-        <div className="relative group">
-          <button onClick={() => { setShowRemote(!showRemote); setShowArcGIS(false); setShowIntel(false); setShowMarkets(false); setShowAlerts(false); setShowSpaceCam(false); setShowDrawing(false); setShowDesktopSearch(false); }} className={`relative w-8 h-8 rounded-full flex items-center justify-center transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-white/50 ${showRemote ? 'bg-[var(--cyan-primary)]/20' : 'hover:bg-white/10'}`} title="World Remote — control nearby Bluetooth devices (TVs, speakers, AC)" aria-label="World Remote" aria-expanded={showRemote}>
-            <Bluetooth className={`w-4 h-4 ${showRemote ? 'text-[var(--cyan-primary)]' : 'text-white/60'}`} />
+          <DockButton
+            icon={<Bluetooth />}
+            title="World Remote — control nearby Bluetooth devices (TVs, speakers, AC)"
+            tip="Remote"
+            tone="cyan"
+            active={showRemote}
+            onClick={() => { setShowRemote(!showRemote); setShowArcGIS(false); setShowIntel(false); setShowMarkets(false); setShowAlerts(false); setShowSpaceCam(false); setShowDrawing(false); setShowDesktopSearch(false); }}
+          >
             {showRemote && (
-              <span
-                aria-hidden="true"
-                className="absolute -right-1 top-1/2 -translate-y-1/2 h-4 w-[2px] rounded-full bg-current text-[var(--cyan-primary)]"
-              />
-            )}
-          </button>
-          <span className="absolute right-11 top-1/2 -translate-y-1/2 px-2 py-1 text-[9px] font-mono tracking-wider text-white/80 bg-black/80 backdrop-blur-sm rounded whitespace-nowrap opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity pointer-events-none">REMOTE</span>
-          <AnimatePresence>
-            {showRemote && (
-              <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: 20 }} className="absolute right-12 top-1/2 -translate-y-1/2 w-80">
+              <motion.div {...dockPanel} className="dock-panel absolute right-[calc(100%+17px)] top-1/2 w-80 -translate-y-1/2">
                 <WorldRemote onClose={() => setShowRemote(false)} onPlaceOnMap={(devs) => {
                   setScanTargets(prev => {
                     const ids = new Set(prev.map((t: any) => t.id));
@@ -2159,11 +2162,9 @@ export default function Dashboard() {
                 }} />
               </motion.div>
             )}
-          </AnimatePresence>
-        </div>
-
-
-      </motion.div>}
+          </DockButton>
+        </motion.div>
+      )}
 
       {/* ── LIVE FEED VIEWER OVERLAY ── */}
       <AnimatePresence>
