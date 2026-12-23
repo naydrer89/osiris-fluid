@@ -331,7 +331,7 @@ function specimens(s: StyleSettings): { title: string; items: Specimen[] }[] {
           where: s.blur === null ? 'AUTO: each panel keeps its own blur.' : 'How far every panel smears what is behind it.',
           body: (
             <Busy>
-              <span className="w-3/4 h-10 rounded-lg border border-white/15 bg-black/20 backdrop-blur-xl" />
+              <span className="w-3/4 h-10 rounded-lg border border-white/15 bg-black/20" />
             </Busy>
           ),
         },

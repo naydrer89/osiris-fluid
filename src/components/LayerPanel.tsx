@@ -286,7 +286,7 @@ function LayerPanel({ data, activeLayers, setActiveLayers, isMobile, theme = 'co
   /* ── MOBILE ── */
   if (isMobile) {
     return (
-      <div className="flex flex-col gap-5 py-2">
+      <div className="panel-clean flex flex-col gap-5 py-2">
         {visibleGroups.map((group) => (
           <div key={group.label} className="flex flex-col gap-2">
             <div className="text-[10px] font-mono tracking-[0.2em] uppercase text-white/30 border-b border-white/[0.06] pb-1.5">
@@ -355,7 +355,7 @@ function LayerPanel({ data, activeLayers, setActiveLayers, isMobile, theme = 'co
                 boxShadow: theme === 'ghost' ? '0 0 12px rgba(179, 136, 255, 0.3)' : 'none',
               }}
             >
-              <Ghost className="w-4 h-4" style={{ color: theme === 'ghost' ? '#9D94C9' : 'rgba(255,255,255,0.25)' }} />
+              <Ghost className="w-4 h-4" style={{ color: theme === 'ghost' ? '#BF5AF2' : 'rgba(255,255,255,0.25)' }} />
             </button>
           </div>
         )}
@@ -369,11 +369,10 @@ function LayerPanel({ data, activeLayers, setActiveLayers, isMobile, theme = 'co
       initial={{ x: -60, opacity: 0 }}
       animate={revealed ? { x: 0, opacity: 1 } : { x: -60, opacity: 0 }}
       transition={{ type: 'spring', damping: 30, stiffness: 200, delay: 0.25 }}
-      className="absolute top-0 left-0 h-full w-[48px] flex flex-col items-center pt-24 pb-6 z-50 pointer-events-auto"
+      className="panel-clean absolute top-0 left-0 h-full w-[48px] flex flex-col items-center pt-24 pb-6 z-50 pointer-events-auto"
       style={{
-        background: 'rgba(0,0,0,0.15)',
-        backdropFilter: 'blur(24px) saturate(1.2)',
-        WebkitBackdropFilter: 'blur(24px) saturate(1.2)',
+        background: 'var(--bg-panel)',
+        borderRight: '1px solid var(--border-secondary)',
       }}
     >
       <div className="flex-1 flex flex-col items-center gap-1">
@@ -431,9 +430,9 @@ function LayerPanel({ data, activeLayers, setActiveLayers, isMobile, theme = 'co
                   <span
                     className="absolute top-1 right-1 min-w-[13px] h-[13px] px-[3px] rounded-full flex items-center justify-center text-[9px] font-mono tabular-nums leading-none"
                     style={{
-                      background: 'rgba(132, 164, 170,0.9)',
-                      color: '#0C0C0B',
-                      boxShadow: '0 0 6px rgba(132, 164, 170,0.5)',
+                      background: 'var(--gold-primary)',
+                      color: '#0B0B0D',
+                      boxShadow: '0 0 6px rgba(100, 210, 255,0.5)',
                     }}
                   >
                     {activeCount}
@@ -446,17 +445,15 @@ function LayerPanel({ data, activeLayers, setActiveLayers, isMobile, theme = 'co
               <AnimatePresence>
                 {isOpen && (
                   <motion.div
-                    initial={{ opacity: 0, x: -8, filter: 'blur(4px)' }}
-                    animate={{ opacity: 1, x: 0, filter: 'blur(0px)' }}
-                    exit={{ opacity: 0, x: -4, filter: 'blur(2px)' }}
+                    initial={{ opacity: 0, x: -8 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    exit={{ opacity: 0, x: -4 }}
                     transition={{ duration: 0.18, ease: 'easeOut' }}
                     className={`absolute left-[52px] ${index === 0 ? 'top-0' : 'top-1/2 -translate-y-1/2'} min-w-[220px] rounded-xl p-3 z-[100] pointer-events-auto`}
                     style={{
-                      background: 'rgba(0,0,0,0.6)',
-                      backdropFilter: 'blur(40px) saturate(1.5)',
-                      WebkitBackdropFilter: 'blur(40px) saturate(1.5)',
-                      border: '1px solid rgba(255,255,255,0.06)',
-                      boxShadow: '0 8px 32px rgba(0,0,0,0.5)',
+                      background: 'var(--bg-panel)',
+                      border: '1px solid var(--border-primary)',
+                      boxShadow: '0 18px 50px rgba(0,0,0,0.55)',
                     }}
                   >
                     <div className="flex items-center gap-2 mb-2.5 pb-1.5 border-b border-white/[0.04]">
@@ -560,7 +557,7 @@ function LayerPanel({ data, activeLayers, setActiveLayers, isMobile, theme = 'co
             style={{
               width: 15,
               height: 15,
-              color: theme === 'ghost' ? '#9D94C9' : 'rgba(255,255,255,0.15)',
+              color: theme === 'ghost' ? '#BF5AF2' : 'rgba(255,255,255,0.15)',
               filter: theme === 'ghost' ? 'drop-shadow(0 0 6px rgba(179, 136, 255, 0.5))' : 'none',
             }}
           />

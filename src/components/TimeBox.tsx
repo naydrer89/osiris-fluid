@@ -22,7 +22,7 @@ export const pad = (n: number) => String(n).padStart(2, '0');
 export const clock = (d: Date) => `${pad(d.getHours())}:${pad(d.getMinutes())}`;
 export const zulu = (d: Date) => `${pad(d.getUTCHours())}:${pad(d.getUTCMinutes())}Z`;
 
-const PANEL = 'pointer-events-auto rounded-xl border border-[var(--border-primary)] bg-black/75 backdrop-blur-md shadow-[0_8px_32px_rgba(0,0,0,0.55)]';
+const PANEL = 'pointer-events-auto rounded-xl border border-[var(--border-primary)] bg-black/75 shadow-[0_8px_32px_rgba(0,0,0,0.55)]';
 
 export function BoxShell({ icon: Icon, title, source, open, playing, tuning, tuneLabel, chip, tune, onOpen, onFold, onTune, onOff, children }: {
   icon: LucideIcon;

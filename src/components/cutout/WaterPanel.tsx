@@ -62,7 +62,7 @@ export interface WaterPanelProps {
 export default function WaterPanel(p: WaterPanelProps) {
   const current = MODES.find(m => m.id === p.mode);
   return (
-    <section className="w-80 rounded-lg border border-white/10 bg-black/85 font-mono backdrop-blur" aria-label="Water">
+    <section className="w-80 rounded-lg border border-white/10 bg-black/85 font-mono" aria-label="Water">
       <div className="flex items-center gap-2 px-3 pt-2.5">
         <Droplets className="h-3.5 w-3.5" style={{ color: BLUE }} />
         <span className="text-[9px] uppercase tracking-[0.25em] text-white/55">Water</span>
@@ -114,7 +114,7 @@ function Rain({ rain, onRain, running, onPlay, onReset, stats }: WaterPanelProps
       <div className="mt-2 text-[10px] tabular-nums text-white/70" aria-live="polite">
         {!started ? <span className="text-white/45">Ready · {totalIn.toFixed(2)} in over {clock(storm)}</span>
           : raining ? <><span style={{ color: BLUE }}>Raining {clock(stats!.time)}</span> of {clock(storm)} · <b className="text-white">{(stats!.fellM * M_TO_IN).toFixed(2)} in</b> fell</>
-          : <><span className="text-[#D9B382]">Running off · {clock(stats!.time)}</span> · storm over, <b className="text-white">{(stats!.fellM * M_TO_IN).toFixed(2)} in</b> fell</>}
+          : <><span className="text-[#0A84FF]">Running off · {clock(stats!.time)}</span> · storm over, <b className="text-white">{(stats!.fellM * M_TO_IN).toFixed(2)} in</b> fell</>}
       </div>
       {started && stats && (
         <dl className="mt-2 grid grid-cols-2 gap-1.5 text-[10px]">

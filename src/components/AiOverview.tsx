@@ -34,8 +34,8 @@ interface OverviewResult {
 }
 
 const PERSPECTIVE: Record<AlertThread['perspective'], { label: string; color: string; title: string }> = {
-  cross: { label: 'BOTH SIDES', color: '#7FA873', title: 'Carried by both Western and Russian-aligned channels' },
-  single: { label: 'ONE SIDE', color: '#D99A4E', title: 'Every report comes from channels of a single perspective' },
+  cross: { label: 'BOTH SIDES', color: '#30D158', title: 'Carried by both Western and Russian-aligned channels' },
+  single: { label: 'ONE SIDE', color: '#FF9F0A', title: 'Every report comes from channels of a single perspective' },
   mixed: { label: 'MIXED', color: '#8A8880', title: 'Sourcing does not include both Western and Russian-aligned channels' },
 };
 
@@ -117,11 +117,11 @@ function AlertsBrief({ result, accent, activeThreadId, onThreadSelect }: {
 
       {quake && (
         <div className="mt-2 flex items-center gap-2 rounded-md border border-white/5 bg-white/[0.02] px-2 py-1.5 text-[10px]">
-          <CircleDot className="w-3 h-3 flex-shrink-0" style={{ color: quake.magnitude >= 6 ? '#E0604F' : quake.magnitude >= 5 ? '#D99A4E' : '#D9B382' }} />
+          <CircleDot className="w-3 h-3 flex-shrink-0" style={{ color: quake.magnitude >= 6 ? '#FF453A' : quake.magnitude >= 5 ? '#FF9F0A' : '#0A84FF' }} />
           <span className="flex-1 min-w-0 truncate text-[var(--text-secondary)]">
             Strongest quake <b className="text-[var(--text-primary)]">M{quake.magnitude.toFixed(1)}</b> {quake.place}
           </span>
-          {quake.tsunami && <span className="text-[8.5px] font-mono text-[#7C9CC4]">TSUNAMI FLAG</span>}
+          {quake.tsunami && <span className="text-[8.5px] font-mono text-[#64D2FF]">TSUNAMI FLAG</span>}
           <span className="font-mono text-[9px] text-[var(--text-muted)] flex-shrink-0">{brief.seismic!.count} total</span>
         </div>
       )}

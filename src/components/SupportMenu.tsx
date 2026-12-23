@@ -13,14 +13,14 @@ const OPTIONS = [
   {
     href: 'https://ko-fi.com/M8D41ZYW4Z',
     Icon: Coffee,
-    label: 'SUPPORT ON KO-FI',
+    label: 'Support on Ko-fi',
     detail: 'Tip once or monthly',
     color: 'var(--gold-primary)',
   },
   {
     href: 'https://shop.osirisai.live/',
     Icon: ShoppingBag,
-    label: 'BUY MERCH',
+    label: 'Buy merch',
     detail: 'shop.osirisai.live',
     color: 'var(--cyan-primary)',
   },
@@ -62,12 +62,12 @@ export default function SupportMenu({ compact = false }: { compact?: boolean }) 
         aria-haspopup="menu"
         aria-expanded={open}
         aria-controls={menuId}
-        className={`glass-panel flex items-center gap-1.5 text-[9px] font-mono tracking-widest hover:opacity-80 transition-opacity border-[var(--gold-primary)]/40 bg-[var(--gold-primary)]/10 ${
-          compact ? 'px-2 py-1' : 'px-3 py-1.5 shadow-[0_0_10px_rgba(255,215,0,0.1)]'
+        className={`glass-panel flex items-center gap-1.5 text-[12px] font-medium hover:opacity-80 transition-opacity border-[var(--gold-primary)]/40 bg-[var(--gold-primary)]/10 ${
+          compact ? 'px-2 py-1' : 'px-3 py-1.5'
         }`}
       >
         <div className={`${compact ? 'w-1 h-1' : 'w-1.5 h-1.5'} rounded-full bg-[var(--gold-primary)] animate-osiris-pulse`} />
-        <span className="text-[var(--gold-primary)] font-bold">SUPPORT</span>
+        <span className="text-[var(--gold-primary)] font-medium">Support</span>
         <ChevronDown
           className={`w-2.5 h-2.5 text-[var(--gold-primary)] transition-transform ${open ? 'rotate-180' : ''}`}
           aria-hidden
@@ -83,7 +83,7 @@ export default function SupportMenu({ compact = false }: { compact?: boolean }) 
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -4 }}
             transition={{ duration: 0.15 }}
-            className="absolute right-0 top-full mt-2 z-[1000] w-56 bg-[#0A0A0A]/95 backdrop-blur-md border border-[var(--gold-primary)]/25 shadow-2xl p-1"
+            className="absolute right-0 top-full mt-2 z-[1000] w-56 bg-[#0A0A0A]/95 border border-[var(--gold-primary)]/25 shadow-2xl p-1"
           >
             {OPTIONS.map(({ href, Icon, label, detail, color }) => (
               <a
@@ -97,8 +97,8 @@ export default function SupportMenu({ compact = false }: { compact?: boolean }) 
               >
                 <Icon className="w-3.5 h-3.5 shrink-0" style={{ color }} aria-hidden />
                 <span className="flex flex-col min-w-0">
-                  <span className="text-[10px] font-mono font-bold tracking-widest" style={{ color }}>{label}</span>
-                  <span className="text-[9px] font-mono text-[var(--text-muted)] truncate">{detail}</span>
+                  <span className="text-[12px] font-medium" style={{ color }}>{label}</span>
+                  <span className="text-[11px] text-[var(--text-muted)] truncate">{detail}</span>
                 </span>
               </a>
             ))}

@@ -17,7 +17,7 @@ const SIM_MAX = 256;
 const SPEEDS = { slow: 60, normal: 180, fast: 600 } as const;
 type Speed = keyof typeof SPEEDS;
 const M_TO_IN = 39.3700787;
-const GOLD = '#D9B382';
+const GOLD = '#0A84FF';
 
 interface Settings { surface: 'existing' | 'design'; rainInHr: number; stormMin: number; stretch: number; speed: Speed }
 
@@ -354,21 +354,21 @@ export default function FieldView3D() {
     <div className="fixed inset-0 z-[1000] bg-[#050607]" role="dialog" aria-label="Field in 3D">
       <div ref={host} className="absolute inset-0" />
 
-      <button onClick={close3d} className="absolute left-4 top-4 flex items-center gap-1 rounded-md border border-white/15 bg-black/70 px-3 py-2 text-[11px] font-mono font-bold uppercase tracking-widest text-white/85 backdrop-blur hover:border-[#D9B382]/50 hover:text-[#D9B382]">
+      <button onClick={close3d} className="absolute left-4 top-4 flex items-center gap-1 rounded-md border border-white/15 bg-black/70 px-3 py-2 text-[11px] font-mono font-bold uppercase tracking-widest text-white/85 hover:border-[#0A84FF]/50 hover:text-[#0A84FF]">
         <ChevronLeft className="h-4 w-4" /> Map
       </button>
 
       <div className="pointer-events-none absolute left-1/2 top-4 -translate-x-1/2 text-center">
-        <div className="text-[11px] font-mono font-bold uppercase tracking-[0.3em] text-[#D9B382]">Field · {acres(field.stats!.areaM2).toFixed(1)} ac</div>
+        <div className="text-[11px] font-mono font-bold uppercase tracking-[0.3em] text-[#0A84FF]">Field · {acres(field.stats!.areaM2).toFixed(1)} ac</div>
         <div className="mt-0.5 text-[10px] font-mono text-white/45">
           {field.flight ? describeFlight(field.flight) : 'USGS 3DEP lidar'} · {settings.surface === 'design' ? 'graded to design' : 'existing ground'} · {settings.stretch}× height
         </div>
       </div>
 
       {stats && (
-        <div className="absolute right-4 top-4 rounded-lg border border-white/10 bg-black/75 px-3 py-2 text-right font-mono text-[11px] leading-relaxed text-white/80 backdrop-blur tabular-nums">
+        <div className="absolute right-4 top-4 rounded-lg border border-white/10 bg-black/75 px-3 py-2 text-right font-mono text-[11px] leading-relaxed text-white/80 tabular-nums">
           <div>
-            {stats.time === 0 ? <span className="text-white/50">Ready</span> : raining ? <span className="text-[#6FB7FF]">Raining {clock(stats.time)}</span> : <span className="text-[#D9B382]">Running off {clock(stats.time)}</span>}
+            {stats.time === 0 ? <span className="text-white/50">Ready</span> : raining ? <span className="text-[#6FB7FF]">Raining {clock(stats.time)}</span> : <span className="text-[#0A84FF]">Running off {clock(stats.time)}</span>}
             {' · '}<span className="font-bold text-white">{(stats.fellM * M_TO_IN).toFixed(2)} in</span> fell
           </div>
           <div>Over 1 in: <span className="font-bold text-[#6FB7FF]">{acres(stats.overInchM2).toFixed(1)} ac</span> · deepest <span className="font-bold text-white">{(stats.deepestM * M_TO_IN).toFixed(1)} in</span></div>
@@ -377,13 +377,13 @@ export default function FieldView3D() {
       )}
 
       {!ready && !error && (
-        <div className="absolute inset-0 flex items-center justify-center gap-2 text-[11px] font-mono text-[#D9B382]"><Loader2 className="h-4 w-4 animate-spin" />Building the field in 3D…</div>
+        <div className="absolute inset-0 flex items-center justify-center gap-2 text-[11px] font-mono text-[#0A84FF]"><Loader2 className="h-4 w-4 animate-spin" />Building the field in 3D…</div>
       )}
       {error && <div className="absolute inset-0 flex items-center justify-center text-[11px] font-mono text-red-400">{error}</div>}
 
       <div className="absolute bottom-4 left-4 flex flex-col gap-2">
         {panel === 'settings' && (
-          <div className="w-72 rounded-lg border border-white/10 bg-black/85 p-3 backdrop-blur">
+          <div className="w-72 rounded-lg border border-white/10 bg-black/85 p-3">
             <div className="grid grid-cols-2 gap-1 rounded-md border border-white/10 bg-black/50 p-0.5">
               {(['existing', 'design'] as const).map(sf => (
                 <button key={sf} disabled={sf === 'design' && !hasDesign}
@@ -408,18 +408,18 @@ export default function FieldView3D() {
           </div>
         )}
         {panel === 'info' && (
-          <div className="w-80 rounded-lg border border-white/10 bg-black/85 p-3 text-[10px] font-mono leading-relaxed text-white/70 backdrop-blur">
+          <div className="w-80 rounded-lg border border-white/10 bg-black/85 p-3 text-[10px] font-mono leading-relaxed text-white/70">
             Rain falls evenly on the field and moves over the lidar surface by a shallow-water model. Water that reaches the field edge has run off; the rest is on the field. No soak-in, so it shows where water goes and stands, not a hydrology study. Drag to orbit, scroll to zoom, right-drag to pan.
           </div>
         )}
-        <div className="flex items-center gap-1 rounded-lg border border-white/10 bg-black/80 p-1.5 backdrop-blur">
+        <div className="flex items-center gap-1 rounded-lg border border-white/10 bg-black/80 p-1.5">
           <button onClick={() => setRunning(r => !r)} disabled={!ready}
             className="flex items-center gap-1.5 rounded-md bg-[#1554D6] px-3 py-2 text-[11px] font-mono font-bold uppercase tracking-widest text-white hover:bg-[#1E66F0] disabled:opacity-40">
             {running ? <><Pause className="h-3.5 w-3.5" />Pause</> : <><Play className="h-3.5 w-3.5" />{stats && stats.time > 0 ? 'Resume' : 'Start rain'}</>}
           </button>
           <button onClick={reset} className="rounded-md p-2 text-white/70 hover:bg-white/10 hover:text-white" title="Reset"><RotateCcw className="h-4 w-4" /></button>
-          <button onClick={() => setPanel(p => (p === 'settings' ? null : 'settings'))} className={`rounded-md p-2 hover:bg-white/10 ${panel === 'settings' ? 'text-[#D9B382]' : 'text-white/70 hover:text-white'}`} title="Storm settings"><SlidersHorizontal className="h-4 w-4" /></button>
-          <button onClick={() => setPanel(p => (p === 'info' ? null : 'info'))} className={`rounded-md p-2 hover:bg-white/10 ${panel === 'info' ? 'text-[#D9B382]' : 'text-white/70 hover:text-white'}`} title="About the model"><Info className="h-4 w-4" /></button>
+          <button onClick={() => setPanel(p => (p === 'settings' ? null : 'settings'))} className={`rounded-md p-2 hover:bg-white/10 ${panel === 'settings' ? 'text-[#0A84FF]' : 'text-white/70 hover:text-white'}`} title="Storm settings"><SlidersHorizontal className="h-4 w-4" /></button>
+          <button onClick={() => setPanel(p => (p === 'info' ? null : 'info'))} className={`rounded-md p-2 hover:bg-white/10 ${panel === 'info' ? 'text-[#0A84FF]' : 'text-white/70 hover:text-white'}`} title="About the model"><Info className="h-4 w-4" /></button>
         </div>
       </div>
       <div className="pointer-events-none absolute bottom-4 right-4 text-[9px] font-mono text-white/35">Imagery © Esri, Maxar, Earthstar Geographics · Elevation: USGS 3DEP</div>

@@ -11,7 +11,7 @@ export default function TokenPanel() {
     <>
       <button 
         onClick={() => setIsOpen(true)}
-        className="pointer-events-auto glass-panel px-3 py-1.5 flex items-center gap-2 text-[9px] font-mono tracking-widest hover:opacity-80 transition-opacity border-[#14F195]/40 bg-[#14F195]/10 ml-3 shadow-[0_0_10px_rgba(20,241,149,0.1)]"
+        className="pointer-events-auto glass-panel px-3 py-1.5 flex items-center gap-2 text-[12px] font-medium hover:opacity-80 transition-opacity border-[#14F195]/40 bg-[#14F195]/10 ml-3"
       >
         <TrendingUp className="w-3 h-3 text-[#14F195]" />
         <span className="text-[#14F195] font-bold">$OSIRIS</span>
@@ -28,7 +28,7 @@ export default function TokenPanel() {
             onClick={() => setIsOpen(false)}
           >
             {/* Backdrop */}
-            <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" />
+            <div className="absolute inset-0 bg-black/60" />
 
             {/* Modal */}
             <div 

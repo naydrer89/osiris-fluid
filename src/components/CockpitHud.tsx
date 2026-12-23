@@ -31,9 +31,9 @@ import CockpitVision from '@/components/CockpitVision';
  * distance, with an arrow when they are above or below.
  */
 
-const HUD = 'var(--cyan-primary, #84A4AA)';
-const EDGE = 'rgba(132, 164, 170,0.4)';
-const GLOW = { textShadow: '0 0 6px rgba(132, 164, 170,0.55)' } as const;
+const HUD = 'var(--cyan-primary, #64D2FF)';
+const EDGE = 'rgba(100, 210, 255,0.4)';
+const GLOW = { textShadow: '0 0 6px rgba(100, 210, 255,0.55)' } as const;
 /** The map camera's vertical field of view, degrees. */
 const FOV_DEG = 36.87;
 const TAPE_PX = 6;
@@ -122,7 +122,7 @@ function Attitude({ w, h, snap }: { w: number; h: number; snap: Snap }) {
       })}
       <path d={`M${cx - 7} ${cy} H${cx - 2} M${cx + 2} ${cy} H${cx + 7} M${cx} ${cy - 7} V${cy - 2} M${cx} ${cy + 2} V${cy + 7}`} strokeOpacity={0.8} />
       {fpvX > 14 && fpvX < w - 14 && fpvY > (w >= 768 ? 200 : 252) && fpvY < h - 14 && (
-        <g strokeWidth={1.4} style={{ filter: 'drop-shadow(0 0 3px rgba(132, 164, 170,0.7))' }}>
+        <g strokeWidth={1.4} style={{ filter: 'drop-shadow(0 0 3px rgba(100, 210, 255,0.7))' }}>
           <circle cx={fpvX} cy={fpvY} r={7} />
           <path d={`M${fpvX - 17} ${fpvY} H${fpvX - 7} M${fpvX + 7} ${fpvY} H${fpvX + 17} M${fpvX} ${fpvY - 7} V${fpvY - 13}`} />
         </g>
@@ -201,7 +201,7 @@ function ContactTags() {
 
 function Readout({ label, value, sub, align = 'left' }: { label: string; value: string; sub?: string; align?: 'left' | 'right' }) {
   return (
-    <div className="min-w-[78px] rounded border bg-black/45 px-2 py-1 font-mono backdrop-blur-sm" style={{ borderColor: EDGE, color: HUD, textAlign: align }}>
+    <div className="min-w-[78px] rounded border bg-black/45 px-2 py-1 font-mono" style={{ borderColor: EDGE, color: HUD, textAlign: align }}>
       <div className="text-[8px] tracking-[0.18em] opacity-70">{label}</div>
       <div className="text-[15px] font-bold leading-tight tabular-nums" style={GLOW}>{value}</div>
       <div className="h-[11px] text-[8px] tracking-[0.1em] tabular-nums opacity-80">{sub ?? ''}</div>

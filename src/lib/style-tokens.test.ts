@@ -131,13 +131,13 @@ describe('buildVars', () => {
 
   it('keeps the active border stronger than the resting one', () => {
     const v = buildVars(settings({ borderAlpha: 0.2 }));
-    expect(v['--border-active']).toBe('rgba(217, 179, 130, 0.48)');
-    expect(v['--border-secondary']).toBe('rgba(217, 179, 130, 0.09)');
+    expect(v['--border-active']).toBe('rgba(10, 132, 255, 0.48)');
+    expect(v['--border-secondary']).toBe('rgba(10, 132, 255, 0.09)');
   });
 
   it('never lets a derived alpha exceed 1', () => {
     const v = buildVars(settings({ borderAlpha: 0.6 }));
-    expect(v['--border-active']).toBe('rgba(217, 179, 130, 1)');
+    expect(v['--border-active']).toBe('rgba(10, 132, 255, 1)');
   });
 
   it('uses the stored surface ramp rather than re-deriving it', () => {

@@ -360,7 +360,7 @@ export function GraphView({ s, selected, onSelect }: { s: RunState; selected: st
           </div>
         </div>
         {panel && (
-          <div className="rounded-lg border border-[var(--border-secondary)] bg-black/60 backdrop-blur-md p-2.5 flex flex-col gap-3">
+          <div className="rounded-lg border border-[var(--border-secondary)] bg-black/60 p-2.5 flex flex-col gap-3">
             <FilterGroup label="Nodes">
               {(Object.keys(NODE_LABEL) as GraphNodeKind[]).map(k => (
                 <FilterRow key={k} on={!hideNodes.has(k)} count={nodeCounts[k]} onClick={() => setHideNodes(h => toggle(h, k))}
@@ -387,7 +387,7 @@ export function GraphView({ s, selected, onSelect }: { s: RunState; selected: st
         )}
       </div>
 
-      <div className="absolute right-3 top-3 flex items-center gap-[3px] p-[3px] rounded-lg border border-[var(--border-secondary)] bg-black/50 backdrop-blur-md">
+      <div className="absolute right-3 top-3 flex items-center gap-[3px] p-[3px] rounded-lg border border-[var(--border-secondary)] bg-black/50">
         <ToolButton title={selectedLit ? 'Show only the selection and what it touches' : 'Select something to isolate it'} onClick={() => setIsolate(v => !v)} active={isolating} disabled={!selectedLit}>
           <Focus className="w-3.5 h-3.5" /><span className="hidden 2xl:inline">ISOLATE</span>
         </ToolButton>
@@ -412,7 +412,7 @@ export function GraphView({ s, selected, onSelect }: { s: RunState; selected: st
         </div>
       )}
 
-      <div ref={tip} role="tooltip" className="absolute pointer-events-none max-w-[270px] rounded-lg border border-[var(--border-primary)] px-3 py-2 shadow-[0_8px_32px_rgba(0,0,0,0.6)] backdrop-blur-xl"
+      <div ref={tip} role="tooltip" className="absolute pointer-events-none max-w-[270px] rounded-lg border border-[var(--border-primary)] px-3 py-2 shadow-[0_8px_32px_rgba(0,0,0,0.6)]"
         style={{ background: 'var(--oi-solid)', opacity: hoverBrief ? 1 : 0, transition: 'opacity .15s ease' }}>
         {hoverBrief && (
           <>
@@ -499,7 +499,7 @@ function GraphLegend() {
     </span>
   );
   return (
-    <div className="absolute left-3 bottom-3 flex flex-wrap items-center gap-x-3 gap-y-1 rounded-lg border border-[var(--border-secondary)] bg-black/50 backdrop-blur-md px-3 py-1.5 text-[9.5px] font-mono tracking-[0.1em] text-[var(--text-secondary)] pointer-events-none">
+    <div className="absolute left-3 bottom-3 flex flex-wrap items-center gap-x-3 gap-y-1 rounded-lg border border-[var(--border-secondary)] bg-black/50 px-3 py-1.5 text-[9.5px] font-mono tracking-[0.1em] text-[var(--text-secondary)] pointer-events-none">
       {line('ALIGNED · COOPERATES', T.support)}
       {line('OPPOSED · PRESSES', T.oppose)}
       {line('BETWEEN', T.neutral)}

@@ -34,7 +34,7 @@ export const T = {
   /** A price that rose, in Assist's market cards (with red for one that fell). */
   green: 'var(--alert-green)',
   /** The arcs' three colours, from the Style Studio. */
-  support: 'var(--map-oi-support, #9D94C9)',
+  support: 'var(--map-oi-support, #BF5AF2)',
   oppose: 'var(--map-oi-oppose, #C98BA8)',
   neutral: 'var(--map-oi-neutral, #7D7FA8)',
 };

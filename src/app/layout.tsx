@@ -8,10 +8,12 @@ const SITE_TITLE = "OSIRIS — Open Source Intelligence Platform | Live Flight T
 const SITE_DESCRIPTION = "The open-source Palantir alternative. Track live aircraft, satellites, and worldwide CCTV cameras on a 3D globe. Run Nmap scans, DNS lookups, WHOIS queries, SSL cert analysis & threat intelligence — all from your browser. 20+ data sources including live earthquake, wildfire, cyber threat and conflict feeds, plus mapped reference data such as nuclear facilities. Free & open source.";
 
 export const viewport: Viewport = {
-  themeColor: "#D9B382",
+  themeColor: "#0B0B0D",
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
+  viewportFit: "cover",
+  interactiveWidget: "resizes-content",
   colorScheme: "dark",
 };
 
@@ -122,7 +124,7 @@ export const metadata: Metadata = {
     "apple-mobile-web-app-status-bar-style": "black-translucent",
     "apple-mobile-web-app-title": "OSIRIS",
     "mobile-web-app-capable": "yes",
-    "msapplication-TileColor": "#101010",
+    "msapplication-TileColor": "#0B0B0D",
     "msapplication-config": "none",
   },
 };

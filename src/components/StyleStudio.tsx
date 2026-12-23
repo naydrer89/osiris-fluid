@@ -346,8 +346,6 @@ function StyleStudio({ onClose, isMobile }: { onClose: () => void; isMobile?: bo
       }`}
       style={{
         background: 'rgba(6, 4, 14, 0.96)',
-        backdropFilter: 'blur(28px) saturate(1.2)',
-        WebkitBackdropFilter: 'blur(28px) saturate(1.2)',
       }}
       role="dialog"
       aria-label="Style Studio"

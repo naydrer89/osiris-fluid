@@ -2,41 +2,43 @@
 @import "tailwindcss";
 
 /* ═══════════════════════════════════════════════════════════════
-   OSIRIS — Global Intelligence Platform Design System
-   Egyptian Mythology × Dark Ops × Glassmorphism
+   OSIRIS — Design System
+   Apple system-dark palette. Solid elevated materials, no reliance
+   on backdrop blur, and system UI type for every label.
    ═══════════════════════════════════════════════════════════════ */
 
 :root {
-  --gold-rgb: 217, 179, 130;
-  --cyan-rgb: 132, 164, 170;
-  /* ── Core Palette — neutral graphite, no navy cast ── */
-  --bg-void: #0C0C0B;
-  --bg-primary: #101010;
-  --bg-secondary: #181816;
-  --bg-tertiary: #21201E;
-  --bg-panel: rgba(24, 24, 22, 0.52);
-  --bg-panel-solid: #171715;
+  --gold-rgb: 10, 132, 255;
+  --cyan-rgb: 100, 210, 255;
+  /* ── Core Palette — neutral graphite ── */
+  --bg-void: #000000;
+  --bg-primary: #0B0B0D;
+  --bg-secondary: #141416;
+  --bg-tertiary: #1C1C1E;
+  --bg-panel: #1C1C1E;
+  --bg-panel-solid: #1C1C1E;
+  --bg-elevated: #2C2C2E;
 
-  /* ── Sand Accent — muted, lamp-like, never acid ── */
-  --gold-primary: #D9B382;
-  --gold-light: #EFD6B0;
-  --gold-dim: #7E6747;
-  --gold-glow: rgba(var(--gold-rgb), 0.18);
+  /* ── Accent — iOS system blue ── */
+  --gold-primary: #0A84FF;
+  --gold-light: #5EAEFF;
+  --gold-dim: #0A4C91;
+  --gold-glow: rgba(var(--gold-rgb), 0.14);
 
-  /* ── Petrol Second Accent — quiet, replaces neon cyan ── */
-  --cyan-primary: #84A4AA;
-  --cyan-dim: #465B60;
-  --cyan-glow: rgba(var(--cyan-rgb), 0.14);
+  /* ── Secondary accent — system cyan ── */
+  --cyan-primary: #64D2FF;
+  --cyan-dim: #2E7D96;
+  --cyan-glow: rgba(var(--cyan-rgb), 0.12);
 
-  /* ── Alert Colors ── */
-  --alert-red: #E0604F;
-  --alert-orange: #D99A4E;
-  --alert-green: #7FA873;
-  --alert-blue: #7C9CC4;
+  /* ── Alerts — Apple system colours ── */
+  --alert-red: #FF453A;
+  --alert-orange: #FF9F0A;
+  --alert-green: #30D158;
+  --alert-blue: #64D2FF;
 
   /* ── Accent Colors (layer-specific) ── */
-  --accent-weather: #B58CB5;
-  --accent-nuclear: #A6B67A;
+  --accent-weather: #BF5AF2;
+  --accent-nuclear: #FFD60A;
 
   /* ── Map Layers ──
      What the map itself draws with. Mirrored in src/lib/map-palette.ts, which
@@ -59,29 +61,30 @@
   --map-net-intel: #000000;
 
   /* ── Borders — hairlines first, accent only when active ── */
-  --border-primary: rgba(255, 255, 255, 0.10);
-  --border-secondary: rgba(255, 255, 255, 0.06);
-  --border-active: rgba(var(--gold-rgb), 0.45);
-  --border-cyan: rgba(var(--cyan-rgb), 0.22);
+  --border-primary: rgba(255, 255, 255, 0.12);
+  --border-secondary: rgba(255, 255, 255, 0.07);
+  --border-active: rgba(var(--gold-rgb), 0.55);
+  --border-cyan: rgba(var(--cyan-rgb), 0.35);
 
   /* ── Text ── */
-  --text-primary: #E9E6DF;
-  --text-secondary: #A5A197;
-  --text-muted: #6E6B63;
-  --text-heading: #F4F1EA;
-  --text-gold: #D9B382;
-  --text-cyan: #84A4AA;
+  --text-primary: #F5F5F7;
+  --text-secondary: #B4B4BC;
+  --text-muted: #8A8A93;
+  --text-heading: #FFFFFF;
+  --text-gold: #0A84FF;
+  --text-cyan: #64D2FF;
 
   /* ── Scrollbar ── */
-  --scrollbar-thumb: rgba(255, 255, 255, 0.14);
-  --scrollbar-thumb-hover: rgba(255, 255, 255, 0.28);
+  --scrollbar-thumb: rgba(255, 255, 255, 0.16);
+  --scrollbar-thumb-hover: rgba(255, 255, 255, 0.30);
 
   /* ── Hover ── */
-  --hover-accent: rgba(var(--gold-rgb), 0.08);
+  --hover-accent: rgba(255, 255, 255, 0.06);
 
-  /* ── Fonts ── */
-  --font-hud: 'JetBrains Mono', 'Courier New', monospace;
-  --font-body: 'Inter', -apple-system, sans-serif;
+  /* ── Fonts — Apple system first, Inter fallback ── */
+  --font-ui: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', system-ui, 'Segoe UI', sans-serif;
+  --font-hud: var(--font-ui);
+  --font-body: var(--font-ui);
 
   /* ── Spacing (responsive) ── */
   --panel-gap: 12px;
@@ -102,42 +105,40 @@
 }
 
 /* ═══════════════════════════════════════════════════════════════
-   THEME: GHOST PROTOCOL (DEEP VIOLET / PHANTOM OPS)
+   THEME: GHOST PROTOCOL (VIOLET)
    ═══════════════════════════════════════════════════════════════ */
 body.theme-ghost {
-  --gold-rgb: 158, 150, 224;
-  --cyan-rgb: 124, 146, 196;
-  --bg-void: #0B0B0E;
-  --bg-primary: #0F0F14;
-  --bg-secondary: #16161D;
-  --bg-tertiary: #1E1E27;
-  --bg-panel: rgba(20, 20, 27, 0.52);
-  --bg-panel-solid: #16161D;
+  --gold-rgb: 191, 90, 242;
+  --cyan-rgb: 100, 210, 255;
+  --bg-void: #08070C;
+  --bg-primary: #0F0E15;
+  --bg-secondary: #17151F;
+  --bg-tertiary: #201D2B;
+  --bg-panel: #1A1824;
+  --bg-panel-solid: #1A1824;
+  --bg-elevated: #2A2637;
 
-  --gold-primary: #9E96E0;
-  --gold-light: #C9C4F2;
-  --gold-dim: #5C5690;
-  --gold-glow: rgba(158, 150, 224, 0.18);
+  --gold-primary: #BF5AF2;
+  --gold-light: #D79BFF;
+  --gold-dim: #5E2E7C;
+  --gold-glow: rgba(191, 90, 242, 0.16);
+  --cyan-primary: #64D2FF;
+  --cyan-dim: #2E7D96;
+  --cyan-glow: rgba(100, 210, 255, 0.12);
 
-  --cyan-primary: #7C92C4;
-  --cyan-dim: #43506E;
-  --cyan-glow: rgba(124, 146, 196, 0.14);
-
-  --border-primary: rgba(255, 255, 255, 0.10);
-  --border-secondary: rgba(255, 255, 255, 0.06);
-  --border-active: rgba(158, 150, 224, 0.45);
-  --border-cyan: rgba(124, 146, 196, 0.22);
-
-  --text-primary: #DEDBE8;
-  --text-secondary: #9C98AE;
-  --text-muted: #6A6779;
-  --text-heading: #E6E3F0;
-  --text-gold: #9E96E0;
-  --text-cyan: #7C92C4;
-
-  --scrollbar-thumb: rgba(255, 255, 255, 0.14);
-  --scrollbar-thumb-hover: rgba(255, 255, 255, 0.28);
-  --hover-accent: rgba(158, 150, 224, 0.1);
+  --border-primary: rgba(255, 255, 255, 0.12);
+  --border-secondary: rgba(255, 255, 255, 0.07);
+  --border-active: rgba(191, 90, 242, 0.55);
+  --border-cyan: rgba(100, 210, 255, 0.35);
+  --text-primary: #F5F3FA;
+  --text-secondary: #B8B2C8;
+  --text-muted: #8B85A0;
+  --text-heading: #FFFFFF;
+  --text-gold: #BF5AF2;
+  --text-cyan: #64D2FF;
+  --scrollbar-thumb: rgba(255, 255, 255, 0.16);
+  --scrollbar-thumb-hover: rgba(255, 255, 255, 0.3);
+  --hover-accent: rgba(255, 255, 255, 0.06);
 
   /* Phantom pulls the map's own layers into the violet range too. The
      satellite entries are deliberately left alone: they are the signal that
@@ -156,9 +157,6 @@ body.theme-ghost {
   --font-mono: var(--font-hud);
 }
 
-/* ── One corner-radius scale for the whole UI — Apple-style continuous steps ──
-   Small marks 8px, controls 10–12px, cards 16px, panels/sheets/dock 22px,
-   buttons and badges are capsules. Mirrored into Tailwind's radius utilities. */
 @theme {
   --radius-xs: 8px;
   --radius-sm: 10px;
@@ -184,7 +182,44 @@ html, body {
   -moz-osx-font-smoothing: grayscale;
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+  overscroll-behavior: none;
 }
+
+/* Code keeps its monospace face; every other label uses the system UI face. */
+pre, code, kbd, samp {
+  font-family: ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, monospace;
+}
+
+button, a, [role="button"] {
+  touch-action: manipulation;
+}
+button, [role="button"] {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* iOS zooms any input under 16px; keep inputs at 16px on touch screens. */
+@media (pointer: coarse) {
+  input, textarea, select { font-size: 16px !important; }
+}
+
+/* Panels get a calm, Apple-like typography layer: no all-caps micro type. */
+.panel-clean .font-mono,
+.panel-clean .hud-text,
+.panel-clean .hud-label,
+.panel-clean .hud-value,
+.panel-clean .gotham-tag {
+  font-family: var(--font-ui);
+  letter-spacing: 0.01em;
+  text-transform: none;
+}
+.panel-clean .tracking-wider,
+.panel-clean .tracking-widest { letter-spacing: 0.01em; }
+.panel-clean .uppercase { text-transform: none; }
+.panel-clean .font-mono { font-variant-numeric: tabular-nums; }
+.panel-clean input { font-size: 13px; }
 
 /* ── Scrollable document pages (docs) ──
    The rules above lock the viewport for the fullscreen map. Long-form pages
@@ -225,14 +260,13 @@ html:has(.docs-root) body {
    ═══════════════════════════════════════════════════════════════ */
 .glass-panel {
   background: var(--bg-panel);
-  -webkit-backdrop-filter: blur(26px) saturate(1.8) brightness(1.06);
-  backdrop-filter: blur(26px) saturate(1.8) brightness(1.06);
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  border-top-color: rgba(255, 255, 255, 0.14);
+  border: 1px solid var(--border-primary);
+  border-top-color: rgba(255, 255, 255, 0.16);
   border-radius: var(--radius-xl);
   box-shadow:
-    0 16px 40px rgba(0, 0, 0, 0.42),
-    inset 0 1px 0 rgba(255, 255, 255, 0.07);
+    0 24px 60px rgba(0, 0, 0, 0.55),
+    0 2px 10px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
@@ -241,11 +275,8 @@ html:has(.docs-root) body {
 }
 
 .glass-panel-sm {
-  background: rgba(26, 26, 24, 0.46);
-  -webkit-backdrop-filter: blur(20px) saturate(1.7) brightness(1.05);
-  backdrop-filter: blur(20px) saturate(1.7) brightness(1.05);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-top-color: rgba(255, 255, 255, 0.12);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-secondary);
   border-radius: var(--radius-lg);
 }
 
@@ -267,17 +298,17 @@ html:has(.docs-root) body {
    HUD TEXT SYSTEM
    ═══════════════════════════════════════════════════════════════ */
 .hud-text {
-  font-family: var(--font-hud);
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
+  font-family: var(--font-ui);
+  letter-spacing: 0;
+  text-transform: none;
 }
 
 .hud-label {
-  font-family: var(--font-hud);
-  font-size: 7px;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--text-muted);
+  font-family: var(--font-ui);
+  font-size: 11px;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--text-secondary);
 }
 
 .hud-value {
@@ -614,7 +645,7 @@ html:has(.docs-root) body {
 /* ── Risk Badges ── */
 .risk-critical { color: #FF3D3D; text-shadow: 0 0 8px rgba(255, 61, 61, 0.5); }
 .risk-high { color: #FF9500; text-shadow: 0 0 8px rgba(255, 149, 0, 0.3); }
-.risk-medium { color: #D4AF37; }
+.risk-medium { color: #FFD60A; }
 .risk-low { color: #00E676; }
 
 /* ── CRT Scanlines ── */
@@ -643,10 +674,8 @@ html:has(.docs-root) body {
 
 /* The bottom sheet: a thick frosted pane, not a tinted box. */
 .mobile-sheet {
-  background: rgba(22, 22, 20, 0.58) !important;
-  -webkit-backdrop-filter: blur(34px) saturate(180%) brightness(1.06) !important;
-  backdrop-filter: blur(34px) saturate(180%) brightness(1.06) !important;
-  border-top: 1px solid rgba(255, 255, 255, 0.14) !important;
+  background: var(--bg-panel) !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.12) !important;
   border-left-color: transparent !important;
   border-right-color: transparent !important;
   border-bottom-color: transparent !important;
@@ -695,22 +724,18 @@ html:has(.docs-root) body {
   gap: 0;
   margin: 0 6px 8px;
   border-radius: var(--radius-xl);
-  background: rgba(26, 26, 24, 0.42);
-  -webkit-backdrop-filter: blur(32px) saturate(190%) brightness(1.08);
-  backdrop-filter: blur(32px) saturate(190%) brightness(1.08);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-top-color: rgba(255, 255, 255, 0.16);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  background: rgba(28, 28, 30, 0.96);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
 }
 
 .mobile-nav-btn {
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
   min-height: 44px; padding: 4px 4px; border-radius: var(--btn-radius, var(--radius-pill));
-  font-family: var(--font-hud); font-size: 8px; line-height: 1; letter-spacing: 0.06em;
+  font-family: var(--font-ui); font-size: 10px; font-weight: 500; line-height: 1; letter-spacing: -0.005em;
   color: var(--text-secondary); background: transparent;
   border: none; cursor: pointer;
   transition: color 0.18s ease, background-color 0.18s ease, scale 0.14s cubic-bezier(0.2, 0, 0, 1);
-  text-transform: uppercase;
   min-width: 0;
   flex: 1;
   touch-action: manipulation;
@@ -858,8 +883,6 @@ html:has(.docs-root) body {
    ───────────────────────────────────────────────────────────── */
 .glass-panel-interactive {
   background: var(--bg-panel);
-  backdrop-filter: blur(24px) saturate(1.3);
-  -webkit-backdrop-filter: blur(24px) saturate(1.3);
   border: 1px solid var(--border-primary);
   border-radius: var(--radius-xl);
   box-shadow:
@@ -1116,8 +1139,6 @@ html:has(.docs-root) body {
   text-transform: none;
   color: var(--text-primary);
   background: rgba(255, 255, 255, 0.08);
-  -webkit-backdrop-filter: blur(20px) saturate(1.6);
-  backdrop-filter: blur(20px) saturate(1.6);
   border: 1px solid rgba(255, 255, 255, 0.14);
   border-top-color: rgba(255, 255, 255, 0.22);
   border-radius: var(--btn-radius, var(--radius-pill));
@@ -1326,8 +1347,6 @@ html:has(.docs-root) body {
   letter-spacing: 0.06em;
   color: var(--text-primary);
   background: rgba(12, 14, 26, 0.92);
-  backdrop-filter: blur(20px) saturate(1.2);
-  -webkit-backdrop-filter: blur(20px) saturate(1.2);
   border: 1px solid var(--border-primary);
   border-radius: var(--radius-md);
   box-shadow:
@@ -1816,7 +1835,7 @@ html:has(.docs-root) body {
 }
 .gotham-tag--critical { background: rgba(255,61,61,0.12); color: #FF3D3D; border-color: rgba(255,61,61,0.3); }
 .gotham-tag--high { background: rgba(255,149,0,0.12); color: #FF9500; border-color: rgba(255,149,0,0.3); }
-.gotham-tag--medium { background: rgba(var(--gold-rgb),0.12); color: #D4AF37; border-color: rgba(var(--gold-rgb),0.3); }
+.gotham-tag--medium { background: rgba(var(--gold-rgb),0.12); color: #FFD60A; border-color: rgba(var(--gold-rgb),0.3); }
 .gotham-tag--low { background: rgba(0,230,118,0.12); color: #00E676; border-color: rgba(0,230,118,0.3); }
 .gotham-tag--info { background: rgba(var(--cyan-rgb),0.08); color: var(--cyan-primary); border-color: rgba(var(--cyan-rgb),0.2); }
 .gotham-tag--classified { background: rgba(var(--gold-rgb),0.08); color: var(--gold-primary); border-color: rgba(var(--gold-rgb),0.25); letter-spacing: 0.2em; }
@@ -1885,8 +1904,6 @@ html:has(.docs-root) body {
     rgba(12, 14, 26, 0.96) 0%,
     rgba(6, 6, 12, 0.98) 100%
   );
-  backdrop-filter: blur(20px) saturate(1.2);
-  -webkit-backdrop-filter: blur(20px) saturate(1.2);
   border-bottom: 1px solid transparent;
   /* Gradient border via background-image on pseudo-element */
   box-shadow:
@@ -1983,8 +2000,6 @@ html:has(.docs-root) body {
   position: relative;
   padding: 20px 22px;
   background: var(--bg-panel);
-  backdrop-filter: blur(16px) saturate(1.2);
-  -webkit-backdrop-filter: blur(16px) saturate(1.2);
   border: 1px solid var(--border-secondary);
   border-left: 3px solid var(--gold-dim);
   border-radius: 10px;
@@ -2886,8 +2901,6 @@ body.theme-ghost {
   border: 1px solid rgba(255, 255, 255, 0.14);
   border-top-color: rgba(255, 255, 255, 0.22);
   background: rgba(255, 255, 255, 0.07);
-  -webkit-backdrop-filter: blur(18px) saturate(1.6);
-  backdrop-filter: blur(18px) saturate(1.6);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
   transition: background-color 0.2s ease, border-color 0.2s ease, scale 0.18s cubic-bezier(0.2, 0.9, 0.25, 1.15);
 }
@@ -2994,8 +3007,6 @@ button {
   border: 1px solid rgba(255, 255, 255, 0.14);
   border-top-color: rgba(255, 255, 255, 0.22);
   background: rgba(255, 255, 255, 0.08);
-  -webkit-backdrop-filter: blur(20px) saturate(1.6);
-  backdrop-filter: blur(20px) saturate(1.6);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 6px 18px rgba(0, 0, 0, 0.28);
   color: var(--text-primary);
   font-family: var(--font-body);
@@ -3076,9 +3087,7 @@ button, a, [role="button"] {
 /* Translucent chrome strips (view controls, desktop tool rail): a floating
    material over the map with a bright top edge and stronger blur. */
 .chrome-strip {
-  background: rgba(26, 26, 24, 0.44) !important;
-  -webkit-backdrop-filter: blur(30px) saturate(190%) brightness(1.08) !important;
-  backdrop-filter: blur(30px) saturate(190%) brightness(1.08) !important;
+  background: var(--bg-panel) !important;
   border: 1px solid rgba(255, 255, 255, 0.09) !important;
   border-top-color: rgba(255, 255, 255, 0.16) !important;
   box-shadow: 0 12px 34px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.07) !important;
@@ -3093,9 +3102,7 @@ button, a, [role="button"] {
 .apple-dock {
   padding: 6px;
   border-radius: var(--radius-2xl);
-  background: rgba(22, 22, 20, 0.5);
-  -webkit-backdrop-filter: blur(36px) saturate(1.9) brightness(1.05);
-  backdrop-filter: blur(36px) saturate(1.9) brightness(1.05);
+  background: var(--bg-panel);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-top-color: rgba(255, 255, 255, 0.16);
   box-shadow:
@@ -3215,15 +3222,15 @@ button, a, [role="button"] {
   color: var(--cyan-primary);
 }
 .dock-btn--red.is-active {
-  background: rgba(224, 96, 79, 0.2);
+  background: rgba(255, 69, 58, 0.2);
   color: var(--alert-red);
   box-shadow:
-    inset 0 0 0 1px rgba(224, 96, 79, 0.45),
+    inset 0 0 0 1px rgba(255, 69, 58, 0.45),
     inset 0 1px 0 rgba(255, 255, 255, 0.1),
-    0 0 18px rgba(224, 96, 79, 0.16);
+    0 0 18px rgba(255, 69, 58, 0.16);
 }
 .dock-btn--red.is-active:hover {
-  background: rgba(224, 96, 79, 0.26);
+  background: rgba(255, 69, 58, 0.26);
   color: var(--alert-red);
 }
 .dock-tip {
@@ -3233,10 +3240,8 @@ button, a, [role="button"] {
   z-index: 5;
   padding: 6px 11px;
   border-radius: 999px;
-  background: rgba(16, 16, 15, 0.72);
-  -webkit-backdrop-filter: blur(22px) saturate(1.8);
-  backdrop-filter: blur(22px) saturate(1.8);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--bg-elevated);
+  border: 1px solid rgba(255, 255, 255, 0.10);
   border-top-color: rgba(255, 255, 255, 0.14);
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.07);
   color: rgba(255, 255, 255, 0.86);

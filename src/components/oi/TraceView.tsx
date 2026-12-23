@@ -18,7 +18,7 @@ function StepIcon({ status }: { status: TraceStep['status'] }) {
   const box = 'w-[18px] h-[18px] rounded-full flex items-center justify-center flex-shrink-0 border relative z-10';
   if (status === 'done') return <span className={box} style={{ borderColor: T.gold, background: gold(0.14), color: T.gold }}><Check className="w-2.5 h-2.5" strokeWidth={3} /></span>;
   if (status === 'active') return <span className={box} style={{ borderColor: T.goldLight, background: 'var(--oi-solid)', color: T.goldLight, boxShadow: `0 0 0 3px ${gold(0.12)}` }}><Loader2 className="w-2.5 h-2.5 animate-spin" strokeWidth={3} /></span>;
-  if (status === 'failed') return <span className={box} style={{ borderColor: T.red, background: 'rgba(224, 96, 79,0.12)', color: T.red }}><X className="w-2.5 h-2.5" strokeWidth={3} /></span>;
+  if (status === 'failed') return <span className={box} style={{ borderColor: T.red, background: 'rgba(255, 69, 58,0.12)', color: T.red }}><X className="w-2.5 h-2.5" strokeWidth={3} /></span>;
   if (status === 'skipped') return <span className={box} style={{ borderColor: 'var(--border-primary)', color: T.mute }}><Minus className="w-2.5 h-2.5" /></span>;
   return <span className={box} style={{ borderColor: 'var(--border-primary)', background: 'var(--oi-solid)' }} />;
 }

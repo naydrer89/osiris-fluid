@@ -44,12 +44,12 @@ export async function GET() {
     let stormColor = '#555555';
     if (kpIndex !== null) {
       if (kpIndex >= 8) { stormLevel = 'Extreme (G5)'; stormColor = '#FF1744'; }
-      else if (kpIndex >= 7) { stormLevel = 'Severe (G4)'; stormColor = '#E0604F'; }
-      else if (kpIndex >= 6) { stormLevel = 'Strong (G3)'; stormColor = '#D99A4E'; }
-      else if (kpIndex >= 5) { stormLevel = 'Moderate (G2)'; stormColor = '#D9B382'; }
-      else if (kpIndex >= 4) { stormLevel = 'Minor (G1)'; stormColor = '#D9B382'; }
-      else if (kpIndex >= 3) { stormLevel = 'Unsettled'; stormColor = '#D9B382'; }
-      else { stormLevel = 'Quiet'; stormColor = '#7FA873'; }
+      else if (kpIndex >= 7) { stormLevel = 'Severe (G4)'; stormColor = '#FF453A'; }
+      else if (kpIndex >= 6) { stormLevel = 'Strong (G3)'; stormColor = '#FF9F0A'; }
+      else if (kpIndex >= 5) { stormLevel = 'Moderate (G2)'; stormColor = '#0A84FF'; }
+      else if (kpIndex >= 4) { stormLevel = 'Minor (G1)'; stormColor = '#0A84FF'; }
+      else if (kpIndex >= 3) { stormLevel = 'Unsettled'; stormColor = '#0A84FF'; }
+      else { stormLevel = 'Quiet'; stormColor = '#30D158'; }
     }
 
     // Recent alerts

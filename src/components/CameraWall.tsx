@@ -186,7 +186,7 @@ export default function CameraWall({ cameras, onClose, onCloseAll, onLocate, bes
       style={{ '--wall-w': `${WIDTH[cols]}px`, '--wall-cols': cols } as CSSProperties}
     >
       <div
-        className={`h-full flex flex-col ${framed ? `overflow-hidden bg-black/85 backdrop-blur-xl border border-[var(--border-primary)] ${fullscreen ? '' : 'max-h-[calc(100vh-140px)] md:max-h-[calc(100vh-3rem)]'}` : ''}`}
+        className={`h-full flex flex-col ${framed ? `overflow-hidden bg-black/85 border border-[var(--border-primary)] ${fullscreen ? '' : 'max-h-[calc(100vh-140px)] md:max-h-[calc(100vh-3rem)]'}` : ''}`}
         style={framed ? { boxShadow: '0 20px 50px rgba(0,0,0,0.9), inset 0 0 30px rgba(0,0,0,0.8)' } : undefined}
       >
         {!solo && !mini && (

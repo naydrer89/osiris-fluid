@@ -110,7 +110,7 @@ export default function CommandPalette({
 
   return (
     <div
-      className="fixed inset-0 z-[500] flex items-start justify-center pt-[12vh] px-4 bg-black/70 backdrop-blur-sm"
+      className="fixed inset-0 z-[500] flex items-start justify-center pt-[12vh] px-4 bg-black/70"
       onClick={onClose}
       role="dialog"
       aria-modal="true"

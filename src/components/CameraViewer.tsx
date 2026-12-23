@@ -261,7 +261,7 @@ export function CameraCard({ camera, onClose, onLocate, fullscreen, onFullscreen
   return (
           <div className={tile
               ? 'relative overflow-hidden h-full min-h-0 flex flex-col bg-black border border-white/10'
-              : 'overflow-hidden h-full flex flex-col bg-black/85 backdrop-blur-xl border border-[var(--border-primary)]'}
+              : 'overflow-hidden h-full flex flex-col bg-black/85 border border-[var(--border-primary)]'}
             style={tile ? undefined : { boxShadow: '0 20px 50px rgba(0,0,0,0.9), inset 0 0 30px rgba(0,0,0,0.8)' }}>
 
             {/* Tactical Grid Overlay on background */}
@@ -370,7 +370,7 @@ export function CameraCard({ camera, onClose, onLocate, fullscreen, onFullscreen
             <div className="absolute inset-0 pointer-events-none z-20 shadow-[inset_0_0_50px_rgba(0,0,0,0.8)]" />
 
             {loading && !error && !externalOnly && (
-              <div className="absolute inset-0 flex items-center justify-center bg-black/90 z-30 backdrop-blur-sm">
+              <div className="absolute inset-0 flex items-center justify-center bg-black/90 z-30">
                 <div className="text-center">
                   <div className={`${mini ? 'w-4 h-4' : 'w-6 h-6 mb-3'} border-2 border-t-transparent rounded-full animate-spin mx-auto`} style={{ borderColor: 'var(--gold-dim)', borderTopColor: 'transparent' }} />
                   {!mini && <span className="text-[10px] font-mono tracking-[0.25em]" style={{ color: 'var(--gold-primary)' }}>DECRYPTING FEED...</span>}
@@ -386,13 +386,13 @@ export function CameraCard({ camera, onClose, onLocate, fullscreen, onFullscreen
             ) : mini && error ? (
               <div className="absolute inset-0 flex items-center justify-center bg-black/90 z-30 text-[8px] font-mono tracking-[0.2em] text-red-400">UNAVAILABLE</div>
             ) : view === 'resolving' ? (
-              <div className="absolute inset-0 flex flex-col items-center justify-center bg-black/90 z-30 backdrop-blur-sm p-4 text-center">
+              <div className="absolute inset-0 flex flex-col items-center justify-center bg-black/90 z-30 p-4 text-center">
                 <div className="w-6 h-6 border-2 border-t-transparent rounded-full animate-spin mb-3" style={{ borderColor: 'var(--gold-dim)', borderTopColor: 'transparent' }} />
                 <p className="text-[11px] font-mono uppercase tracking-widest" style={{ color: 'var(--gold-primary)' }}>ACQUIRING UPLINK</p>
                 <p className="text-[9px] font-mono text-[var(--text-muted)] mt-2 uppercase">Locating a direct feed</p>
               </div>
             ) : view === 'offline' ? (
-              <div className="absolute inset-0 flex flex-col items-center justify-center bg-black/90 z-30 backdrop-blur-sm p-4 text-center">
+              <div className="absolute inset-0 flex flex-col items-center justify-center bg-black/90 z-30 p-4 text-center">
                 <CameraOff className="w-6 h-6 mb-3 opacity-50 text-[var(--text-muted)]" />
                 <p className="text-[11px] font-mono uppercase tracking-widest text-[var(--text-secondary)]">{gone ? 'CAMERA WITHDRAWN' : 'CAMERA OFFLINE'}</p>
                 <p className="text-[9px] font-mono text-[var(--text-muted)] mt-2 max-w-[80%] uppercase">{gone ? 'No longer published at source' : 'The operator has this feed off air'}</p>
@@ -400,7 +400,7 @@ export function CameraCard({ camera, onClose, onLocate, fullscreen, onFullscreen
                     showing the same 'offline' banner we just read, or a 404. */}
               </div>
             ) : view === 'external' ? (
-              <div className="absolute inset-0 flex flex-col items-center justify-center bg-black/90 z-30 backdrop-blur-sm p-4 text-center">
+              <div className="absolute inset-0 flex flex-col items-center justify-center bg-black/90 z-30 p-4 text-center">
                 <ExternalLink className="w-6 h-6 mb-3 opacity-50" style={{ color: 'var(--gold-primary)' }} />
                 <p className="text-[11px] font-mono uppercase tracking-widest" style={{ color: 'var(--gold-primary)' }}>SECURE FEED ENCRYPTED</p>
                 <p className="text-[9px] font-mono text-[var(--text-muted)] mt-2 max-w-[80%] uppercase">This feed requires external clearance</p>

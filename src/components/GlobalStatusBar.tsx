@@ -65,7 +65,7 @@ const formatChange = (change: number | undefined) => {
   if (change === undefined) return null;
   const isUp = change >= 0;
   return (
-    <span className={`text-[9px] ${isUp ? 'text-[#7FA873]' : 'text-[#FF3D57]'}`}>
+    <span className={`text-[9px] ${isUp ? 'text-[#30D158]' : 'text-[#FF3D57]'}`}>
       {isUp ? '▲' : '▼'}{Math.abs(change).toFixed(1)}%
     </span>
   );
@@ -144,7 +144,7 @@ export default function GlobalStatusBar({ revealed = true }: { revealed?: boolea
       transition={{ delay: 0.5, duration: 0.6 }}
       className="hidden md:block absolute bottom-0 left-0 right-0 z-[210] pointer-events-none"
     >
-      <div className="h-[28px] overflow-hidden bg-[#0a0a0f]/95 border-t border-white/[0.06] flex items-center text-[10px] font-mono tracking-wider backdrop-blur-xl relative">
+      <div className="h-[28px] overflow-hidden bg-[#0a0a0f]/95 border-t border-white/[0.06] flex items-center text-[10px] font-mono tracking-wider relative">
         {/* Animated scan line */}
         <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-[var(--cyan-primary)]/30 to-transparent" style={{ animation: 'hud-scanline 4s linear infinite' }} />
         
@@ -218,8 +218,8 @@ export default function GlobalStatusBar({ revealed = true }: { revealed?: boolea
 
           {/* Status indicator */}
           <div className="h-full px-3 flex items-center gap-1.5">
-            <div className="w-1.5 h-1.5 rounded-full bg-[#7FA873] animate-pulse" />
-            <span className="text-[#7FA873]/70 text-[9px] tracking-[0.2em]">ONLINE</span>
+            <div className="w-1.5 h-1.5 rounded-full bg-[#30D158] animate-pulse" />
+            <span className="text-[#30D158]/70 text-[9px] tracking-[0.2em]">ONLINE</span>
           </div>
         </div>
       </div>
@@ -227,7 +227,7 @@ export default function GlobalStatusBar({ revealed = true }: { revealed?: boolea
       {/* Earthquake hover tooltip */}
       {hoveredQuake && (
         <div className="absolute bottom-[34px] left-1/2 -translate-x-1/2 z-[300] pointer-events-none">
-          <div className="bg-black/90 backdrop-blur-xl border border-white/[0.08] rounded-lg px-4 py-3 text-[11px] font-mono whitespace-nowrap shadow-2xl">
+          <div className="bg-black/90 border border-white/[0.08] rounded-lg px-4 py-3 text-[11px] font-mono whitespace-nowrap shadow-2xl">
             <div className="flex items-center gap-2 mb-2">
               <span className="text-[11px]">🔴</span>
               <span className="font-bold text-[#FF5722]">Magnitude {hoveredQuake.magnitude.toFixed(1)}</span>

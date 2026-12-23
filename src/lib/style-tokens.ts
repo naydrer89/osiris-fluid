@@ -23,7 +23,7 @@ import {
   type MapPalette,
 } from './map-palette';
 
-const STORAGE_KEY = 'osiris:style-studio';
+const STORAGE_KEY = 'osiris:style-studio-v2';
 const STYLE_TAG_ID = 'osiris-style-studio';
 
 export interface StyleSettings {
@@ -63,9 +63,9 @@ export interface StyleSettings {
 }
 
 export const FONT_UI = [
+  { label: 'SYSTEM', value: "-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', system-ui, 'Segoe UI', sans-serif" },
   { label: 'INTER', value: "'Inter', -apple-system, sans-serif" },
   { label: 'MONO', value: "'JetBrains Mono', monospace" },
-  { label: 'SYSTEM', value: 'system-ui, -apple-system, sans-serif' },
   { label: 'SERIF', value: "'Iowan Old Style', Georgia, serif" },
 ];
 
@@ -78,25 +78,25 @@ export const FONT_MONO = [
 
 /** Neutral baseline: also the shape used to enumerate every var we own. */
 export const DEFAULTS: StyleSettings = {
-  accent: '#D9B382',
-  accent2: '#84A4AA',
-  alertRed: '#E0604F',
-  alertOrange: '#D99A4E',
-  alertGreen: '#7FA873',
-  alertBlue: '#7C9CC4',
-  bg: '#0c0c0b',
-  bgPrimary: '#101010',
-  bgSecondary: '#181816',
-  bgTertiary: '#21201e',
-  panelAlpha: 0.52,
-  borderAlpha: 0.10,
-  textPrimary: '#e9e6df',
-  textSecondary: '#a5a197',
-  textMuted: '#6e6b63',
-  textHeading: '#f4f1ea',
+  accent: '#0A84FF',
+  accent2: '#64D2FF',
+  alertRed: '#FF453A',
+  alertOrange: '#FF9F0A',
+  alertGreen: '#30D158',
+  alertBlue: '#64D2FF',
+  bg: '#000000',
+  bgPrimary: '#0b0b0d',
+  bgSecondary: '#141416',
+  bgTertiary: '#1c1c1e',
+  panelAlpha: 1,
+  borderAlpha: 0.12,
+  textPrimary: '#f5f5f7',
+  textSecondary: '#b4b4bc',
+  textMuted: '#8a8a93',
+  textHeading: '#ffffff',
   fontUi: FONT_UI[0].value,
   fontMono: FONT_MONO[0].value,
-  glow: 0.18,
+  glow: 0.14,
   tracking: null,
   blur: null,
   radius: 1,
@@ -113,7 +113,7 @@ export type Preset = { label: string; patch: Partial<StyleSettings> };
 
 /** Presets carry a full surface ramp so they don't inherit the old one. */
 export const PRESETS: Preset[] = [
-  { label: 'HORUS', patch: { accent: '#d9b382', accent2: '#84a4aa', bg: '#0c0c0b', bgPrimary: '#101010', bgSecondary: '#181816', bgTertiary: '#21201e', textPrimary: '#e9e6df', textSecondary: '#a5a197', textMuted: '#6e6b63', textHeading: '#f4f1ea', glow: 0.18, scanlines: 0 } },
+  { label: 'OSIRIS', patch: { accent: '#0a84ff', accent2: '#64d2ff', bg: '#000000', bgPrimary: '#0b0b0d', bgSecondary: '#141416', bgTertiary: '#1c1c1e', textPrimary: '#f5f5f7', textSecondary: '#b4b4bc', textMuted: '#8a8a93', textHeading: '#ffffff', glow: 0.14, scanlines: 0 } },
   { label: 'PHANTOM', patch: { accent: '#9D94C9', accent2: '#6F7FA8', bg: '#05000f', bgPrimary: '#08001a', bgSecondary: '#0d0025', bgTertiary: '#140033', textPrimary: '#e1bee7', textSecondary: '#9575cd', textMuted: '#6a4c93', textHeading: '#9D94C9', glow: 0.35, scanlines: 0 } },
   { label: 'TERMINAL', patch: { accent: '#00ff9c', accent2: '#00b36b', bg: '#000a06', bgPrimary: '#001410', bgSecondary: '#00201a', bgTertiary: '#002d24', textPrimary: '#c8ffe4', textSecondary: '#5fbf95', textMuted: '#2e6b52', textHeading: '#7dffc4', glow: 0.4, scanlines: 0.05 } },
   { label: 'CRIMSON', patch: { accent: '#ff4d5a', accent2: '#D99A4E', bg: '#0c0204', bgPrimary: '#140407', bgSecondary: '#1e070b', bgTertiary: '#2a0a10', textPrimary: '#ffd9dd', textSecondary: '#c98089', textMuted: '#6e3a42', textHeading: '#ff8f97', glow: 0.35, scanlines: 0 } },

@@ -730,7 +730,7 @@ export default function DirectionsBar({ onRoute, onLocate, onClose, center = nul
                 placeholder={`Stop ${i + 1}`} {...bias} liveFix={live} recent={recent}
                 trailing={(
                   <button type="button" onClick={() => removeVia(i)} aria-label={`Remove stop ${i + 1}`}
-                    className="w-8 h-8 mr-0.5 rounded-md flex items-center justify-center flex-shrink-0 text-[var(--text-muted)] hover:text-[var(--alert-red)] hover:bg-[rgba(224, 96, 79,0.08)] transition-colors">
+                    className="w-8 h-8 mr-0.5 rounded-md flex items-center justify-center flex-shrink-0 text-[var(--text-muted)] hover:text-[var(--alert-red)] hover:bg-[rgba(255, 69, 58,0.08)] transition-colors">
                     <Trash2 className="w-3.5 h-3.5" />
                   </button>
                 )}
@@ -809,7 +809,7 @@ export default function DirectionsBar({ onRoute, onLocate, onClose, center = nul
 
         {!loading && error && (
           <div className="px-5 py-6 flex flex-col items-center text-center">
-            <span className="w-10 h-10 rounded-full flex items-center justify-center border border-[rgba(224, 96, 79,0.3)] bg-[rgba(224, 96, 79,0.06)]">
+            <span className="w-10 h-10 rounded-full flex items-center justify-center border border-[rgba(255, 69, 58,0.3)] bg-[rgba(255, 69, 58,0.06)]">
               <AlertTriangle className="w-4.5 h-4.5 text-[var(--alert-red)]" />
             </span>
             <p className="mt-2.5 text-[13px] text-[var(--text-heading)]">{error}</p>

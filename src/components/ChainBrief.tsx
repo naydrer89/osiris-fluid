@@ -15,7 +15,7 @@ const ACCENT = '#F7931A';
 const AUTO_REFRESH_MS = 15 * 60_000;
 
 const SEV_COLOR: Record<string, string> = {
-  critical: '#FF1744', high: '#E0604F', medium: '#D99A4E', low: '#D9B382', info: '#7FA873',
+  critical: '#FF1744', high: '#FF453A', medium: '#FF9F0A', low: '#0A84FF', info: '#30D158',
 };
 
 const usd = (n: number | null | undefined) => {
@@ -138,8 +138,8 @@ function ChainBriefInner() {
         <>
           <div className="grid grid-cols-3 gap-1.5 mb-2">
             {[
-              { label: 'LOSSES', value: usd(t?.exploit_losses_usd), color: '#E0604F' },
-              { label: 'EXPLOITS', value: t?.exploit_count ?? 0, color: '#D99A4E' },
+              { label: 'LOSSES', value: usd(t?.exploit_losses_usd), color: '#FF453A' },
+              { label: 'EXPLOITS', value: t?.exploit_count ?? 0, color: '#FF9F0A' },
               { label: 'CVES', value: t?.cve_count ?? 0, color: '#B58CB5' },
             ].map(c => (
               <div key={c.label} className="rounded border px-2 py-1.5" style={{ borderColor: `${c.color}33`, background: `${c.color}0d` }}>
@@ -165,15 +165,15 @@ function ChainBriefInner() {
             </div>
           )}
 
-          <Head title="ON-CHAIN EXPLOITS" icon={Flame} color="#E0604F" right={`${brief.exploits.length} shown`} />
+          <Head title="ON-CHAIN EXPLOITS" icon={Flame} color="#FF453A" right={`${brief.exploits.length} shown`} />
           {brief.exploits.length === 0 && (
             <div className="text-[10px] font-mono text-[var(--text-muted)] py-1">None in window.</div>
           )}
           {brief.exploits.slice(0, 12).map((e: any, i: number) => (
             <div key={i} className="py-1.5 border-b border-[var(--border-secondary)]/20 last:border-0">
               <div className="flex items-center gap-2">
-                <span className="text-[11px] font-mono font-bold text-[#E0604F] flex-1 break-all">{e.name}</span>
-                <span className="text-[11px] font-mono font-bold text-[#D99A4E]">{usd(e.amount_usd)}</span>
+                <span className="text-[11px] font-mono font-bold text-[#FF453A] flex-1 break-all">{e.name}</span>
+                <span className="text-[11px] font-mono font-bold text-[#FF9F0A]">{usd(e.amount_usd)}</span>
               </div>
               <div className="flex items-center gap-2 text-[10px] font-mono text-[var(--text-muted)] mt-0.5">
                 <span>{String(e.date).slice(0, 10)}</span>
@@ -207,10 +207,10 @@ function ChainBriefInner() {
             );
           })}
 
-          <Head title="OFAC DESIGNATED WALLETS" icon={ShieldAlert} color="#D9B382" right={`${t?.sanctioned_wallet_count ?? 0} total`} />
+          <Head title="OFAC DESIGNATED WALLETS" icon={ShieldAlert} color="#0A84FF" right={`${t?.sanctioned_wallet_count ?? 0} total`} />
           {brief.sanctioned_wallets.slice(0, 10).map((w: any, i: number) => (
             <div key={i} className="flex items-center gap-2 py-1 text-[10px] font-mono">
-              <span className="w-[34px] font-bold text-[#D9B382]">{w.asset}</span>
+              <span className="w-[34px] font-bold text-[#0A84FF]">{w.asset}</span>
               <span className="flex-1 break-all text-[var(--text-primary)]">{shortAddr(w.address)}</span>
               <span className="text-[var(--text-muted)]">{w.first_seen ? String(w.first_seen).slice(0, 10) : ''}</span>
             </div>
