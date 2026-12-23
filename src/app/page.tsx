@@ -20,6 +20,7 @@ import ScaleBar from '@/components/ScaleBar';
 import ErrorBoundary from '@/components/ErrorBoundary';
 import { applySettings, loadSavedSettings } from '@/lib/style-tokens';
 import SharePanel from '@/components/SharePanel';
+import CommandPalette from '@/components/CommandPalette';
 import ViewPresets from '@/components/ViewPresets';
 import KeyboardShortcuts from '@/components/KeyboardShortcuts';
 import GlobalStatusBar from '@/components/GlobalStatusBar';
@@ -334,6 +335,7 @@ export default function Dashboard() {
   const watchBaselines = useRef<Record<string, WatchBaseline>>({});
   const [selectedPolygon, setSelectedPolygon] = useState<string | null>(null);
   const [showDesktopSearch, setShowDesktopSearch] = useState(false);
+  const [showPalette, setShowPalette] = useState(false);
   const [showDirections, setShowDirections] = useState(false);
   // A destination Search hands to Directions ("Directions to here"); its stamp remounts the planner with it.
   const [routeTarget, setRouteTarget] = useState<{ label: string; context?: string; lat: number; lng: number; kind?: string; ts: number } | null>(null);
@@ -555,12 +557,17 @@ export default function Dashboard() {
     const place = () => {
       cancelAnimationFrame(raf);
       raf = requestAnimationFrame(() => {
+        /* Keep every panel below the header and above the bottom ticker, and
+           centred in the space between them when it fits. */
+        const topBound = window.innerWidth < 768 ? 12 : 64;
+        const bottomBound = window.innerHeight - (window.innerWidth >= 768 ? 40 : 16);
+        const room = Math.max(160, bottomBound - topBound);
         document.querySelectorAll<HTMLElement>('.dock-panel').forEach((panel) => {
           const item = panel.closest('.dock-item');
           if (!item) return;
           const itemTop = item.getBoundingClientRect().top;
-          const h = Math.min(panel.offsetHeight, window.innerHeight - 32);
-          const top = Math.max(16, (window.innerHeight - h) / 2);
+          const h = Math.min(panel.offsetHeight, room);
+          const top = Math.max(topBound, Math.min((window.innerHeight - h) / 2, bottomBound - h));
           panel.style.top = `${Math.round(top - itemTop)}px`;
         });
       });
@@ -983,6 +990,61 @@ export default function Dashboard() {
     document.addEventListener('fullscreenchange', fsHandler);
     return () => { window.removeEventListener('keydown', handler); document.removeEventListener('fullscreenchange', fsHandler); };
   }, []);
+
+  /* ⌘K / Ctrl+K opens the command palette from anywhere, including inside a text field. */
+  useEffect(() => {
+    const handler = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setShowPalette(p => !p);
+      }
+    };
+    window.addEventListener('keydown', handler, true);
+    return () => window.removeEventListener('keydown', handler, true);
+  }, []);
+
+  /* Runs one command from the palette: open a panel, change the view, or flip a layer. */
+  const runPaletteCommand = useCallback((id: string) => {
+    const phone = typeof window !== 'undefined' && window.matchMedia('(max-width: 767px)').matches;
+    const closeAll = () => {
+      setShowOi(false); setShowIntel(false); setShowMarkets(false);
+      setShowAlerts(false); setShowSpaceCam(false); setShowRemote(false);
+      setShowDesktopSearch(false); setShowDirections(false); setShowDrawing(false); setShowArcGIS(false);
+    };
+    const panel = (dock: () => void, mobile?: () => void) => {
+      closeAll();
+      if (phone) { setMobilePanel(null); mobile?.(); }
+      else dock();
+    };
+    switch (id) {
+      case 'recon': panel(() => setShowIntel(true), () => setMobilePanel('recon')); break;
+      case 'markets': panel(() => setShowMarkets(true), () => setMobilePanel('markets')); break;
+      case 'alerts': panel(() => setShowAlerts(true)); break;
+      case 'oi': panel(() => setShowOi(true), () => setMobilePanel('oi')); break;
+      case 'search': if (phone) { closeAll(); setMobilePanel('search'); } else { closeAll(); setShowDesktopSearch(true); } break;
+      case 'route': closeAll(); setRouteTarget(null); setShowDirections(true); break;
+      case 'space': panel(() => setShowSpaceCam(true)); break;
+      case 'remote': panel(() => setShowRemote(true), () => setMobilePanel('remote')); break;
+      case 'draw': if (!phone) { closeAll(); setShowDrawing(true); } break;
+      case 'arcgis': if (!phone) { closeAll(); setLidarTab('layers'); setShowArcGIS(true); } break;
+      case 'terrain': if (!phone) { closeAll(); setLidarTab('terrain'); setShowArcGIS(true); } break;
+      case 'intel': if (phone) { closeAll(); setMobilePanel('intel'); } else { closeAll(); setShowIntel(true); } break;
+      case 'view-globe': setMapProjection('globe'); break;
+      case 'view-2d': selectFlatMap(); break;
+      case 'map-dark': setMapStyle('dark'); break;
+      case 'map-sat': setMapStyle('satellite'); break;
+      case 'reset-view': setFlyToLocation({ lat: 20, lng: 0, zoom: 2.5, ts: Date.now() }); break;
+      case 'fullscreen':
+        if (document.fullscreenElement) void document.exitFullscreen();
+        else void document.documentElement.requestFullscreen();
+        break;
+      default:
+        if (id.startsWith('layer-')) {
+          const key = id.slice(6);
+          setActiveLayers(prev => (key in prev ? { ...prev, [key]: !prev[key as keyof typeof prev] } : prev));
+        }
+    }
+  }, [selectFlatMap]);
 
   // Mouse coords + reverse geocode (Zero-Render)
   const handleMouseCoords = useCallback((coords: { lat: number; lng: number }) => {
@@ -2030,83 +2092,71 @@ export default function Dashboard() {
       <AnimatePresence>
         {liveFeedUrl && (
           <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.9 }}
-            className="fixed inset-0 z-[500] flex items-center justify-center bg-black/70"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-[500] flex items-center justify-center bg-black/70 p-3"
             onClick={() => setLiveFeedUrl(null)}
           >
             <motion.div
-              initial={{ y: 20 }}
-              animate={{ y: 0 }}
-              className="w-[90vw] max-w-[900px] flex flex-col relative rounded-xl overflow-hidden border border-[var(--border-primary)] shadow-2xl bg-black"
+              initial={{ y: 16, scale: 0.98 }}
+              animate={{ y: 0, scale: 1 }}
+              exit={{ y: 12, scale: 0.98 }}
+              className="panel-clean flex w-[min(94vw,920px)] flex-col overflow-hidden rounded-[var(--radius-xl)] border border-[var(--border-primary)] bg-[var(--bg-panel)] shadow-2xl"
               onClick={e => e.stopPropagation()}
             >
-              {/* Header */}
-              <div className="flex items-center justify-between px-4 py-2.5 bg-[var(--bg-secondary)] border-b border-[var(--border-primary)]">
-                <div className="flex items-center gap-2">
-                  <div className="w-2 h-2 rounded-full bg-[#FF4081] animate-osiris-pulse" />
-                  <span className="text-[11px] font-mono font-bold text-white tracking-wider">{liveFeedName}</span>
-                  <span className="px-1.5 py-0.5 rounded bg-red-500/20 text-red-400 font-mono text-[10px] font-bold">LIVE STREAM</span>
+              <div className="flex items-center justify-between gap-3 border-b border-[var(--border-secondary)] px-4 py-3">
+                <div className="flex min-w-0 items-center gap-2.5">
+                  <span className="h-2 w-2 flex-shrink-0 rounded-full bg-[var(--alert-red)] animate-osiris-pulse" />
+                  <span className="truncate text-[13px] font-semibold text-[var(--text-primary)]">{liveFeedName}</span>
+                  <span className="flex-shrink-0 rounded-full border border-[rgba(255,69,58,0.35)] bg-[rgba(255,69,58,0.12)] px-2 py-0.5 text-[11px] font-medium text-[var(--alert-red)]">Live</span>
                   {!liveFeedEmbedAllowed && (
-                    <span className="px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-400 font-mono text-[10px]">EXTERNAL ONLY</span>
+                    <span className="flex-shrink-0 rounded-full border border-[var(--border-secondary)] bg-white/[0.04] px-2 py-0.5 text-[11px] text-[var(--text-secondary)]">External only</span>
                   )}
                 </div>
-                <div className="flex items-center gap-3">
+                <div className="flex flex-shrink-0 items-center gap-2">
                   <a
                     href={getYouTubeWatchUrl(liveFeedUrl)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-1.5 px-2.5 py-1 rounded bg-[var(--border-primary)] hover:bg-[var(--gold-primary)] hover:text-black text-white transition-colors text-[10px] font-mono"
+                    className="btn btn-sm btn-secondary"
                   >
                     <span>{isYouTubeUrl(liveFeedUrl) ? 'Open in YouTube' : 'Open site'}</span>
                     <ExternalLink className="w-3 h-3" />
                   </a>
-                  <button onClick={() => setLiveFeedUrl(null)} className="text-white/70 hover:text-white transition-colors p-1">
-                    <X className="w-5 h-5" />
+                  <button onClick={() => setLiveFeedUrl(null)} aria-label="Close live feed" className="flex h-8 w-8 items-center justify-center rounded-full text-[var(--text-muted)] hover:bg-white/[0.06] hover:text-[var(--text-primary)]">
+                    <X className="w-4 h-4" />
                   </button>
                 </div>
               </div>
 
-              {/* Body — iframe or external card */}
               {liveFeedEmbedAllowed ? (
-                <div className="w-full aspect-video relative bg-black">
-                  {liveFeedSrc && <iframe
-                    src={liveFeedSrc}
-                    className="w-full h-full absolute inset-0"
-                    allow="autoplay; encrypted-media"
-                    allowFullScreen
-                  />}
+                <div className="relative aspect-video w-full bg-black">
+                  {liveFeedSrc && <iframe src={liveFeedSrc} className="absolute inset-0 h-full w-full" allow="autoplay; encrypted-media" allowFullScreen />}
                 </div>
               ) : (
-                <div className="w-full aspect-video flex items-center justify-center bg-black/95">
-                  <div className="text-center px-8">
-                    <div className="w-14 h-14 rounded-full bg-[#8FBF7A]/10 border border-[#8FBF7A]/20 flex items-center justify-center mx-auto mb-4">
-                      <ExternalLink className="w-6 h-6 text-[#8FBF7A]" />
+                <div className="flex aspect-video w-full items-center justify-center bg-black">
+                  <div className="px-8 text-center">
+                    <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full border border-[var(--border-secondary)] bg-white/[0.04]">
+                      <ExternalLink className="h-6 w-6 text-[var(--text-secondary)]" />
                     </div>
-                    <p className="text-[12px] font-mono font-bold text-white tracking-widest mb-2">EMBED RESTRICTED</p>
-                    <p className="text-[10px] font-mono text-white/50 mb-6 max-w-xs">
-                      {liveFeedName} does not allow third-party embedding. Click below to open the live stream directly.
+                    <p className="mb-2 text-[14px] font-medium text-[var(--text-primary)]">This stream cannot be embedded</p>
+                    <p className="mx-auto mb-6 max-w-xs text-[12px] leading-relaxed text-[var(--text-muted)]">
+                      {liveFeedName} does not allow third-party embedding. Open the live stream directly instead.
                     </p>
-                    <a
-                      href={getYouTubeWatchUrl(liveFeedUrl)}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 px-6 py-2.5 rounded border border-[#8FBF7A]/40 text-[#8FBF7A] font-mono text-[11px] hover:bg-[#8FBF7A]/10 transition-colors tracking-wider"
-                    >
+                    <a href={getYouTubeWatchUrl(liveFeedUrl)} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
                       <ExternalLink className="w-4 h-4" />
-                      OPEN LIVE STREAM
+                      Open live stream
                     </a>
                   </div>
                 </div>
               )}
 
-              {/* Footer — only show for embeddable feeds */}
               {liveFeedEmbedAllowed && (
-                <div className="bg-[var(--bg-secondary)] px-4 py-2.5 border-t border-[var(--border-primary)] flex items-center gap-2.5">
-                  <AlertTriangle className="w-4 h-4 text-[var(--gold-primary)] shrink-0" />
-                  <span className="text-[10px] font-mono text-white/70 leading-relaxed">
-                    If you see &ldquo;Video unavailable&rdquo;, use <strong className="text-[var(--gold-primary)]">Open in YouTube</strong> above.
+                <div className="flex items-center gap-2.5 border-t border-[var(--border-secondary)] px-4 py-3">
+                  <AlertTriangle className="h-4 w-4 flex-shrink-0 text-[var(--alert-orange)]" />
+                  <span className="text-[12px] leading-relaxed text-[var(--text-secondary)]">
+                    If you see “Video unavailable”, use <strong className="font-medium text-[var(--text-primary)]">Open in YouTube</strong> above.
                   </span>
                 </div>
               )}
@@ -2192,7 +2242,7 @@ export default function Dashboard() {
                   const projected = info.offset.y + (info.velocity.y / 1000) * 0.998 / (1 - 0.998);
                   if (projected > 140 || info.velocity.y > 700) setMobilePanel(null);
                 }}
-                className={`fixed left-0 right-0 z-[400] glass-panel mobile-sheet ${mobilePanel === 'oi' ? 'oi-glass' : ''} rounded-b-none overflow-y-auto styled-scrollbar`}
+                className={`panel-clean fixed left-0 right-0 z-[400] glass-panel mobile-sheet ${mobilePanel === 'oi' ? 'oi-glass' : ''} rounded-b-none overflow-y-auto styled-scrollbar`}
                 style={{ bottom: 'calc(60px + env(safe-area-inset-bottom, 0px))', maxHeight: 'min(55vh, calc(100dvh - 108px))', paddingBottom: 'env(safe-area-inset-bottom, 4px)' }}
               >
                 <div
@@ -2202,8 +2252,8 @@ export default function Dashboard() {
                 />
                 <div className="px-3 pb-3">
                   <div className="flex items-center justify-between mb-2">
-                    <span className="hud-text text-[10px] text-[var(--text-primary)]">
-                      {mobilePanel === 'layers' ? 'LAYERS & STATS' : mobilePanel === 'markets' ? 'MARKETS & INTEL' : mobilePanel === 'intel' ? 'INTEL FEED' : mobilePanel === 'recon' ? 'OSIRIS RECON' : mobilePanel === 'remote' ? 'WORLD REMOTE' : mobilePanel === 'oi' ? 'OSIRIS OI' : 'SEARCH'}
+                    <span className="text-[13px] font-semibold text-[var(--text-primary)]">
+                      {mobilePanel === 'layers' ? 'Layers & stats' : mobilePanel === 'markets' ? 'Markets & intel' : mobilePanel === 'intel' ? 'Intel feed' : mobilePanel === 'recon' ? 'OSIRIS Recon' : mobilePanel === 'remote' ? 'World Remote' : mobilePanel === 'oi' ? 'OSIRIS OI' : 'Search'}
                     </span>
                     <button onClick={() => setMobilePanel(null)} aria-label="Close panel" className="text-[var(--text-muted)] hover:text-[var(--text-primary)] -m-1 p-2"><X className="w-4 h-4" /></button>
                   </div>
@@ -2285,32 +2335,32 @@ export default function Dashboard() {
 
       {/* ── Region Dossier ── */}
       {(regionDossier || dossierLoading) && (
-        <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="absolute top-16 md:top-20 left-2 right-2 md:left-1/2 md:right-auto md:-translate-x-1/2 z-[300] md:w-[480px] max-h-[65vh] overflow-y-auto styled-scrollbar">
-          <div className="glass-panel p-5 osiris-glow">
-            <div className="flex items-center justify-between mb-3">
-              <h2 className="text-sm font-mono font-bold text-[var(--gold-primary)] tracking-wider">REGION DOSSIER</h2>
-              <button onClick={() => { setRegionDossier(null); setDossierLoading(false); }} className="text-[var(--text-muted)] hover:text-[var(--text-primary)] text-xs">✕</button>
+        <motion.div initial={{ opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }} className="panel-clean absolute top-16 left-2 right-2 z-[300] max-h-[65vh] overflow-y-auto styled-scrollbar md:left-1/2 md:right-auto md:top-20 md:w-[460px] md:-translate-x-1/2">
+          <div className="glass-panel p-5">
+            <div className="mb-4 flex items-center justify-between">
+              <h2 className="text-[15px] font-semibold text-[var(--text-heading)]">Region dossier</h2>
+              <button onClick={() => { setRegionDossier(null); setDossierLoading(false); }} aria-label="Close region dossier" className="-m-1 p-1.5 text-[var(--text-muted)] hover:text-[var(--text-primary)]"><X className="h-4 w-4" /></button>
             </div>
             {dossierLoading ? (
-              <div className="text-center py-8">
-                <div className="w-5 h-5 border-2 border-[var(--gold-primary)] border-t-transparent rounded-full animate-spin mx-auto mb-2" />
-                <span className="text-[9px] font-mono text-[var(--text-muted)] tracking-widest">COMPILING INTEL...</span>
+              <div className="flex flex-col items-center py-8">
+                <div className="mb-3 h-5 w-5 animate-spin rounded-full border-2 border-[var(--gold-primary)] border-t-transparent" />
+                <span className="text-[12px] text-[var(--text-muted)]">Loading region…</span>
               </div>
             ) : regionDossier && (
-              <div className="space-y-3">
-                <div><div className="hud-label mb-0.5">LOCATION</div><div className="text-xs text-[var(--text-primary)]">{regionDossier.location?.display_name}</div></div>
+              <div className="space-y-4">
+                <div><div className="hud-label mb-1">Location</div><div className="text-[13px] text-[var(--text-primary)]">{regionDossier.location?.display_name}</div></div>
                 {regionDossier.country && (
-                  <div className="grid grid-cols-2 gap-2">
-                    <div><div className="hud-label mb-0.5">COUNTRY</div><div className="text-xs text-[var(--text-primary)]">{regionDossier.country.flag} {regionDossier.country.name}</div></div>
-                    <div><div className="hud-label mb-0.5">CAPITAL</div><div className="text-xs text-[var(--text-primary)]">{regionDossier.country.capital}</div></div>
-                    <div><div className="hud-label mb-0.5">POPULATION</div><div className="text-xs text-[var(--text-primary)]">{regionDossier.country.population?.toLocaleString()}</div></div>
-                    <div><div className="hud-label mb-0.5">REGION</div><div className="text-xs text-[var(--text-primary)]">{regionDossier.country.subregion || regionDossier.country.region}</div></div>
-                    <div><div className="hud-label mb-0.5">LANGUAGES</div><div className="text-xs text-[var(--text-primary)]">{regionDossier.country.languages?.join(', ')}</div></div>
-                    <div><div className="hud-label mb-0.5">AREA</div><div className="text-xs text-[var(--text-primary)]">{regionDossier.country.area?.toLocaleString()} km²</div></div>
+                  <div className="grid grid-cols-2 gap-x-3 gap-y-3">
+                    <div><div className="hud-label mb-0.5">Country</div><div className="text-[13px] text-[var(--text-primary)]">{regionDossier.country.flag} {regionDossier.country.name}</div></div>
+                    <div><div className="hud-label mb-0.5">Capital</div><div className="text-[13px] text-[var(--text-primary)]">{regionDossier.country.capital}</div></div>
+                    <div><div className="hud-label mb-0.5">Population</div><div className="text-[13px] tabular-nums text-[var(--text-primary)]">{regionDossier.country.population?.toLocaleString()}</div></div>
+                    <div><div className="hud-label mb-0.5">Region</div><div className="text-[13px] text-[var(--text-primary)]">{regionDossier.country.subregion || regionDossier.country.region}</div></div>
+                    <div><div className="hud-label mb-0.5">Languages</div><div className="text-[13px] text-[var(--text-primary)]">{regionDossier.country.languages?.join(', ')}</div></div>
+                    <div><div className="hud-label mb-0.5">Area</div><div className="text-[13px] tabular-nums text-[var(--text-primary)]">{regionDossier.country.area?.toLocaleString()} km²</div></div>
                   </div>
                 )}
-                {regionDossier.head_of_state && (<div><div className="hud-label mb-0.5">HEAD OF STATE</div><div className="text-xs text-[var(--gold-primary)]">{regionDossier.head_of_state.name}</div><div className="text-[9px] text-[var(--text-muted)]">{regionDossier.head_of_state.position}</div></div>)}
-                {regionDossier.wikipedia && (<div><div className="hud-label mb-1">INTELLIGENCE BRIEF</div><div className="flex gap-3">{regionDossier.wikipedia.thumbnail && <img src={regionDossier.wikipedia.thumbnail} alt="" className="w-14 h-14 rounded object-cover flex-shrink-0" />}<p className="text-[9px] text-[var(--text-secondary)] leading-relaxed">{regionDossier.wikipedia.extract}</p></div></div>)}
+                {regionDossier.head_of_state && (<div><div className="hud-label mb-0.5">Head of state</div><div className="text-[13px] text-[var(--gold-light)]">{regionDossier.head_of_state.name}</div><div className="text-[11px] text-[var(--text-muted)]">{regionDossier.head_of_state.position}</div></div>)}
+                {regionDossier.wikipedia && (<div><div className="hud-label mb-1.5">Intelligence brief</div><div className="flex gap-3">{regionDossier.wikipedia.thumbnail && <img src={regionDossier.wikipedia.thumbnail} alt="" className="h-14 w-14 flex-shrink-0 rounded-[10px] object-cover" />}<p className="text-[12px] leading-relaxed text-[var(--text-secondary)]">{regionDossier.wikipedia.extract}</p></div></div>)}
               </div>
             )}
           </div>
@@ -2372,31 +2422,34 @@ export default function Dashboard() {
         </div>
       )}
 
-      {/* ── OVERLAYS ── */}
-      <div className="vignette absolute inset-0 pointer-events-none z-[2]" />
-      <div className="crt-scanlines absolute inset-0 pointer-events-none z-[3] opacity-[0.02]" />
-      {/* Corner frames — using explicit classes for Tailwind JIT compatibility */}
-      {[
-        { pos: 'top-0 left-0', vAnchor: 'top-0', hAnchor: 'left-0', hGrad: 'bg-gradient-to-r', vGrad: 'bg-gradient-to-b' },
-        { pos: 'top-0 right-0', vAnchor: 'top-0', hAnchor: 'right-0', hGrad: 'bg-gradient-to-l', vGrad: 'bg-gradient-to-b' },
-        { pos: 'bottom-0 left-0', vAnchor: 'bottom-0', hAnchor: 'left-0', hGrad: 'bg-gradient-to-r', vGrad: 'bg-gradient-to-t' },
-        { pos: 'bottom-0 right-0', vAnchor: 'bottom-0', hAnchor: 'right-0', hGrad: 'bg-gradient-to-l', vGrad: 'bg-gradient-to-t' },
-      ].map((c, i) => (
-        <div key={i} className={`absolute ${c.pos} w-16 h-16 pointer-events-none z-[1]`}>
-          <div className={`absolute ${c.vAnchor} ${c.hAnchor} w-full h-[1px] ${c.hGrad} from-[var(--gold-primary)]/30 to-transparent`} />
-          <div className={`absolute ${c.vAnchor} ${c.hAnchor} w-[1px] h-full ${c.vGrad} from-[var(--gold-primary)]/30 to-transparent`} />
-        </div>
-      ))}
-
       {/* Keyboard Shortcuts Overlay */}
       <KeyboardShortcuts />
+
+      {/* Command palette — ⌘K / Ctrl+K, or the button at the bottom right */}
+      <CommandPalette
+        open={showPalette}
+        onClose={() => setShowPalette(false)}
+        onCommand={runPaletteCommand}
+        onLocate={(lat, lng, zoom) => setFlyToLocation({ lat, lng, zoom, ts: Date.now() })}
+        center={mapCenter}
+        layers={activeLayers}
+      />
 
       {/* ── GLOBAL STATUS TICKER (bottom) ── */}
       <div data-hud><GlobalStatusBar revealed={revealed} /></div>
 
-      {/* Shortcut hint — more visible */}
-      <div className="desktop-only absolute bottom-[26px] right-5 z-[200] pointer-events-none text-[9px] font-mono text-[var(--text-muted)] opacity-50 tracking-widest" title="Press ? to see all keyboard shortcuts">
-        Press <span className="text-[var(--gold-primary)] opacity-80">?</span> for shortcuts · <span className="text-[var(--gold-primary)] opacity-80">F</span> fullscreen · <span className="text-[var(--gold-primary)] opacity-80">R</span> reset view
+      {/* Command palette entry — the same spotlight, reachable without the keyboard. */}
+      <div className="desktop-only absolute bottom-[38px] right-4 z-[200] pointer-events-auto">
+        <button
+          type="button"
+          onClick={() => setShowPalette(true)}
+          title="Search places or run a command (⌘K)"
+          className="flex items-center gap-1.5 rounded-full border border-white/[0.08] bg-[var(--bg-panel)] px-3 py-1.5 text-[11px] text-[var(--text-secondary)] hover:border-white/[0.16] hover:text-[var(--text-primary)]"
+        >
+          <Search className="h-3 w-3" />
+          Search or run a command
+          <kbd className="rounded-[5px] border border-[var(--border-secondary)] px-1 text-[10px] text-[var(--text-muted)]">⌘K</kbd>
+        </button>
       </div>
 
 

@@ -23,11 +23,11 @@ import DigitalDonMark from '@/components/DigitalDonMark';
  * the toolkit scannable by what you are investigating.
  */
 const GROUPS = [
-  { id: 'network', label: 'NETWORK & HOST', hint: 'IPs, ports, routing, hardware' },
-  { id: 'domain', label: 'DOMAIN & WEB', hint: 'DNS, certificates, site fingerprinting' },
-  { id: 'identity', label: 'IDENTITY', hint: 'People, handles, accounts' },
-  { id: 'threat', label: 'THREAT & EXPOSURE', hint: 'Reputation and breach data' },
-  { id: 'chain', label: 'BLOCKCHAIN', hint: 'Wallets, tokens and on-chain incidents' },
+  { id: 'network', label: 'Network & host', hint: 'IPs, ports, routing, hardware' },
+  { id: 'domain', label: 'Domain & web', hint: 'DNS, certificates, site fingerprinting' },
+  { id: 'identity', label: 'Identity', hint: 'People, handles, accounts' },
+  { id: 'threat', label: 'Threat & exposure', hint: 'Reputation and breach data' },
+  { id: 'chain', label: 'Blockchain', hint: 'Wallets, tokens and on-chain incidents' },
 ] as const;
 
 type GroupId = (typeof GROUPS)[number]['id'];
@@ -44,32 +44,32 @@ interface ToolDef {
 }
 
 const TABS: ToolDef[] = [
-  { id: 'scanner', label: 'PORT SCAN', icon: Radar, placeholder: 'IP or hostname (e.g. 8.8.8.8)', color: '#64D2FF', group: 'network', blurb: 'Shodan open ports, services and banners — or a subnet sweep' },
-  { id: 'vuln', label: 'VULN SWEEP', icon: Bug, placeholder: 'IP or hostname', color: '#FF453A', group: 'network', blurb: 'Known CVEs affecting the host' },
-  { id: 'shodan', label: 'SHODAN IOT', icon: Network, placeholder: 'IP address', color: '#FF453A', group: 'network', blurb: 'Internet-exposed device record' },
-  { id: 'bgp', label: 'BGP ROUTE', icon: Globe, placeholder: 'IP or ASN', color: '#64D2FF', group: 'network', blurb: 'Autonomous system and prefixes' },
-  { id: 'mac', label: 'MAC ADDR', icon: Fingerprint, placeholder: 'MAC address', color: '#0A84FF', group: 'network', blurb: 'Hardware vendor lookup' },
-  { id: 'sweep', label: 'IP SWEEP', icon: Crosshair, placeholder: 'Enter IP address (e.g. 8.8.8.8)', color: '#FF453A', group: 'network', blurb: 'Scan an entire subnet' },
+  { id: 'scanner', label: 'Port scan', icon: Radar, placeholder: 'IP or hostname (e.g. 8.8.8.8)', color: '#64D2FF', group: 'network', blurb: 'Shodan open ports, services and banners — or a subnet sweep' },
+  { id: 'vuln', label: 'Vulnerabilities', icon: Bug, placeholder: 'IP or hostname', color: '#FF453A', group: 'network', blurb: 'Known CVEs affecting the host' },
+  { id: 'shodan', label: 'Shodan IoT', icon: Network, placeholder: 'IP address', color: '#FF453A', group: 'network', blurb: 'Internet-exposed device record' },
+  { id: 'bgp', label: 'BGP route', icon: Globe, placeholder: 'IP or ASN', color: '#64D2FF', group: 'network', blurb: 'Autonomous system and prefixes' },
+  { id: 'mac', label: 'MAC address', icon: Fingerprint, placeholder: 'MAC address', color: '#0A84FF', group: 'network', blurb: 'Hardware vendor lookup' },
+  { id: 'sweep', label: 'IP sweep', icon: Crosshair, placeholder: 'Enter IP address (e.g. 8.8.8.8)', color: '#FF453A', group: 'network', blurb: 'Scan an entire subnet' },
 
   { id: 'dns', label: 'DNS', icon: Server, placeholder: 'Domain name', color: '#64D2FF', group: 'domain', blurb: 'All record types' },
   { id: 'whois', label: 'WHOIS', icon: FileText, placeholder: 'Domain name', color: '#0A84FF', group: 'domain', blurb: 'Registrar and ownership' },
-  { id: 'certs', label: 'CERTS', icon: Lock, placeholder: 'Domain name', color: '#B58CB5', group: 'domain', blurb: 'Certificate transparency log' },
+  { id: 'certs', label: 'Certificates', icon: Lock, placeholder: 'Domain name', color: '#B58CB5', group: 'domain', blurb: 'Certificate transparency log' },
   { id: 'ssl', label: 'SSL/TLS', icon: Shield, placeholder: 'Domain name', color: '#A6B67A', group: 'domain', blurb: 'Cipher and certificate health' },
-  { id: 'subdomains', label: 'SUBDOMAINS', icon: Layers, placeholder: 'Domain to enumerate', color: '#00BCD4', group: 'domain', blurb: 'Enumerate attack surface' },
-  { id: 'headers', label: 'HEADERS', icon: Code, placeholder: 'URL to inspect', color: '#87CEEB', group: 'domain', blurb: 'Security headers audit' },
-  { id: 'tech', label: 'TECH DETECT', icon: Code, placeholder: 'URL to fingerprint', color: '#9C27B0', group: 'domain', blurb: 'Frameworks and stack' },
+  { id: 'subdomains', label: 'Subdomains', icon: Layers, placeholder: 'Domain to enumerate', color: '#00BCD4', group: 'domain', blurb: 'Enumerate attack surface' },
+  { id: 'headers', label: 'Headers', icon: Code, placeholder: 'URL to inspect', color: '#87CEEB', group: 'domain', blurb: 'Security headers audit' },
+  { id: 'tech', label: 'Tech stack', icon: Code, placeholder: 'URL to fingerprint', color: '#9C27B0', group: 'domain', blurb: 'Frameworks and stack' },
 
-  { id: 'username', label: 'USERNAME', icon: User, placeholder: 'Username / handle to hunt', color: '#30D158', group: 'identity', blurb: 'Hunt a handle across platforms' },
-  { id: 'github', label: 'GITHUB RECON', icon: Terminal, placeholder: 'GitHub username', color: '#87CEEB', group: 'identity', blurb: 'Profile, repos and contacts' },
-  { id: 'phone', label: 'PHONE INTEL', icon: Phone, placeholder: 'Phone number (e.g. +1...)', color: '#FF9F0A', group: 'identity', blurb: 'Carrier, region and line type' },
-  { id: 'fingerprint', label: 'FINGERPRINT', icon: Fingerprint, placeholder: 'Username, email or phone', color: '#3B82F6', group: 'identity', blurb: 'Public profile search, streamed live' },
+  { id: 'username', label: 'Username', icon: User, placeholder: 'Username / handle to hunt', color: '#30D158', group: 'identity', blurb: 'Hunt a handle across platforms' },
+  { id: 'github', label: 'GitHub recon', icon: Terminal, placeholder: 'GitHub username', color: '#87CEEB', group: 'identity', blurb: 'Profile, repos and contacts' },
+  { id: 'phone', label: 'Phone intel', icon: Phone, placeholder: 'Phone number (e.g. +1...)', color: '#FF9F0A', group: 'identity', blurb: 'Carrier, region and line type' },
+  { id: 'fingerprint', label: 'Fingerprint', icon: Fingerprint, placeholder: 'Username, email or phone', color: '#3B82F6', group: 'identity', blurb: 'Public profile search, streamed live' },
 
-  { id: 'threats', label: 'THREATS', icon: AlertTriangle, placeholder: 'IP, domain, or hash', color: '#FF9F0A', group: 'threat', blurb: 'Reputation across feeds' },
-  { id: 'leaks', label: 'DATA LEAKS', icon: ShieldAlert, placeholder: 'Email address', color: '#B58CB5', group: 'threat', blurb: 'Breach exposure for an address' },
+  { id: 'threats', label: 'Threats', icon: AlertTriangle, placeholder: 'IP, domain, or hash', color: '#FF9F0A', group: 'threat', blurb: 'Reputation across feeds' },
+  { id: 'leaks', label: 'Data leaks', icon: ShieldAlert, placeholder: 'Email address', color: '#B58CB5', group: 'threat', blurb: 'Breach exposure for an address' },
 
-  { id: 'crypto', label: 'CHAIN INTEL', icon: Bitcoin, placeholder: 'BTC, ETH or SOL wallet address', color: '#F7931A', group: 'chain', blurb: 'Wallet forensics and daily brief' },
+  { id: 'crypto', label: 'Chain intel', icon: Bitcoin, placeholder: 'BTC, ETH or SOL wallet address', color: '#F7931A', group: 'chain', blurb: 'Wallet forensics and daily brief' },
   // DigitalDon's own mark, kept monochrome by their brand rule.
-  { id: 'donbot', label: 'DONBOT', icon: DigitalDonMark, placeholder: 'Ticker, name or contract address', color: '#E8E6E0', group: 'chain', blurb: 'Token signal and holder clusters' },
+  { id: 'donbot', label: 'DonBot', icon: DigitalDonMark, placeholder: 'Ticker, name or contract address', color: '#E8E6E0', group: 'chain', blurb: 'Token signal and holder clusters' },
 ];
 
 interface OsintPanelProps { isOpen?: boolean; onClose?: () => void; isMobile?: boolean; onSweepVisualize?: (data: any) => void; onScanGeolocate?: (target: string, data: any) => void; }
@@ -1350,7 +1350,7 @@ function OsintPanelInner({ isMobile, onSweepVisualize, onScanGeolocate }: OsintP
           <button onClick={runLookup} disabled={loading || !query.trim()}
             className="flex min-w-[76px] items-center justify-center rounded-[var(--radius-pill)] px-4 py-2 text-[12px] font-semibold transition-all disabled:opacity-30"
             style={{ backgroundColor: `${currentTab?.color}20`, border: `1px solid ${currentTab?.color}40`, color: currentTab?.color }}>
-            {loading ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : 'SCAN'}
+            {loading ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : 'Scan'}
           </button>
         </div>
         )}
@@ -1358,7 +1358,7 @@ function OsintPanelInner({ isMobile, onSweepVisualize, onScanGeolocate }: OsintP
         {/* PORT SCAN mode — a Shodan host port scan, or the GLOBAL SWEEP of its subnet. */}
         {activeTab === 'scanner' && (
           <div className="flex gap-1">
-            {([['ports', 'SHODAN PORT SCAN'], ['sweep', 'GLOBAL SWEEP']] as const).map(([id, label]) => (
+            {([['ports', 'Shodan port scan'], ['sweep', 'Global sweep']] as const).map(([id, label]) => (
               <button
                 key={id}
                 onClick={() => { if (scanMode !== id) { setScanMode(id); setResults(null); setSweepResult(null); setError(''); } }}

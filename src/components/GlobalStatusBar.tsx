@@ -65,7 +65,7 @@ const formatChange = (change: number | undefined) => {
   if (change === undefined) return null;
   const isUp = change >= 0;
   return (
-    <span className={`text-[9px] ${isUp ? 'text-[#30D158]' : 'text-[#FF3D57]'}`}>
+    <span className={`text-[10px] font-medium tabular-nums ${isUp ? 'text-[var(--alert-green)]' : 'text-[var(--alert-red)]'}`}>
       {isUp ? '▲' : '▼'}{Math.abs(change).toFixed(1)}%
     </span>
   );
@@ -88,39 +88,24 @@ export default function GlobalStatusBar({ revealed = true }: { revealed?: boolea
               if (data.bitcoin?.usd) prices.push({ symbol: 'BTC', price: data.bitcoin.usd, change24h: data.bitcoin.usd_24h_change });
               if (data.ethereum?.usd) prices.push({ symbol: 'ETH', price: data.ethereum.usd, change24h: data.ethereum.usd_24h_change });
               if (data.solana?.usd) prices.push({ symbol: 'SOL', price: data.solana.usd, change24h: data.solana.usd_24h_change });
-              return { ok: true, json: async () => prices };
+              return prices;
             }),
           fetch('https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/2.5_day.geojson')
             .then(res => res.ok ? res.json() : Promise.reject('USGS error'))
-            .then(data => ({
-              ok: true,
-              json: async () => ({
-                earthquakes: (data.features || []).map((f: any) => ({
-                  id: f.id,
-                  lat: f.geometry?.coordinates?.[1] || 0,
-                  lng: f.geometry?.coordinates?.[0] || 0,
-                  depth: f.geometry?.coordinates?.[2] || 0,
-                  magnitude: f.properties?.mag,
-                  place: f.properties?.place,
-                  time: f.properties?.time,
-                  url: f.properties?.url,
-                  tsunami: f.properties?.tsunami,
-                  type: f.properties?.type,
-                  felt: f.properties?.felt,
-                  alert: f.properties?.alert,
-                }))
-              })
-            })),
+            .then(data => (data.features || []).map((f: any) => ({
+              id: f.id,
+              depth: f.geometry?.coordinates?.[2] || 0,
+              magnitude: f.properties?.mag,
+              place: f.properties?.place,
+              time: f.properties?.time,
+            }))),
         ]);
 
-        if (cryptoRes.status === 'fulfilled' && cryptoRes.value.ok) {
-          setCrypto(await cryptoRes.value.json());
-        }
-        if (quakeRes.status === 'fulfilled' && quakeRes.value.ok) {
-          const quakeData = await quakeRes.value.json();
-          const majorQuakes = (quakeData.earthquakes || [])
-            .filter((q: Earthquake) => q.magnitude >= 4.0)
-            .sort((a: Earthquake, b: Earthquake) => b.time - a.time)
+        if (cryptoRes.status === 'fulfilled') setCrypto(cryptoRes.value as CryptoPrice[]);
+        if (quakeRes.status === 'fulfilled') {
+          const majorQuakes = (quakeRes.value as Earthquake[])
+            .filter(q => q.magnitude >= 4.0)
+            .sort((a, b) => b.time - a.time)
             .slice(0, 5);
           setQuakes(majorQuakes);
         }
@@ -135,8 +120,6 @@ export default function GlobalStatusBar({ revealed = true }: { revealed?: boolea
   // docs links must stay reachable when CoinGecko/USGS are rate-limited or down.
   const hasTicker = crypto.length > 0 || quakes.length > 0;
 
-  const solPrice = crypto.find(c => c.symbol === 'SOL');
-
   return (
     <motion.div
       initial={{ opacity: 0, y: 10 }}
@@ -144,101 +127,83 @@ export default function GlobalStatusBar({ revealed = true }: { revealed?: boolea
       transition={{ delay: 0.5, duration: 0.6 }}
       className="hidden md:block absolute bottom-0 left-0 right-0 z-[210] pointer-events-none"
     >
-      <div className="h-[28px] overflow-hidden bg-[#0a0a0f]/95 border-t border-white/[0.06] flex items-center text-[10px] font-mono tracking-wider relative">
-        {/* Animated scan line */}
-        <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-[var(--cyan-primary)]/30 to-transparent" style={{ animation: 'hud-scanline 4s linear infinite' }} />
-        
-        {/* ── LEFT: Social & Community Links ── */}
-        <div className="flex-shrink-0 h-full flex items-center pointer-events-auto">
-          {/* Discord — highlighted */}
-          <a href="https://discord.gg/EPaFD5FFKf" target="_blank" rel="noopener noreferrer"
-            className="h-full px-3 flex items-center gap-1.5 bg-[#5865F2]/10 hover:bg-[#5865F2]/25 border-r border-white/[0.04] transition-all duration-200 group"
-          >
+      <div className="relative flex h-[32px] items-center overflow-hidden border-t border-white/[0.07] bg-[var(--bg-panel)] text-[11px] text-[var(--text-secondary)]">
+        {/* ── LEFT: links ── */}
+        <div className="flex h-full flex-shrink-0 items-center pointer-events-auto">
+          <a href="https://discord.gg/EPaFD5FFKf" target="_blank" rel="noopener noreferrer" aria-label="Discord"
+            className="flex h-full items-center gap-1.5 border-r border-white/[0.05] px-3 hover:bg-white/[0.05] hover:text-[var(--text-primary)]">
             <DiscordIcon />
           </a>
-          {/* X / Twitter */}
-          <a href="https://x.com/soulsimplifai" target="_blank" rel="noopener noreferrer"
-            className="h-full px-2.5 flex items-center gap-1.5 text-white/40 hover:text-white hover:bg-white/[0.04] border-r border-white/[0.04] transition-all duration-200"
-          >
+          <a href="https://x.com/soulsimplifai" target="_blank" rel="noopener noreferrer" aria-label="X"
+            className="flex h-full items-center gap-1.5 border-r border-white/[0.05] px-3 hover:bg-white/[0.05] hover:text-[var(--text-primary)]">
             <XIcon />
           </a>
-          {/* Documentation & API reference */}
-          <Link href="/docs" prefetch title="Documentation & API Reference" aria-label="Documentation & API Reference"
-            className="h-full px-3 flex items-center gap-1.5 bg-[var(--gold-primary)]/10 text-[var(--gold-primary)]/80 hover:text-[var(--gold-primary)] hover:bg-[var(--gold-primary)]/25 border-r border-white/[0.04] transition-all duration-200"
-          >
+          <Link href="/docs" prefetch title="Documentation & API reference"
+            className="flex h-full items-center gap-1.5 border-r border-white/[0.05] px-3 font-medium hover:bg-white/[0.05] hover:text-[var(--text-primary)]">
             <DocsIcon />
-            <span className="text-[9px] font-bold tracking-[0.15em] uppercase">Docs</span>
+            <span>Docs</span>
           </Link>
-          {/* Data & privacy — what leaves this instance, and when */}
-          <Link href="/privacy" title="Data & Privacy" aria-label="Data and Privacy"
-            className="h-full px-3 hidden sm:flex items-center text-white/40 hover:text-white hover:bg-white/[0.04] border-r border-white/[0.04] transition-all duration-200"
-          >
-            <span className="text-[9px] font-bold tracking-[0.15em] uppercase">Privacy</span>
+          <Link href="/privacy" title="Data & privacy"
+            className="hidden h-full items-center px-3 font-medium hover:bg-white/[0.05] hover:text-[var(--text-primary)] sm:flex">
+            <span>Privacy</span>
           </Link>
         </div>
 
-        {/* ── CENTER: Scrolling ticker ── */}
-        <div className="flex-1 overflow-hidden relative" style={{ maskImage: 'linear-gradient(to right, transparent, black 3%, black 97%, transparent)' }}>
-          <div className={`flex items-center animate-ticker whitespace-nowrap ${hasTicker ? '' : 'hidden'}`}>
+        {/* ── CENTER: ticker ── */}
+        <div className="relative flex-1 overflow-hidden" style={{ maskImage: 'linear-gradient(to right, transparent, black 3%, black 97%, transparent)' }}>
+          <div className={`flex items-center whitespace-nowrap animate-ticker ${hasTicker ? '' : 'hidden'}`}>
             {[...Array(4)].map((_, repeatIdx) => (
               <span key={repeatIdx} className="inline-flex items-center">
-                {/* Crypto prices */}
                 {crypto.map(c => (
-                  <span key={`${c.symbol}-${repeatIdx}`} className="inline-flex items-center gap-1 mx-3">
+                  <span key={`${c.symbol}-${repeatIdx}`} className="mx-2.5 inline-flex items-center gap-1.5">
                     {c.symbol === 'BTC' && <BtcIcon />}
                     {c.symbol === 'ETH' && <EthIcon />}
                     {c.symbol === 'SOL' && <SolanaIcon />}
-                    <span className="text-white/80 font-bold">{formatPrice(c.price)}</span>
+                    <span className="text-[var(--text-muted)]">{c.symbol}</span>
+                    <span className="font-medium tabular-nums text-[var(--text-primary)]">{formatPrice(c.price)}</span>
                     {formatChange(c.change24h)}
                   </span>
                 ))}
-                {/* Separator */}
-                <span className="text-white/10 mx-2">│</span>
-                {/* Earthquakes */}
+                <span className="mx-1.5 text-[var(--text-muted)]">·</span>
                 {quakes.map(quake => (
-                  <span 
+                  <span
                     key={`${quake.id}-${repeatIdx}`}
-                    className="inline-flex items-center gap-1 mx-2 cursor-help pointer-events-auto"
+                    className="mx-2.5 inline-flex cursor-help items-center gap-1.5 pointer-events-auto"
                     onMouseEnter={() => setHoveredQuake(quake)}
                     onMouseLeave={() => setHoveredQuake(null)}
                   >
-                    <span className="text-[#FF5722] text-[9px]">🔴</span>
-                    <span className="text-[#FF5722] font-bold">M{quake.magnitude.toFixed(1)}</span>
-                    <span className="text-white/30 truncate max-w-[140px]">{quake.place}</span>
+                    <span className="h-1.5 w-1.5 rounded-full bg-[var(--alert-red)]" aria-hidden />
+                    <span className="font-medium tabular-nums text-[var(--alert-red)]">M{quake.magnitude.toFixed(1)}</span>
+                    <span className="max-w-[160px] truncate text-[var(--text-secondary)]">{quake.place}</span>
                   </span>
                 ))}
-                <span className="text-white/10 mx-2">│</span>
+                <span className="mx-1.5 text-[var(--text-muted)]">·</span>
               </span>
             ))}
           </div>
         </div>
 
-        {/* ── RIGHT: Live SOL Price + Links ── */}
-        <div className="flex-shrink-0 h-full flex items-center pointer-events-auto border-l border-white/[0.04]">
-
-          {/* Status indicator */}
-          <div className="h-full px-3 flex items-center gap-1.5">
-            <div className="w-1.5 h-1.5 rounded-full bg-[#30D158] animate-pulse" />
-            <span className="text-[#30D158]/70 text-[9px] tracking-[0.2em]">ONLINE</span>
+        {/* ── RIGHT: status ── */}
+        <div className="flex h-full flex-shrink-0 items-center border-l border-white/[0.05] px-3 pointer-events-auto">
+          <div className="flex items-center gap-1.5">
+            <span className="h-1.5 w-1.5 rounded-full bg-[var(--alert-green)]" />
+            <span className="text-[var(--text-secondary)]">Online</span>
           </div>
         </div>
       </div>
 
-      {/* Earthquake hover tooltip */}
       {hoveredQuake && (
-        <div className="absolute bottom-[34px] left-1/2 -translate-x-1/2 z-[300] pointer-events-none">
-          <div className="bg-black/90 border border-white/[0.08] rounded-lg px-4 py-3 text-[11px] font-mono whitespace-nowrap shadow-2xl">
-            <div className="flex items-center gap-2 mb-2">
-              <span className="text-[11px]">🔴</span>
-              <span className="font-bold text-[#FF5722]">Magnitude {hoveredQuake.magnitude.toFixed(1)}</span>
-              <span className="text-white/30 text-[9px] bg-white/5 px-1.5 py-0.5 rounded">USGS</span>
+        <div className="absolute bottom-[40px] left-1/2 z-[300] -translate-x-1/2 pointer-events-none">
+          <div className="whitespace-nowrap rounded-[var(--radius-md)] border border-[var(--border-primary)] bg-[var(--bg-panel)] px-3.5 py-2.5 text-[11px] shadow-2xl">
+            <div className="mb-1 flex items-center gap-2">
+              <span className="h-1.5 w-1.5 rounded-full bg-[var(--alert-red)]" />
+              <span className="font-medium text-[var(--alert-red)]">Magnitude {hoveredQuake.magnitude.toFixed(1)}</span>
+              <span className="rounded-full border border-[var(--border-secondary)] px-1.5 py-0.5 text-[10px] text-[var(--text-muted)]">USGS</span>
             </div>
-            <div className="text-[10px] text-white font-bold mb-2">
-              {hoveredQuake.place}
-            </div>
-            <div className="flex flex-col gap-1 text-[10px]">
-              <div className="text-white/50"><span className="text-white/30">Depth:</span> {hoveredQuake.depth} km</div>
-              <div className="text-white/50 mt-1"><span className="text-white/30">Time:</span> {new Date(hoveredQuake.time).toLocaleString()}</div>
+            <div className="mb-1 font-medium text-[var(--text-primary)]">{hoveredQuake.place}</div>
+            <div className="flex gap-4 text-[10px] text-[var(--text-muted)]">
+              <span>Depth <span className="text-[var(--text-secondary)]">{hoveredQuake.depth} km</span></span>
+              <span>Time <span className="text-[var(--text-secondary)]">{new Date(hoveredQuake.time).toLocaleString()}</span></span>
             </div>
           </div>
         </div>

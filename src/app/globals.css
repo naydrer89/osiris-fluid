@@ -3150,12 +3150,11 @@ button, a, [role="button"] {
 .dock-btn:active { transform: scale(0.92); }
 .dock-btn--main { width: 46px; height: 46px; gap: 3px; }
 .dock-btn__sub {
-  font-family: var(--font-hud);
-  font-size: 7.5px;
+  font-family: var(--font-ui);
+  font-size: 8.5px;
   font-weight: 600;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.01em;
   line-height: 1;
-  padding-left: 0.2em;
   color: rgba(var(--gold-rgb), 0.85);
 }
 .dock-btn__badge {
@@ -3244,12 +3243,12 @@ button, a, [role="button"] {
   border: 1px solid rgba(255, 255, 255, 0.10);
   border-top-color: rgba(255, 255, 255, 0.14);
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.07);
-  color: rgba(255, 255, 255, 0.86);
+  color: rgba(255, 255, 255, 0.9);
   font-family: var(--font-body);
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  text-transform: none;
   white-space: nowrap;
   pointer-events: none;
   opacity: 0;
@@ -3263,6 +3262,8 @@ button, a, [role="button"] {
   transform: translateY(-50%) translateX(0) scale(1);
 }
 .dock-panel { transform-origin: right center; }
+/* Dock panels stay between the header and the bottom ticker; their body scrolls. */
+.dock-panel > * { max-height: calc(100dvh - 112px); }
 
 @media (prefers-reduced-motion: reduce) {
   .dock-btn:active { transform: none; }

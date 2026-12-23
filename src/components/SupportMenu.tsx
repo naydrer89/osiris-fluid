@@ -83,7 +83,7 @@ export default function SupportMenu({ compact = false }: { compact?: boolean }) 
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -4 }}
             transition={{ duration: 0.15 }}
-            className="absolute right-0 top-full mt-2 z-[1000] w-56 bg-[#0A0A0A]/95 border border-[var(--gold-primary)]/25 shadow-2xl p-1"
+            className="absolute right-0 top-full mt-2 z-[1000] w-60 rounded-[var(--radius-lg)] border border-[var(--border-primary)] bg-[var(--bg-elevated)] p-1.5 shadow-2xl"
           >
             {OPTIONS.map(({ href, Icon, label, detail, color }) => (
               <a
@@ -93,7 +93,7 @@ export default function SupportMenu({ compact = false }: { compact?: boolean }) 
                 rel="noopener noreferrer"
                 role="menuitem"
                 onClick={() => setOpen(false)}
-                className="flex items-center gap-2.5 px-2.5 py-2 hover:bg-white/5 focus:bg-white/5 focus:outline-none transition-colors"
+                className="flex items-center gap-2.5 rounded-[10px] px-2.5 py-2 hover:bg-white/5 focus:bg-white/5 focus:outline-none transition-colors"
               >
                 <Icon className="w-3.5 h-3.5 shrink-0" style={{ color }} aria-hidden />
                 <span className="flex flex-col min-w-0">

@@ -206,8 +206,7 @@ export default function SearchBar({ onLocate, center = null, onClose, onDirectio
   const noResults = typing && !loading && answered === value && value.trim().length >= 2 && results.length === 0;
 
   return (
-    <div ref={boxRef} className={embedded ? 'flex flex-col' : 'glass-panel tool-glass relative overflow-hidden flex flex-col max-h-[min(72vh,600px)]'}>
-      {!embedded && <span aria-hidden className="absolute inset-x-0 top-0 h-px z-10" style={{ background: 'linear-gradient(90deg, transparent, rgba(var(--gold-rgb),0.7) 30%, rgba(var(--gold-rgb),0.7) 70%, transparent)' }} />}
+    <div ref={boxRef} className={embedded ? 'panel-clean flex flex-col' : 'panel-clean glass-panel tool-glass relative overflow-hidden flex flex-col max-h-[min(72vh,600px)]'}>
 
       {/* ── the box ── */}
       <div className={`relative flex items-center gap-3 flex-shrink-0 ${embedded ? 'h-12 px-3.5 rounded-xl border border-[var(--border-primary)] bg-black/40 focus-within:border-[var(--border-active)]' : 'h-14 px-4 border-b border-[var(--border-secondary)]'}`}>
