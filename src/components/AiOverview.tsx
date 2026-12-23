@@ -2,7 +2,7 @@
 
 import { useState, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Sparkles, Loader2, RefreshCw, X, Activity, ArrowLeftRight, CircleDot } from 'lucide-react';
+import { Loader2, RefreshCw, X, ChevronDown, ChevronUp } from 'lucide-react';
 import { BLOCS, BLOC_ORDER, timeAgo, type AlertBrief, type AlertThread } from '@/lib/alert-digest';
 
 /**
@@ -34,16 +34,16 @@ interface OverviewResult {
 }
 
 const PERSPECTIVE: Record<AlertThread['perspective'], { label: string; color: string; title: string }> = {
-  cross: { label: 'BOTH SIDES', color: '#30D158', title: 'Carried by both Western and Russian-aligned channels' },
-  single: { label: 'ONE SIDE', color: '#FF9F0A', title: 'Every report comes from channels of a single perspective' },
-  mixed: { label: 'MIXED', color: '#8A8880', title: 'Sourcing does not include both Western and Russian-aligned channels' },
+  cross: { label: 'Both sides', color: '#30D158', title: 'Carried by both Western and Russian-aligned channels' },
+  single: { label: 'One side', color: '#FF9F0A', title: 'Every report comes from channels of a single perspective' },
+  mixed: { label: 'Mixed', color: '#8E8E93', title: 'Sourcing does not include both Western and Russian-aligned channels' },
 };
 
 function LeanBar({ blocs }: { blocs: AlertThread['blocs'] }) {
   const total = BLOC_ORDER.reduce((n, b) => n + (blocs[b] || 0), 0);
   if (!total) return null;
   return (
-    <div className="flex h-1 w-full overflow-hidden rounded-full bg-white/5" aria-hidden="true">
+    <div className="flex h-1 w-full overflow-hidden rounded-full bg-white/[0.06]" aria-hidden="true">
       {BLOC_ORDER.map(b => blocs[b] ? (
         <div key={b} style={{ width: `${(blocs[b]! / total) * 100}%`, background: BLOCS[b].color }} />
       ) : null)}
@@ -51,8 +51,8 @@ function LeanBar({ blocs }: { blocs: AlertThread['blocs'] }) {
   );
 }
 
-function ThreadRow({ thread, active, accent, onSelect }: {
-  thread: AlertThread; active: boolean; accent: string; onSelect?: (id: string | null) => void;
+function ThreadRow({ thread, active, onSelect }: {
+  thread: AlertThread; active: boolean; onSelect?: (id: string | null) => void;
 }) {
   const p = PERSPECTIVE[thread.perspective];
   const blocSummary = BLOC_ORDER.filter(b => thread.blocs[b]).map(b => `${BLOCS[b].label}: ${thread.blocs[b]}`).join(' · ');
@@ -62,28 +62,25 @@ function ThreadRow({ thread, active, accent, onSelect }: {
       onClick={() => onSelect?.(active ? null : thread.id)}
       disabled={!onSelect}
       aria-pressed={active}
-      className="w-full text-left rounded-md border px-2 py-1.5 transition-colors disabled:cursor-default"
-      style={{
-        borderColor: active ? `${accent}88` : 'rgba(255,255,255,0.06)',
-        background: active ? `${accent}14` : 'rgba(255,255,255,0.02)',
-      }}
+      className={`w-full rounded-xl px-2.5 py-2 text-left transition-colors disabled:cursor-default ${active ? 'bg-white/[0.13]' : 'bg-white/[0.05] hover:bg-white/[0.08]'}`}
       title={onSelect ? (active ? 'Show all alerts' : 'Show only this thread') : undefined}
     >
-      <div className="flex items-center gap-1.5">
-        <span className="flex-1 min-w-0 truncate text-[11px] font-semibold text-[var(--text-primary)]">{thread.label}</span>
-        <span className="text-[8.5px] font-mono tracking-wider px-1 rounded" style={{ color: p.color, background: `${p.color}14` }} title={p.title}>
+      <div className="flex items-center gap-2">
+        <span className="min-w-0 flex-1 truncate text-[12.5px] font-medium text-[var(--text-primary)]">{thread.label}</span>
+        <span className="flex flex-shrink-0 items-center gap-1 text-[11px] text-[var(--text-muted)]" title={p.title}>
+          <span className="h-1.5 w-1.5 rounded-full" style={{ background: p.color }} />
           {p.label}
         </span>
-        <span className="text-[11px] font-mono font-bold tabular-nums" style={{ color: accent }}>{thread.count}</span>
+        <span className="w-5 flex-shrink-0 text-right text-[12px] font-semibold tabular-nums text-[var(--text-primary)]">{thread.count}</span>
       </div>
-      <div className="mt-1" title={blocSummary}><LeanBar blocs={thread.blocs} /></div>
-      <div className="mt-1 flex items-center gap-1.5 text-[9px] font-mono text-[var(--text-muted)]">
-        <span className="truncate">{thread.sources.length} ch{thread.topics.length ? ` · ${thread.topics.join(' · ')}` : ''}</span>
-        {thread.breaking > 0 && <span className="text-[#FF5A5A] flex-shrink-0">· {thread.breaking} BREAKING</span>}
+      <div className="mt-1.5" title={blocSummary}><LeanBar blocs={thread.blocs} /></div>
+      <div className="mt-1.5 flex items-center gap-1.5 text-[11px] text-[var(--text-muted)]">
+        <span className="truncate">{thread.sources.length} channels{thread.topics.length ? ` · ${thread.topics.join(' · ')}` : ''}</span>
+        {thread.breaking > 0 && <span className="flex-shrink-0 text-[#FF6961]">· {thread.breaking} breaking</span>}
         {thread.latest && <span className="ml-auto flex-shrink-0">{timeAgo(thread.latest)}</span>}
       </div>
       {thread.lead && (
-        <div className="mt-1 text-[10px] leading-snug text-[var(--text-secondary)] line-clamp-2">
+        <div className="mt-1 text-[12px] leading-snug text-[var(--text-secondary)] line-clamp-2">
           {thread.lead.title} <span className="text-[var(--text-muted)]">— {thread.lead.source}</span>
         </div>
       )}
@@ -91,8 +88,8 @@ function ThreadRow({ thread, active, accent, onSelect }: {
   );
 }
 
-function AlertsBrief({ result, accent, activeThreadId, onThreadSelect }: {
-  result: OverviewResult & { brief: AlertBrief }; accent: string;
+function AlertsBrief({ result, activeThreadId, onThreadSelect }: {
+  result: OverviewResult & { brief: AlertBrief };
   activeThreadId?: string | null; onThreadSelect?: (id: string | null) => void;
 }) {
   const { brief } = result;
@@ -100,41 +97,42 @@ function AlertsBrief({ result, accent, activeThreadId, onThreadSelect }: {
   const quake = brief.seismic?.strongest;
   return (
     <>
-      <p className="font-sans text-[12px] leading-relaxed text-[var(--text-primary)] whitespace-pre-line">{prose}</p>
+      <p className="font-sans text-[13px] leading-relaxed text-[var(--text-primary)] whitespace-pre-line">{prose}</p>
 
       {brief.threads.length > 0 && (
-        <div className="mt-2.5">
-          <div className="mb-1 flex items-center gap-1 text-[8.5px] font-mono tracking-widest text-[var(--text-muted)]">
-            <Activity className="w-2.5 h-2.5" /> THREADS{onThreadSelect ? ' · TAP TO FILTER' : ''}
+        <div className="mt-3">
+          <div className="mb-1.5 text-[11.5px] font-medium text-[var(--text-secondary)]">
+            Threads{onThreadSelect ? ' · select to filter' : ''}
           </div>
-          <div className="space-y-1">
+          <div className="space-y-1.5">
             {brief.threads.map(t => (
-              <ThreadRow key={t.id} thread={t} accent={accent} active={activeThreadId === t.id} onSelect={onThreadSelect} />
+              <ThreadRow key={t.id} thread={t} active={activeThreadId === t.id} onSelect={onThreadSelect} />
             ))}
           </div>
         </div>
       )}
 
       {quake && (
-        <div className="mt-2 flex items-center gap-2 rounded-md border border-white/5 bg-white/[0.02] px-2 py-1.5 text-[10px]">
-          <CircleDot className="w-3 h-3 flex-shrink-0" style={{ color: quake.magnitude >= 6 ? '#FF453A' : quake.magnitude >= 5 ? '#FF9F0A' : '#0A84FF' }} />
-          <span className="flex-1 min-w-0 truncate text-[var(--text-secondary)]">
-            Strongest quake <b className="text-[var(--text-primary)]">M{quake.magnitude.toFixed(1)}</b> {quake.place}
+        <div className="mt-2.5 flex items-center gap-2 rounded-xl bg-white/[0.05] px-3 py-2 text-[12px] text-[var(--text-secondary)]">
+          <span
+            className="h-1.5 w-1.5 flex-shrink-0 rounded-full"
+            style={{ background: quake.magnitude >= 6 ? '#FF453A' : quake.magnitude >= 5 ? '#FF9F0A' : '#0A84FF' }}
+          />
+          <span className="min-w-0 flex-1 truncate">
+            Strongest quake <b className="font-semibold text-[var(--text-primary)]">M{quake.magnitude.toFixed(1)}</b> {quake.place}
           </span>
-          {quake.tsunami && <span className="text-[8.5px] font-mono text-[#64D2FF]">TSUNAMI FLAG</span>}
-          <span className="font-mono text-[9px] text-[var(--text-muted)] flex-shrink-0">{brief.seismic!.count} total</span>
+          {quake.tsunami && <span className="flex-shrink-0 text-[11px] text-[#64D2FF]">tsunami flag</span>}
+          <span className="flex-shrink-0 text-[11px] text-[var(--text-muted)]">{brief.seismic!.count} total</span>
         </div>
       )}
 
-      <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[8.5px] font-mono text-[var(--text-muted)]">
-        <span>{brief.coverage.reports} REPORTS</span>
-        <span>· {brief.coverage.channels} CHANNELS</span>
-        {brief.coverage.corroborated > 0 && (
-          <span className="inline-flex items-center gap-0.5"><ArrowLeftRight className="w-2 h-2" /> {brief.coverage.corroborated} CROSS-POSTED</span>
-        )}
-        {brief.coverage.newest && <span>· NEWEST {timeAgo(brief.coverage.newest).toUpperCase()}</span>}
+      <div className="mt-2.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] text-[var(--text-muted)]">
+        <span>{brief.coverage.reports} reports</span>
+        <span>· {brief.coverage.channels} channels</span>
+        {brief.coverage.corroborated > 0 && <span>· {brief.coverage.corroborated} cross-posted</span>}
+        {brief.coverage.newest && <span>· newest {timeAgo(brief.coverage.newest)}</span>}
       </div>
-      <div className="mt-1 text-[8.5px] leading-snug text-[var(--text-muted)]">
+      <div className="mt-1 text-[11px] leading-snug text-[var(--text-muted)]">
         {result.generatedBy === 'gemini'
           ? 'Read-out by Gemini 2.0 Flash from the attributed headlines. Threads: '
           : 'Heuristic analyst, no model. '}
@@ -145,7 +143,7 @@ function AlertsBrief({ result, accent, activeThreadId, onThreadSelect }: {
 }
 
 export default function AiOverview({
-  mode, payload, accent = '#6F7FA8', signature, activeThreadId, onThreadSelect, onOpenChange,
+  mode, payload, accent = '#0A84FF', signature, activeThreadId, onThreadSelect, onOpenChange,
 }: AiOverviewProps) {
   const [open, setOpenState] = useState(false);
   const setOpen = useCallback((next: boolean) => {
@@ -189,18 +187,19 @@ export default function AiOverview({
   return (
     <div className="w-full">
       <button
+        type="button"
         onClick={handleClick}
         aria-expanded={open}
-        className="w-full flex items-center justify-center gap-1.5 px-3 py-1.5 rounded text-[11px] font-mono tracking-wider transition-all border hover:brightness-125"
-        style={{
-          color: accent,
-          borderColor: `${accent}55`,
-          background: `${accent}12`,
-        }}
+        className="flex w-full items-center justify-between gap-2 rounded-xl bg-white/[0.06] px-3 py-2 text-[12.5px] font-medium text-[var(--text-primary)] transition-colors hover:bg-white/[0.09]"
       >
-        {loading ? <Loader2 className="w-3 h-3 animate-spin" /> : <Sparkles className="w-3 h-3" />}
-        {loading ? 'ANALYZING…' : open ? 'HIDE AI OVERVIEW' : 'AI OVERVIEW'}
-        {stale && !loading && <span className="ml-1 w-1.5 h-1.5 rounded-full animate-osiris-pulse" style={{ background: accent }} title="The feed has changed since this read-out" />}
+        <span className="flex items-center gap-2">
+          {loading && <Loader2 className="h-3.5 w-3.5 animate-spin text-[var(--text-secondary)]" />}
+          {loading ? 'Analyzing…' : open ? 'Hide overview' : 'Overview'}
+          {stale && !loading && (
+            <span className="h-1.5 w-1.5 rounded-full animate-osiris-pulse" style={{ background: accent }} title="The feed has changed since this read-out" />
+          )}
+        </span>
+        {open ? <ChevronUp className="h-3.5 w-3.5 text-[var(--text-muted)]" /> : <ChevronDown className="h-3.5 w-3.5 text-[var(--text-muted)]" />}
       </button>
 
       <AnimatePresence initial={false}>
@@ -212,48 +211,44 @@ export default function AiOverview({
             transition={{ duration: 0.2 }}
             className="overflow-hidden"
           >
-            <div
-              className="mt-2 p-2.5 rounded-lg border text-[11px] leading-relaxed"
-              style={{ borderColor: `${accent}33`, background: `${accent}08` }}
-            >
+            <div className="mt-2 rounded-xl bg-white/[0.04] p-3">
               {/* Header row */}
               <div className="flex items-center justify-between mb-1.5">
-                <span className="font-mono tracking-widest text-[9px]" style={{ color: accent }}>
-                  {result ? `OSIRIS ${result.generatedBy === 'gemini' ? 'AI' : 'ANALYST'}` : 'OSIRIS ANALYST'}
-                  {result && <span className="text-[var(--text-muted)]"> · {timeAgo(result.generatedAt).toUpperCase()}</span>}
+                <span className="text-[11px] font-medium text-[var(--text-muted)]">
+                  {result ? (result.generatedBy === 'gemini' ? 'OSIRIS AI brief' : 'OSIRIS brief') : 'OSIRIS brief'}
+                  {result && <span> · {timeAgo(result.generatedAt)}</span>}
                 </span>
-                <div className="flex items-center gap-2">
-                  <button onClick={generate} disabled={loading} className="hover:opacity-70 transition-opacity" title="Regenerate" aria-label="Regenerate overview">
-                    <RefreshCw className={`w-3 h-3 ${loading ? 'animate-spin' : ''}`} style={{ color: accent }} />
+                <div className="flex items-center gap-0.5">
+                  <button type="button" onClick={generate} disabled={loading} className="rounded-md p-1 text-[var(--text-muted)] transition-colors hover:bg-white/10 hover:text-white" title="Regenerate" aria-label="Regenerate overview">
+                    <RefreshCw className={`h-3 w-3 ${loading ? 'animate-spin' : ''}`} />
                   </button>
-                  <button onClick={() => setOpen(false)} className="hover:opacity-70 transition-opacity" title="Close" aria-label="Close overview">
-                    <X className="w-3 h-3 text-[var(--text-muted)]" />
+                  <button type="button" onClick={() => setOpen(false)} className="rounded-md p-1 text-[var(--text-muted)] transition-colors hover:bg-white/10 hover:text-white" title="Close" aria-label="Close overview">
+                    <X className="h-3 w-3" />
                   </button>
                 </div>
               </div>
 
               {stale && !loading && (
                 <button
+                  type="button"
                   onClick={generate}
-                  className="mb-2 w-full rounded border px-2 py-1 text-left text-[9.5px] font-mono tracking-wide transition-colors hover:bg-white/5"
-                  style={{ borderColor: `${accent}44`, color: accent }}
+                  className="mb-2 w-full rounded-lg bg-white/[0.06] px-2.5 py-1.5 text-left text-[11.5px] text-[var(--text-secondary)] transition-colors hover:bg-white/[0.1]"
                 >
-                  FEED UPDATED SINCE THIS READ-OUT — REGENERATE
+                  The feed changed since this brief. Tap to refresh.
                 </button>
               )}
 
               {loading && !result && (
-                <div className="flex items-center gap-2 py-2 text-[var(--text-muted)]">
-                  <Loader2 className="w-3 h-3 animate-spin" /> Reading the feed…
+                <div className="flex items-center gap-2 py-2 text-[12px] text-[var(--text-muted)]">
+                  <Loader2 className="h-3 w-3 animate-spin" /> Reading the feed…
                 </div>
               )}
 
-              {error && <div className="text-[var(--alert-red)] py-1">⚠ {error}</div>}
+              {error && <div className="py-1 text-[12px] text-[var(--alert-red)]">⚠ {error}</div>}
 
               {result && brief && (
                 <AlertsBrief
                   result={{ ...result, brief }}
-                  accent={accent}
                   activeThreadId={activeThreadId}
                   onThreadSelect={onThreadSelect}
                 />
@@ -261,24 +256,20 @@ export default function AiOverview({
 
               {result && !brief && (
                 <>
-                  <div className="text-[var(--text-primary)] whitespace-pre-line">{result.overview}</div>
+                  <div className="text-[13px] leading-relaxed text-[var(--text-primary)] whitespace-pre-line">{result.overview}</div>
 
                   {result.highlights.length > 0 && (
-                    <div className="flex flex-wrap gap-1 mt-2">
+                    <div className="mt-2 flex flex-wrap gap-1">
                       {result.highlights.map((h, i) => (
-                        <span
-                          key={i}
-                          className="px-1.5 py-0.5 rounded text-[9px] font-mono"
-                          style={{ background: `${accent}18`, color: accent, border: `1px solid ${accent}33` }}
-                        >
+                        <span key={i} className="rounded-md bg-white/[0.07] px-1.5 py-0.5 text-[11px] text-[var(--text-secondary)]">
                           {h}
                         </span>
                       ))}
                     </div>
                   )}
 
-                  <div className="mt-2 text-[9px] font-mono text-[var(--text-muted)] tracking-wide">
-                    {result.generatedBy === 'gemini' ? 'GEMINI 2.0 FLASH' : 'HEURISTIC ANALYST'} ·{' '}
+                  <div className="mt-2 text-[11px] text-[var(--text-muted)]">
+                    {result.generatedBy === 'gemini' ? 'Gemini 2.0 Flash' : 'Heuristic analyst'} ·{' '}
                     {new Date(result.generatedAt).toLocaleTimeString()}
                   </div>
                 </>
