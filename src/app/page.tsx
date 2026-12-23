@@ -1967,7 +1967,7 @@ export default function Dashboard() {
             onClick={() => { setShowAlerts(!showAlerts); setShowOi(false); setShowIntel(false); setShowMarkets(false); setShowDrawing(false); }}
           >
             {showAlerts && (
-              <motion.div {...dockPanel} className="dock-panel absolute right-[calc(100%+17px)] w-80">
+              <motion.div {...dockPanel} className="dock-panel absolute right-[calc(100%+17px)] w-[410px] max-w-[calc(100vw-24px)]">
                 <LiveAlerts data={data} onLocate={(lat, lng, options) => setFlyToLocation({ lat, lng, zoom: options?.zoom, alertId: options?.alertId, ts: Date.now() })} pinsOn={activeLayers.alert_pins} onTogglePins={on => setActiveLayers(prev => ({ ...prev, alert_pins: on }))} onPinnedChange={setPinnedAlertIds} onWatchFeed={(url, name) => { setLiveFeedUrl(url); setLiveFeedName(name); }} onRefresh={() => fetchEndpoint('/api/news', newsTransform)} />
               </motion.div>
             )}

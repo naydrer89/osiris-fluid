@@ -71,7 +71,7 @@ const BUILTIN_FEEDS = [
 ];
 
 const FEED_REGIONS: Record<string, string> = {
-  americas: 'AMERICAS', europe: 'EUROPE', middleeast: 'MIDDLE EAST', asia: 'ASIA PACIFIC', africa: 'AFRICA',
+  americas: 'Americas', europe: 'Europe', middleeast: 'Middle East', asia: 'Asia Pacific', africa: 'Africa',
 };
 
 type Tab = 'all' | 'news' | 'warnings' | 'quakes' | 'feeds';
@@ -306,23 +306,28 @@ function compactCount(n: number): string {
 }
 
 const BUCKETS = [
-  { max: 3_600_000, label: 'LAST HOUR' },
-  { max: 6 * 3_600_000, label: '1–6 HOURS AGO' },
-  { max: 24 * 3_600_000, label: '6–24 HOURS AGO' },
-  { max: Infinity, label: 'OLDER' },
+  { max: 3_600_000, label: 'Last hour' },
+  { max: 6 * 3_600_000, label: '1–6 hours ago' },
+  { max: 24 * 3_600_000, label: '6–24 hours ago' },
+  { max: Infinity, label: 'Older' },
 ];
 
 function Chip({ children, color = '#8A8880', title }: { children: ReactNode; color?: string; title?: string }) {
   return (
     <span
       title={title}
-      className="inline-flex items-center gap-1 rounded px-1 py-[1px] text-[8.5px] font-mono uppercase tracking-wider"
+      className="inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[10.5px] font-medium"
       style={{ color, background: `${color}14`, border: `1px solid ${color}26` }}
     >
       {children}
     </span>
   );
 }
+
+const CARD_BASE = 'rounded-xl border border-l-2 transition-colors';
+const CARD_CLOSED = 'bg-[var(--bg-secondary)] border-[var(--border-secondary)] hover:bg-[#1A1A1D] hover:border-[var(--border-primary)]';
+const CARD_OPEN = 'bg-[var(--bg-elevated)] border-[var(--border-primary)]';
+const ACTION_BTN = 'inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-[11.5px] font-medium transition-colors';
 
 function NewsCard({ item, now, open, wide, onToggle, onLocate }: {
   item: NewsAlert; now: number; open: boolean; wide?: boolean; onToggle: () => void; onLocate: (lat: number, lng: number, options?: LocateOptions) => void;
@@ -336,30 +341,30 @@ function NewsCard({ item, now, open, wide, onToggle, onLocate }: {
 
   return (
     <article
-      className={`rounded-lg border border-l-2 transition-colors ${wide ? 'xl:col-span-2' : ''} ${open ? 'bg-[#15151A] border-[#3A3A38]' : 'bg-[#111111]/70 border-[#26262A] hover:bg-[#17171B] hover:border-[#34343A]'}`}
+      className={`${CARD_BASE} ${wide ? 'xl:col-span-2' : ''} ${open ? CARD_OPEN : CARD_CLOSED}`}
       style={{ borderLeftColor: color }}
     >
-      <button type="button" onClick={onToggle} aria-expanded={open} className="w-full text-left px-2.5 pt-2 pb-2 outline-none focus-visible:ring-1 focus-visible:ring-white/30 rounded-lg">
-        <div className="flex items-start gap-2">
-          <div className="flex-1 min-w-0 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[9.5px] font-mono uppercase tracking-wider">
+      <button type="button" onClick={onToggle} aria-expanded={open} className="w-full text-left px-3 pt-2.5 pb-2.5 outline-none focus-visible:ring-1 focus-visible:ring-white/30 rounded-xl">
+        <div className="flex items-center gap-2">
+          <div className="flex-1 min-w-0 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[11.5px]">
             {fresh && <span className="w-1.5 h-1.5 rounded-full animate-osiris-pulse" style={{ background: ACCENT }} title="Posted in the last 15 minutes" />}
-            <span className="font-semibold text-[#E8E6E0]">{item.source_name}</span>
-            {item.lean && <span style={{ color }} title={item.bloc ? BLOCS[item.bloc].label : undefined}>{item.lean}</span>}
+            <span className="font-semibold text-[var(--text-primary)]">{item.source_name}</span>
+            {item.lean && <span className="text-[11px]" style={{ color }} title={item.bloc ? BLOCS[item.bloc].label : undefined}>{item.lean}</span>}
           </div>
-          <time dateTime={item.published} title={new Date(item.ts).toLocaleString()} className="flex-shrink-0 text-[9.5px] font-mono text-[#8A8880]">
+          <time dateTime={item.published} title={new Date(item.ts).toLocaleString()} className="flex-shrink-0 text-[11.5px] text-[var(--text-muted)]">
             {timeAgo(item.ts, now)}
           </time>
         </div>
 
-        <h4 className={`mt-1 font-sans text-[12.5px] font-medium leading-snug text-[#F2EFE8] ${open ? '' : 'line-clamp-3'}`}>
-          {item.flag && <span className="mr-1.5 inline-block translate-y-[-1px] rounded bg-[#FF453A]/15 px-1 text-[8.5px] font-mono font-bold tracking-wider text-[#FF6B6B]">BREAKING</span>}
+        <h4 className={`mt-1.5 font-sans text-[13.5px] font-medium leading-snug text-[var(--text-primary)] ${open ? '' : 'line-clamp-3'}`}>
+          {item.flag && <span className="mr-1.5 inline-block translate-y-[-1px] rounded-md bg-[#FF453A]/15 px-1.5 py-0.5 text-[10px] font-semibold text-[#FF6B6B]">Breaking</span>}
           {item.title}
         </h4>
         {!open && item.summary && (
-          <p className="mt-1 font-sans text-[11px] leading-relaxed text-[#9B978E] line-clamp-2">{item.summary}</p>
+          <p className="mt-1 font-sans text-[12.5px] leading-relaxed text-[var(--text-secondary)] line-clamp-2">{item.summary}</p>
         )}
 
-        <div className="mt-1.5 flex flex-wrap items-center gap-1">
+        <div className="mt-2 flex flex-wrap items-center gap-1">
           {item.alertKind !== 'news' && <Chip color={kind.color}>{kind.label}</Chip>}
           {item.place && (
             <Chip color={kind.color} title={`Pinned to ${item.place.label} — the place the post names`}>
@@ -388,15 +393,15 @@ function NewsCard({ item, now, open, wide, onToggle, onLocate }: {
             <Chip key={k} color="#FF9F0A" title="Matched by the conflict-keyword filter — a word match, not an assessment">{k}</Chip>
           ))}
           {item.views != null && (
-            <span className="ml-auto inline-flex items-center gap-0.5 text-[8.5px] font-mono text-[#5C5A54]" title={`${item.views.toLocaleString()} views`}>
-              <Eye className="w-2.5 h-2.5" /> {compactCount(item.views)}
+            <span className="ml-auto inline-flex items-center gap-0.5 text-[10.5px] text-[var(--text-muted)]" title={`${item.views.toLocaleString()} views`}>
+              <Eye className="w-3 h-3" /> {compactCount(item.views)}
             </span>
           )}
         </div>
       </button>
 
       {open && (
-        <div className="px-2.5 pb-2.5 space-y-2">
+        <div className="px-3 pb-3 space-y-2.5">
           {video && (
             <video
               src={video}
@@ -405,12 +410,12 @@ function NewsCard({ item, now, open, wide, onToggle, onLocate }: {
               playsInline
               preload="none"
               onError={() => setVideoFailed(true)}
-              className="block max-h-64 w-full max-w-[560px] rounded-md border border-white/5 bg-black"
+              className="block max-h-64 w-full max-w-[560px] rounded-lg border border-white/5 bg-black"
             />
           )}
 
           {!video && item.media?.thumb && !mediaFailed && (
-            <a href={item.link ?? undefined} target="_blank" rel="noopener noreferrer" className="relative block max-w-[560px] overflow-hidden rounded-md border border-white/5 bg-black/40">
+            <a href={item.link ?? undefined} target="_blank" rel="noopener noreferrer" className="relative block max-w-[560px] overflow-hidden rounded-lg border border-white/5 bg-black/40">
               {/* eslint-disable-next-line @next/next/no-img-element -- remote CDN preview, loaded only on expand */}
               <img
                 src={item.media.thumb}
@@ -422,8 +427,8 @@ function NewsCard({ item, now, open, wide, onToggle, onLocate }: {
               />
               {item.media.kind === 'video' && (
                 <span className="absolute inset-0 flex items-center justify-center bg-black/25">
-                  <span className="flex items-center gap-1 rounded-full bg-black/70 px-2.5 py-1 text-[10px] font-mono text-white">
-                    <Play className="w-3 h-3" /> WATCH ON TELEGRAM{item.media.duration ? ` · ${item.media.duration}` : ''}
+                  <span className="flex items-center gap-1.5 rounded-full bg-black/70 px-3 py-1.5 text-[11.5px] font-medium text-white">
+                    <Play className="w-3 h-3" /> Watch on Telegram{item.media.duration ? ` · ${item.media.duration}` : ''}
                   </span>
                 </span>
               )}
@@ -431,13 +436,13 @@ function NewsCard({ item, now, open, wide, onToggle, onLocate }: {
           )}
 
           {item.summary && (
-            <div className="max-h-56 overflow-y-auto styled-scrollbar pr-1 font-sans text-[11.5px] leading-relaxed text-[#C9C5BC] whitespace-pre-line">
+            <div className="max-h-56 overflow-y-auto styled-scrollbar pr-1 font-sans text-[12.5px] leading-relaxed text-[var(--text-secondary)] whitespace-pre-line">
               {item.summary}
             </div>
           )}
 
           {item.forwarded_from && (
-            <div className="text-[10px] font-mono text-[#8A8880]">
+            <div className="text-[11.5px] text-[var(--text-muted)]">
               Forwarded from{' '}
               {item.forwarded_from.url
                 ? <a href={item.forwarded_from.url} target="_blank" rel="noopener noreferrer" className="text-[var(--cyan-primary)] hover:underline">{item.forwarded_from.name}</a>
@@ -447,17 +452,17 @@ function NewsCard({ item, now, open, wide, onToggle, onLocate }: {
 
           {item.carriers.length > 0 && (
             <div>
-              <div className="mb-1 text-[8.5px] font-mono tracking-widest text-[#5C5A54]">ALSO CARRIED BY</div>
-              <ul className="space-y-0.5">
+              <div className="mb-1 text-[11px] font-medium text-[var(--text-muted)]">Also carried by</div>
+              <ul className="space-y-1">
                 {item.carriers.map(c => (
-                  <li key={c.source} className="flex items-center gap-1.5 text-[10px] font-mono">
+                  <li key={c.source} className="flex items-center gap-1.5 text-[11.5px]">
                     <span className="w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: blocColor(c.bloc) }} />
-                    <span className="text-[#C9C5BC]">{c.source_name}</span>
-                    {c.lean && <span className="truncate uppercase text-[8.5px]" style={{ color: blocColor(c.bloc) }}>{c.lean}</span>}
-                    <span className="ml-auto flex-shrink-0 text-[#5C5A54]">{c.published ? timeAgo(c.published, now) : ''}</span>
+                    <span className="text-[var(--text-secondary)]">{c.source_name}</span>
+                    {c.lean && <span className="truncate text-[10.5px]" style={{ color: blocColor(c.bloc) }}>{c.lean}</span>}
+                    <span className="ml-auto flex-shrink-0 text-[10.5px] text-[var(--text-muted)]">{c.published ? timeAgo(c.published, now) : ''}</span>
                     {c.link && (
                       <a href={c.link} target="_blank" rel="noopener noreferrer" className="flex-shrink-0 text-[var(--cyan-primary)] hover:opacity-70" aria-label={`Open ${c.source_name} post`}>
-                        <ExternalLink className="w-2.5 h-2.5" />
+                        <ExternalLink className="w-3 h-3" />
                       </a>
                     )}
                   </li>
@@ -466,15 +471,15 @@ function NewsCard({ item, now, open, wide, onToggle, onLocate }: {
             </div>
           )}
 
-          <div className="flex flex-wrap items-center gap-1.5 pt-1 border-t border-white/5">
+          <div className="flex flex-wrap items-center gap-1.5 pt-2 border-t border-white/5">
             {item.link && (
               <a
                 href={item.link}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 rounded border border-[var(--cyan-primary)]/30 bg-[var(--cyan-primary)]/10 px-2 py-1 text-[9.5px] font-mono tracking-wider text-[var(--cyan-primary)] hover:bg-[var(--cyan-primary)]/20"
+                className={`${ACTION_BTN} border-[var(--cyan-primary)]/30 bg-[var(--cyan-primary)]/10 text-[var(--cyan-primary)] hover:bg-[var(--cyan-primary)]/20`}
               >
-                <ExternalLink className="w-2.5 h-2.5" /> OPEN POST
+                <ExternalLink className="w-3 h-3" /> Open post
               </a>
             )}
             {item.reply_to && (
@@ -482,9 +487,9 @@ function NewsCard({ item, now, open, wide, onToggle, onLocate }: {
                 href={item.reply_to}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 rounded border border-white/10 px-2 py-1 text-[9.5px] font-mono tracking-wider text-[#9B978E] hover:bg-white/5"
+                className={`${ACTION_BTN} border-[var(--border-secondary)] text-[var(--text-secondary)] hover:bg-white/5`}
               >
-                <CornerDownRight className="w-2.5 h-2.5" /> IN REPLY TO
+                <CornerDownRight className="w-3 h-3" /> In reply to
               </a>
             )}
             {item.coords && item.place && (
@@ -492,10 +497,10 @@ function NewsCard({ item, now, open, wide, onToggle, onLocate }: {
                 type="button"
                 onClick={() => onLocate(item.coords![0], item.coords![1], { zoom: item.place!.precision === 'settlement' ? 10 : 7, alertId: item.id })}
                 title={`${item.place.label} — the place the post names. Town-level: a post names a place, not an exact spot.`}
-                className="inline-flex items-center gap-1 rounded border px-2 py-1 text-[9.5px] font-mono tracking-wider hover:bg-white/5"
+                className={`${ACTION_BTN} hover:bg-white/5`}
                 style={{ color: kind.color, borderColor: `${kind.color}55` }}
               >
-                <MapPin className="w-2.5 h-2.5" /> {item.place.name.toUpperCase()}
+                <MapPin className="w-3 h-3" /> {item.place.name}
               </button>
             )}
             {item.coords && !item.place && (
@@ -503,13 +508,13 @@ function NewsCard({ item, now, open, wide, onToggle, onLocate }: {
                 type="button"
                 onClick={() => onLocate(item.coords![0], item.coords![1])}
                 title={item.anchor ? `Approximate: the centroid for "${item.anchor}", not the event location` : 'Approximate location'}
-                className="inline-flex items-center gap-1 rounded border border-white/10 px-2 py-1 text-[9.5px] font-mono tracking-wider text-[#9B978E] hover:bg-white/5"
+                className={`${ACTION_BTN} border-[var(--border-secondary)] text-[var(--text-secondary)] hover:bg-white/5`}
               >
-                <MapPin className="w-2.5 h-2.5" /> ≈ {(item.anchor || 'region').toUpperCase()}
+                <MapPin className="w-3 h-3" /> ≈ {item.anchor || 'region'}
               </button>
             )}
             {item.bloc && (
-              <span className="ml-auto text-[8.5px] font-mono tracking-wider" style={{ color }}>{BLOCS[item.bloc].label.toUpperCase()}</span>
+              <span className="ml-auto text-[10.5px]" style={{ color }}>{BLOCS[item.bloc].label}</span>
             )}
           </div>
         </div>
@@ -535,38 +540,38 @@ function StatementCard({ speaker, items, now, open, wide, onToggle }: {
   const fresh = now - lead.ts < 15 * 60_000;
   return (
     <article
-      className={`rounded-lg border border-l-2 transition-colors ${wide ? 'xl:col-span-2' : ''} ${open ? 'bg-[#15151A] border-[#3A3A38]' : 'bg-[#111111]/70 border-[#26262A] hover:bg-[#17171B] hover:border-[#34343A]'}`}
+      className={`${CARD_BASE} ${wide ? 'xl:col-span-2' : ''} ${open ? CARD_OPEN : CARD_CLOSED}`}
       style={{ borderLeftColor: color }}
     >
-      <button type="button" onClick={onToggle} aria-expanded={open} className="w-full text-left px-2.5 pt-2 pb-1.5 outline-none focus-visible:ring-1 focus-visible:ring-white/30 rounded-lg">
-        <div className="flex items-start gap-2">
-          <div className="flex-1 min-w-0 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[9.5px] font-mono uppercase tracking-wider">
+      <button type="button" onClick={onToggle} aria-expanded={open} className="w-full text-left px-3 pt-2.5 pb-1.5 outline-none focus-visible:ring-1 focus-visible:ring-white/30 rounded-xl">
+        <div className="flex items-center gap-2">
+          <div className="flex-1 min-w-0 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[11.5px]">
             {fresh && <span className="w-1.5 h-1.5 rounded-full animate-osiris-pulse" style={{ background: ACCENT }} title="Posted in the last 15 minutes" />}
-            <span className="font-semibold text-[#E8E6E0]">{lead.source_name}</span>
-            {lead.lean && <span style={{ color }}>{lead.lean}</span>}
+            <span className="font-semibold text-[var(--text-primary)]">{lead.source_name}</span>
+            {lead.lean && <span className="text-[11px]" style={{ color }}>{lead.lean}</span>}
           </div>
-          <time dateTime={lead.published} title={new Date(lead.ts).toLocaleString()} className="flex-shrink-0 text-[9.5px] font-mono text-[#8A8880]">
+          <time dateTime={lead.published} title={new Date(lead.ts).toLocaleString()} className="flex-shrink-0 text-[11.5px] text-[var(--text-muted)]">
             {timeAgo(lead.ts, now)}
           </time>
         </div>
-        <h4 className="mt-1 font-sans text-[12.5px] font-medium leading-snug text-[#F2EFE8]">
-          {items.some(i => i.flag) && <span className="mr-1.5 inline-block translate-y-[-1px] rounded bg-[#FF453A]/15 px-1 text-[8.5px] font-mono font-bold tracking-wider text-[#FF6B6B]">BREAKING</span>}
+        <h4 className="mt-1.5 font-sans text-[13.5px] font-medium leading-snug text-[var(--text-primary)]">
+          {items.some(i => i.flag) && <span className="mr-1.5 inline-block translate-y-[-1px] rounded-md bg-[#FF453A]/15 px-1.5 py-0.5 text-[10px] font-semibold text-[#FF6B6B]">Breaking</span>}
           {speaker}
-          <span className="ml-1.5 whitespace-nowrap text-[9px] font-mono font-normal tracking-wider text-[#8A8880]">{items.length} STATEMENTS</span>
+          <span className="ml-2 whitespace-nowrap text-[11px] font-normal text-[var(--text-muted)]">{items.length} statements</span>
         </h4>
       </button>
-      <ol className="px-2.5 pb-2 space-y-1">
+      <ol className="px-3 pb-3 space-y-1.5">
         {items.map(item => (
-          <li key={item.id} className="flex items-start gap-1.5 border-l border-white/10 pl-2">
-            <p className={`flex-1 min-w-0 font-sans text-[11px] leading-relaxed text-[#C9C5BC] whitespace-pre-line ${open ? '' : 'line-clamp-2'}`}>
+          <li key={item.id} className="flex items-start gap-2 border-l border-white/10 pl-2.5">
+            <p className={`flex-1 min-w-0 font-sans text-[12.5px] leading-relaxed text-[var(--text-secondary)] whitespace-pre-line ${open ? '' : 'line-clamp-2'}`}>
               {quoteOf(item, speaker, open)}
             </p>
-            <span className="flex flex-shrink-0 items-center gap-1 pt-0.5 text-[9px] font-mono text-[#5C5A54]">
-              {item.media && (item.media.kind === 'video' ? <Play className="w-2.5 h-2.5" /> : <ImageIcon className="w-2.5 h-2.5" />)}
+            <span className="flex flex-shrink-0 items-center gap-1.5 pt-0.5 text-[10.5px] text-[var(--text-muted)]">
+              {item.media && (item.media.kind === 'video' ? <Play className="w-3 h-3" /> : <ImageIcon className="w-3 h-3" />)}
               {timeAgo(item.ts, now).replace(' ago', '')}
               {item.link && (
                 <a href={item.link} target="_blank" rel="noopener noreferrer" className="text-[var(--cyan-primary)] hover:opacity-70" aria-label="Open this statement on Telegram">
-                  <ExternalLink className="w-2.5 h-2.5" />
+                  <ExternalLink className="w-3 h-3" />
                 </a>
               )}
             </span>
@@ -580,39 +585,39 @@ function StatementCard({ speaker, items, now, open, wide, onToggle }: {
 function QuakeCard({ item, now, onLocate }: { item: QuakeAlert; now: number; onLocate: (lat: number, lng: number) => void }) {
   const color = quakeColor(item.magnitude);
   return (
-    <article className="rounded-lg border border-[#26262A] border-l-2 bg-[#111111]/70 hover:bg-[#17171B] transition-colors" style={{ borderLeftColor: color }}>
-      <div className="flex items-center gap-2.5 px-2.5 py-2">
+    <article className={`${CARD_BASE} ${CARD_CLOSED}`} style={{ borderLeftColor: color }}>
+      <div className="flex items-center gap-2.5 px-3 py-2.5">
         <button
           type="button"
           onClick={() => onLocate(item.lat, item.lng)}
           title="Show on map"
-          className="flex h-10 w-10 flex-shrink-0 flex-col items-center justify-center rounded-md font-mono transition-transform hover:scale-105"
+          className="flex h-11 w-11 flex-shrink-0 flex-col items-center justify-center rounded-lg transition-transform hover:scale-105"
           style={{ background: `${color}1c`, border: `1px solid ${color}55`, color }}
         >
-          <span className="text-[13px] font-bold leading-none">{item.magnitude.toFixed(1)}</span>
-          <span className="mt-0.5 text-[7px] tracking-widest">MAG</span>
+          <span className="text-[14px] font-semibold leading-none tabular-nums">{item.magnitude.toFixed(1)}</span>
+          <span className="mt-0.5 text-[8.5px] font-medium">MAG</span>
         </button>
         <div className="flex-1 min-w-0">
-          <div className="font-sans text-[12px] leading-snug text-[#F2EFE8] line-clamp-2">{item.place}</div>
-          <div className="mt-0.5 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[9.5px] font-mono text-[#8A8880]">
+          <div className="font-sans text-[13px] leading-snug text-[var(--text-primary)] line-clamp-2">{item.place}</div>
+          <div className="mt-0.5 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[11px] text-[var(--text-muted)]">
             <time dateTime={new Date(item.ts).toISOString()} title={new Date(item.ts).toLocaleString()}>{timeAgo(item.ts, now)}</time>
             {item.depth != null && <span>· {Math.round(item.depth)} km deep</span>}
             {item.felt ? <span>· felt by {item.felt.toLocaleString()}</span> : null}
           </div>
           {(item.tsunami || item.pager) && (
-            <div className="mt-1 flex flex-wrap gap-1">
-              {item.tsunami && <Chip color="#64D2FF"><Waves className="w-2 h-2" /> tsunami flag</Chip>}
+            <div className="mt-1.5 flex flex-wrap gap-1">
+              {item.tsunami && <Chip color="#64D2FF"><Waves className="w-3 h-3" /> tsunami flag</Chip>}
               {item.pager && <Chip color={PAGER_COLORS[item.pager] || '#8A8880'} title="USGS PAGER impact alert level">PAGER {item.pager}</Chip>}
             </div>
           )}
         </div>
-        <div className="flex flex-col items-end gap-1 flex-shrink-0">
-          <button type="button" onClick={() => onLocate(item.lat, item.lng)} className="p-1 rounded text-[#8A8880] hover:text-white hover:bg-white/10" aria-label="Show on map">
-            <MapPin className="w-3 h-3" />
+        <div className="flex flex-col items-end gap-0.5 flex-shrink-0">
+          <button type="button" onClick={() => onLocate(item.lat, item.lng)} className="p-1.5 rounded-lg text-[var(--text-muted)] hover:text-white hover:bg-white/10" aria-label="Show on map">
+            <MapPin className="w-3.5 h-3.5" />
           </button>
           {item.url && (
-            <a href={item.url} target="_blank" rel="noopener noreferrer" className="p-1 rounded text-[var(--cyan-primary)] hover:bg-white/10" aria-label="Open USGS event page">
-              <ExternalLink className="w-3 h-3" />
+            <a href={item.url} target="_blank" rel="noopener noreferrer" className="p-1.5 rounded-lg text-[var(--cyan-primary)] hover:bg-white/10" aria-label="Open USGS event page">
+              <ExternalLink className="w-3.5 h-3.5" />
             </a>
           )}
         </div>
@@ -635,41 +640,41 @@ function WarningCard({ item, now, onLocate }: { item: WarningAlert; now: number;
   const color = SEVERITY_COLORS[item.severity];
   const left = item.expires != null ? expiryLabel(item.expires, now) : null;
   return (
-    <article className="rounded-lg border border-[#26262A] border-l-2 bg-[#111111]/70 hover:bg-[#17171B] transition-colors" style={{ borderLeftColor: color }}>
-      <div className="px-2.5 py-2">
-        <div className="flex items-start gap-2">
-          <div className="flex-1 min-w-0 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[9.5px] font-mono uppercase tracking-wider">
-            <AlertTriangle className="w-2.5 h-2.5 flex-shrink-0" style={{ color }} />
+    <article className={`${CARD_BASE} ${CARD_CLOSED}`} style={{ borderLeftColor: color }}>
+      <div className="px-3 py-2.5">
+        <div className="flex items-center gap-2">
+          <div className="flex-1 min-w-0 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[11.5px]">
+            <AlertTriangle className="w-3.5 h-3.5 flex-shrink-0" style={{ color }} />
             <span className="font-semibold" style={{ color }}>{item.type}</span>
-            <span className="text-[#8A8880]">{item.provider}</span>
+            <span className="text-[11px] text-[var(--text-muted)]">{item.provider}</span>
           </div>
-          <time dateTime={new Date(item.ts).toISOString()} title={new Date(item.ts).toLocaleString()} className="flex-shrink-0 text-[9.5px] font-mono text-[#8A8880]">
+          <time dateTime={new Date(item.ts).toISOString()} title={new Date(item.ts).toLocaleString()} className="flex-shrink-0 text-[11.5px] text-[var(--text-muted)]">
             {timeAgo(item.ts, now)}
           </time>
         </div>
 
-        <p className="mt-1 font-sans text-[12px] leading-snug text-[#F2EFE8] line-clamp-3">{item.title}</p>
+        <p className="mt-1.5 font-sans text-[13px] leading-snug text-[var(--text-primary)] line-clamp-3">{item.title}</p>
 
         {item.area && (
-          <p className="mt-1 font-sans text-[10.5px] leading-snug text-[#9B978E] line-clamp-2" title={item.area}>{item.area}</p>
+          <p className="mt-1 font-sans text-[12px] leading-snug text-[var(--text-secondary)] line-clamp-2" title={item.area}>{item.area}</p>
         )}
 
-        <div className="mt-1.5 flex flex-wrap items-center gap-1">
+        <div className="mt-2 flex flex-wrap items-center gap-1">
           <Chip color={color} title="As the issuer graded it">{item.severity} severity</Chip>
           {left && <Chip color={left === 'expired' ? '#5C5A54' : '#8A8880'} title={`Runs until ${new Date(item.expires!).toLocaleString()}`}>{left}</Chip>}
-          <div className="ml-auto flex items-center gap-1">
+          <div className="ml-auto flex items-center gap-1.5">
             <button
               type="button"
               onClick={() => onLocate(item.lat, item.lng, { zoom: 6 })}
               title="Show where this was issued"
-              className="inline-flex items-center gap-1 rounded border px-2 py-1 text-[9.5px] font-mono tracking-wider hover:bg-white/5"
+              className={`${ACTION_BTN} hover:bg-white/5`}
               style={{ color, borderColor: `${color}55` }}
             >
-              <MapPin className="w-2.5 h-2.5" /> SHOW
+              <MapPin className="w-3 h-3" /> Show on map
             </button>
             {item.url && (
-              <a href={item.url} target="_blank" rel="noopener noreferrer" className="p-1 rounded text-[var(--cyan-primary)] hover:bg-white/10" aria-label={`Open the ${item.provider} notice`}>
-                <ExternalLink className="w-3 h-3" />
+              <a href={item.url} target="_blank" rel="noopener noreferrer" className="p-1.5 rounded-lg text-[var(--cyan-primary)] hover:bg-white/10" aria-label={`Open the ${item.provider} notice`}>
+                <ExternalLink className="w-3.5 h-3.5" />
               </a>
             )}
           </div>
@@ -804,7 +809,7 @@ export default function LiveAlerts({ data, onLocate, onWatchFeed, onRefresh, pin
      they are, everything else by when it landed. Heading by time a list that
      is not in time order splits one hour into several headings. */
   const grouped = useMemo(() => {
-    const severityLabel = { high: 'SEVERE', medium: 'MODERATE', low: 'ADVISORY' };
+    const severityLabel = { high: 'Severe', medium: 'Moderate', low: 'Advisory' };
     const out: { label: string; units: Unit[] }[] = [];
     for (const unit of units) {
       const item = unit.kind === 'item' ? unit.item : null;
@@ -858,11 +863,11 @@ export default function LiveAlerts({ data, onLocate, onWatchFeed, onRefresh, pin
   }, [maximized, onLocate]);
 
   const tabs: { id: Tab; label: string; count: number }[] = [
-    { id: 'all', label: 'ALL', count: news.length + quakes.length + warnings.length },
-    { id: 'news', label: 'NEWS', count: news.length },
-    { id: 'warnings', label: 'WARN', count: warnings.length },
-    { id: 'quakes', label: 'QUAKE', count: quakes.length },
-    { id: 'feeds', label: 'FEEDS', count: BUILTIN_FEEDS.length },
+    { id: 'all', label: 'All', count: news.length + quakes.length + warnings.length },
+    { id: 'news', label: 'News', count: news.length },
+    { id: 'warnings', label: 'Warnings', count: warnings.length },
+    { id: 'quakes', label: 'Quakes', count: quakes.length },
+    { id: 'feeds', label: 'Feeds', count: BUILTIN_FEEDS.length },
   ];
 
   /* Grouped by where each source is read from, since a channel going quiet
@@ -872,7 +877,7 @@ export default function LiveAlerts({ data, onLocate, onWatchFeed, onRefresh, pin
       .map(kind => {
         const group = sources.filter(s => (s.kind ?? 'telegram') === kind);
         if (!group.length) return '';
-        const heading = kind === 'telegram' ? 'CHANNELS' : 'WIRES';
+        const heading = kind === 'telegram' ? 'Channels' : 'Wires';
         const lines = group.map(s => `  ${s.name}: ${s.count ? `${s.count} items, latest ${timeAgo(s.latest, now)}` : s.latest ? `quiet — nothing in 72h (last ${timeAgo(s.latest, now)})` : 'unreachable'}`);
         return `${heading}\n${lines.join('\n')}`;
       })
@@ -888,12 +893,12 @@ export default function LiveAlerts({ data, onLocate, onWatchFeed, onRefresh, pin
   }, []);
 
   const nowStats: { key: string; label: string; value: string; color: string; title: string; onClick: () => void }[] = [
-    { key: 'severe', label: 'SEVERE', value: String(rightNow.severe), color: SEVERITY_COLORS.high, title: 'Warnings in force that their issuer graded severe or extreme', onClick: () => { selectTab('warnings'); setQuery(''); } },
-    { key: 'rocket', label: 'ROCKET', value: String(rightNow.rockets), color: ALERT_KINDS.rocket.color, title: 'Reports of rockets or missiles in the last six hours', onClick: () => { selectTab('news'); setNewsKind(newsKind === 'rocket' ? null : 'rocket'); } },
-    { key: 'breaking', label: 'BREAKING', value: String(rightNow.breaking), color: ACCENT, title: 'Reports a channel flagged as breaking in the last six hours', onClick: () => { selectTab('news'); setNewsKind(newsKind === 'breaking' ? null : 'breaking'); } },
+    { key: 'severe', label: 'Severe', value: String(rightNow.severe), color: SEVERITY_COLORS.high, title: 'Warnings in force that their issuer graded severe or extreme', onClick: () => { selectTab('warnings'); setQuery(''); } },
+    { key: 'rocket', label: 'Rockets', value: String(rightNow.rockets), color: ALERT_KINDS.rocket.color, title: 'Reports of rockets or missiles in the last six hours', onClick: () => { selectTab('news'); setNewsKind(newsKind === 'rocket' ? null : 'rocket'); } },
+    { key: 'breaking', label: 'Breaking', value: String(rightNow.breaking), color: ACCENT, title: 'Reports a channel flagged as breaking in the last six hours', onClick: () => { selectTab('news'); setNewsKind(newsKind === 'breaking' ? null : 'breaking'); } },
     ...(rightNow.biggest ? [{
       key: 'quake',
-      label: 'QUAKE',
+      label: 'Biggest quake',
       value: `M${rightNow.biggest.magnitude.toFixed(1)}`,
       color: quakeColor(rightNow.biggest.magnitude),
       title: `Largest earthquake in the last day — ${rightNow.biggest.place}`,
@@ -902,9 +907,9 @@ export default function LiveAlerts({ data, onLocate, onWatchFeed, onRefresh, pin
   ];
 
   const controls = (
-    <div className={`space-y-2 ${maximized ? '' : 'px-3 pt-2'}`}>
+    <div className={`space-y-2.5 ${maximized ? '' : 'px-3.5 pt-3'}`}>
       {/* What needs attention right now */}
-      <div className="flex gap-1">
+      <div className="grid grid-cols-4 gap-1.5">
         {nowStats.map(stat => {
           const active = (stat.key === 'rocket' && newsKind === 'rocket')
             || (stat.key === 'breaking' && newsKind === 'breaking')
@@ -918,27 +923,27 @@ export default function LiveAlerts({ data, onLocate, onWatchFeed, onRefresh, pin
               onClick={stat.onClick}
               title={stat.title}
               aria-pressed={active}
-              className={`flex-1 rounded border px-1 py-1 text-center transition-colors ${active ? 'bg-white/[0.06]' : 'hover:bg-white/[0.04]'}`}
-              style={{ borderColor: quiet ? '#26262A' : `${stat.color}55` }}
+              className={`rounded-lg border px-1.5 py-1.5 text-left transition-colors ${active ? 'bg-white/[0.08]' : 'bg-[var(--bg-secondary)] hover:bg-[#1A1A1D]'}`}
+              style={{ borderColor: active ? (quiet ? '#3A3A3D' : `${stat.color}88`) : quiet ? 'var(--border-secondary)' : `${stat.color}44` }}
             >
-              <div className="text-[12px] font-mono font-bold leading-none tabular-nums" style={{ color: quiet ? '#5C5A54' : stat.color }}>{stat.value}</div>
-              <div className="mt-0.5 text-[7.5px] font-mono tracking-widest text-[#8A8880]">{stat.label}</div>
+              <div className="text-[14px] font-semibold leading-none tabular-nums" style={{ color: quiet ? '#6E6E76' : stat.color }}>{stat.value}</div>
+              <div className="mt-1 truncate text-[10.5px] font-medium text-[var(--text-secondary)]">{stat.label}</div>
             </button>
           );
         })}
       </div>
 
       {/* Tabs */}
-      <div className="flex gap-1" role="tablist">
+      <div className="flex gap-1 rounded-xl border border-[var(--border-secondary)] bg-[var(--bg-secondary)] p-1" role="tablist">
         {tabs.map(t => (
           <button
             key={t.id}
             role="tab"
             aria-selected={tab === t.id}
             onClick={() => selectTab(t.id)}
-            className={`flex-1 rounded px-1.5 py-1 text-[10px] font-mono tracking-wider transition-all ${tab === t.id ? 'bg-[var(--cyan-primary)]/15 text-[var(--cyan-primary)] border border-[var(--cyan-primary)]/45' : 'text-[#8A8880] border border-transparent hover:text-[#E8E6E0] hover:bg-[#2A2A28]'}`}
+            className={`flex-1 whitespace-nowrap rounded-lg px-1 py-1.5 text-[12px] font-medium transition-colors ${tab === t.id ? 'bg-[var(--bg-elevated)] text-[var(--text-heading)]' : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'}`}
           >
-            {t.label} <span className="opacity-60 tabular-nums">{t.count}</span>
+            {t.label} <span className="tabular-nums opacity-60">{t.count}</span>
           </button>
         ))}
       </div>
@@ -947,16 +952,16 @@ export default function LiveAlerts({ data, onLocate, onWatchFeed, onRefresh, pin
       <div className="flex gap-1.5">
         <label className="relative flex-1 min-w-0">
           <span className="sr-only">Search alerts</span>
-          <Search className="pointer-events-none absolute left-2 top-1/2 h-3 w-3 -translate-y-1/2 text-[#5C5A54]" />
+          <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[var(--text-muted)]" />
           <input
             value={query}
             onChange={e => setQuery(e.target.value)}
-            placeholder={tab === 'feeds' ? 'Search feeds…' : 'Search headlines, places, channels…'}
-            className="w-full rounded border border-[#2A2A28] bg-black/30 py-1 pl-6 pr-6 text-[11px] text-[#E8E6E0] placeholder:text-[#5C5A54] outline-none focus:border-[var(--cyan-primary)]/50"
+            placeholder={tab === 'feeds' ? 'Search feeds…' : 'Search alerts…'}
+            className="w-full rounded-lg border border-[var(--border-secondary)] bg-[var(--bg-secondary)] py-1.5 pl-8 pr-7 text-[13px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] outline-none focus:border-[var(--border-active)]"
           />
           {query && (
-            <button onClick={() => setQuery('')} className="absolute right-1.5 top-1/2 -translate-y-1/2 text-[#5C5A54] hover:text-white" aria-label="Clear search">
-              <X className="h-3 w-3" />
+            <button onClick={() => setQuery('')} className="absolute right-2 top-1/2 -translate-y-1/2 text-[var(--text-muted)] hover:text-white" aria-label="Clear search">
+              <X className="h-3.5 w-3.5" />
             </button>
           )}
         </label>
@@ -965,7 +970,7 @@ export default function LiveAlerts({ data, onLocate, onWatchFeed, onRefresh, pin
             value={bloc}
             onChange={e => setBloc(e.target.value as Bloc | 'all')}
             aria-label="Filter by perspective"
-            className="w-[108px] flex-shrink-0 rounded border border-[#2A2A28] bg-[#0c0c10] px-1 py-1 text-[10px] font-mono text-[#C9C5BC] outline-none focus:border-[var(--cyan-primary)]/50"
+            className="w-[118px] flex-shrink-0 rounded-lg border border-[var(--border-secondary)] bg-[var(--bg-secondary)] px-2 py-1.5 text-[12px] text-[var(--text-secondary)] outline-none focus:border-[var(--border-active)]"
             style={bloc !== 'all' ? { color: BLOCS[bloc].color, borderColor: `${BLOCS[bloc].color}66` } : undefined}
           >
             <option value="all">All sides</option>
@@ -991,7 +996,7 @@ export default function LiveAlerts({ data, onLocate, onWatchFeed, onRefresh, pin
 
       {/* Threads: the same clustering the overview uses, available without a click */}
       {tab !== 'quakes' && tab !== 'warnings' && tab !== 'feeds' && threads.length > 0 && !overviewOpen && (
-        <div className={maximized ? 'flex flex-wrap gap-1' : '-mx-3 flex gap-1 overflow-x-auto px-3 pb-0.5 styled-scrollbar'}>
+        <div className={maximized ? 'flex flex-wrap gap-1.5' : '-mx-3.5 flex gap-1.5 overflow-x-auto px-3.5 pb-1 styled-scrollbar'}>
           {threads.map(t => {
             const active = t.id === threadId;
             const dot = t.perspective === 'cross' ? '#30D158' : t.perspective === 'single' ? '#FF9F0A' : '#5C5A54';
@@ -1001,8 +1006,8 @@ export default function LiveAlerts({ data, onLocate, onWatchFeed, onRefresh, pin
                 onClick={() => selectThread(active ? null : t.id)}
                 aria-pressed={active}
                 title={`${t.count} reports from ${t.sources.length} channels${t.topics.length ? ` — ${t.topics.join(', ')}` : ''}`}
-                className={`flex flex-shrink-0 items-center gap-1 rounded-full border px-2 py-0.5 text-[9.5px] font-mono whitespace-nowrap transition-colors ${active ? 'text-white' : 'text-[#9B978E] hover:text-[#E8E6E0] border-[#2A2A28] hover:border-[#3A3A38]'}`}
-                style={active ? { borderColor: `${ACCENT}99`, background: `${ACCENT}22` } : undefined}
+                className={`flex flex-shrink-0 items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11.5px] font-medium whitespace-nowrap transition-colors ${active ? 'text-white' : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] border-[var(--border-secondary)] hover:border-[var(--border-primary)]'}`}
+                style={active ? { borderColor: `${ACCENT}99`, background: `${ACCENT}22` } : { background: 'var(--bg-secondary)' }}
               >
                 <span className="h-1.5 w-1.5 rounded-full" style={{ background: dot }} />
                 {t.label}
@@ -1014,11 +1019,11 @@ export default function LiveAlerts({ data, onLocate, onWatchFeed, onRefresh, pin
       )}
 
       {filtersActive && tab !== 'feeds' && (
-        <div className="flex items-center justify-between rounded border border-white/5 bg-white/[0.02] px-2 py-1 text-[9.5px] font-mono text-[#8A8880]">
+        <div className="flex items-center justify-between gap-2 rounded-lg border border-[var(--border-secondary)] bg-[var(--bg-secondary)] px-2.5 py-1.5 text-[11.5px] text-[var(--text-secondary)]">
           <span className="truncate">
-            SHOWING {list.length}{activeThread ? ` · ${activeThread.label.toUpperCase()}` : ''}{bloc !== 'all' ? ` · ${BLOCS[bloc].short}` : ''}{newsKind ? ` · ${newsKind.toUpperCase()} ONLY` : ''}
+            Showing {list.length}{activeThread ? ` · ${activeThread.label}` : ''}{bloc !== 'all' ? ` · ${BLOCS[bloc].short}` : ''}{newsKind ? ` · ${newsKind} only` : ''}
           </span>
-          <button onClick={clearFilters} className="flex-shrink-0 text-[var(--cyan-primary)] hover:underline">CLEAR</button>
+          <button onClick={clearFilters} className="flex-shrink-0 font-medium text-[var(--cyan-primary)] hover:underline">Clear filters</button>
         </div>
       )}
     </div>
@@ -1031,19 +1036,18 @@ export default function LiveAlerts({ data, onLocate, onWatchFeed, onRefresh, pin
         if (!feeds.length) return null;
         return (
           <section key={region}>
-            <h5 className="mb-1 text-[8.5px] font-mono tracking-widest text-[#5C5A54]">{label}</h5>
-            <div className="space-y-1">
+            <h5 className="mb-1.5 text-[11.5px] font-semibold text-[var(--text-muted)]">{label}</h5>
+            <div className="space-y-1.5">
               {feeds.map(f => (
                 <button
                   key={f.name}
                   type="button"
                   onClick={() => { locate(f.lat, f.lng); onWatchFeed?.(f.url, f.name); }}
-                  className="flex w-full items-center gap-2 rounded-md border border-[#26262A] bg-[#111111]/70 px-2.5 py-1.5 text-left transition-colors hover:bg-[#17171B] hover:border-[#34343A]"
+                  className={`${CARD_BASE} ${CARD_CLOSED} flex w-full items-center gap-2 px-3 py-2 text-left`}
                 >
-                  <Radio className="h-3 w-3 flex-shrink-0 text-[#FF4081]" />
-                  <span className="flex-1 min-w-0 truncate text-[11.5px] text-[#E8E6E0]">{f.name}</span>
-                  <span className="flex-shrink-0 text-[9px] font-mono uppercase text-[#8A8880]">{f.city}, {f.country}</span>
-                  <span className="flex-shrink-0 rounded bg-white/5 px-1 text-[8px] font-mono uppercase text-[#5C5A54]">{f.category}</span>
+                  <Radio className="h-3.5 w-3.5 flex-shrink-0 text-[#FF4081]" />
+                  <span className="flex-1 min-w-0 truncate text-[13px] font-medium text-[var(--text-primary)]">{f.name}</span>
+                  <span className="flex-shrink-0 text-[11px] text-[var(--text-muted)]">{f.city}, {f.country}</span>
                 </button>
               ))}
             </div>
@@ -1055,22 +1059,22 @@ export default function LiveAlerts({ data, onLocate, onWatchFeed, onRefresh, pin
   ) : loading ? (
     <div className="space-y-2" aria-busy="true">
       {[0, 1, 2].map(i => (
-        <div key={i} className="h-[74px] animate-pulse rounded-lg border border-[#26262A] bg-[#111111]/60" />
+        <div key={i} className="h-[82px] animate-pulse rounded-xl border border-[var(--border-secondary)] bg-[var(--bg-secondary)]" />
       ))}
-      <div className="text-center text-[10px] font-mono text-[#5C5A54]">READING CHANNELS…</div>
+      <div className="text-center text-[11.5px] text-[var(--text-muted)]">Reading channels…</div>
     </div>
   ) : list.length === 0 ? (
     filtersActive
       ? <EmptyState text="No alerts match these filters" onClear={clearFilters} />
       : <EmptyState text={tab === 'quakes' ? 'No recent earthquakes' : tab === 'warnings' ? 'No warnings in force' : 'No reports — the sources did not answer'} onRetry={onRefresh ? refresh : undefined} />
   ) : (
-    <div className="space-y-3">
+    <div className="space-y-4">
       {grouped.map(group => (
         <section key={group.label}>
-          <h5 className={`sticky top-0 z-10 -mx-1 mb-1.5 px-1 py-1 text-[8.5px] font-mono tracking-widest text-[#5C5A54] ${maximized ? 'bg-[#0a0a09]/90' : 'bg-[#08080c]/80'}`}>
-            {group.label} <span className="opacity-60">· {group.units.reduce((n, u) => n + (u.kind === 'statement' ? u.items.length : 1), 0)}</span>
+          <h5 className={`sticky top-0 z-10 mb-1.5 bg-[var(--bg-panel)] py-1.5 text-[11.5px] font-semibold text-[var(--text-muted)] ${maximized ? 'px-0' : '-mx-3.5 px-3.5'}`}>
+            {group.label} <span className="font-normal opacity-70">· {group.units.reduce((n, u) => n + (u.kind === 'statement' ? u.items.length : 1), 0)}</span>
           </h5>
-          <div className={maximized ? 'grid gap-2 grid-cols-1 xl:grid-cols-2 items-start' : 'space-y-2'}>
+          <div className={maximized ? 'grid gap-2.5 grid-cols-1 xl:grid-cols-2 items-start' : 'space-y-2'}>
             {group.units.map(unit => {
               if (unit.kind === 'statement') {
                 return (
@@ -1113,11 +1117,11 @@ export default function LiveAlerts({ data, onLocate, onWatchFeed, onRefresh, pin
       transition={{ delay: 0.15, duration: 0.4 }}
       role={maximized ? 'dialog' : undefined}
       aria-label={maximized ? 'Live alerts' : undefined}
-      className={`glass-panel flex flex-col overflow-hidden pointer-events-auto transition-all duration-300 ${maximized ? 'fixed inset-4 z-[9999] bg-[#0a0a09]/95' : 'shrink-0 h-[560px] max-h-[82vh] resize-y'}`}
+      className={`panel-clean glass-panel flex flex-col overflow-hidden pointer-events-auto transition-all duration-300 ${maximized ? 'fixed inset-4 z-[9999] bg-[var(--bg-panel)]' : 'shrink-0 h-[580px] max-h-[82vh] resize-y'}`}
     >
       {/* Header: title and controls, then a status line */}
-      <div className="flex-shrink-0 border-b border-[rgba(255,255,255,0.05)] bg-[rgba(0,0,0,0.3)]">
-        <div className="flex items-center justify-between gap-2 px-3 pt-2 pb-1">
+      <div className="flex-shrink-0 border-b border-[var(--border-secondary)] bg-[var(--bg-panel)]">
+        <div className="flex items-center justify-between gap-2 px-3.5 pt-2.5 pb-1.5">
           <button
             type="button"
             onClick={() => setExpanded(!expanded)}
@@ -1125,57 +1129,57 @@ export default function LiveAlerts({ data, onLocate, onWatchFeed, onRefresh, pin
             className="flex min-w-0 items-center gap-2 outline-none"
           >
             <Radio className="w-3.5 h-3.5 flex-shrink-0" style={{ color: ACCENT }} />
-            <span className="hud-text whitespace-nowrap text-[11px] text-[var(--text-primary)]">LIVE ALERTS</span>
-            <span className="gotham-tag gotham-tag--high" style={{ fontSize: '9px', padding: '1px 5px' }}>{news.length + quakes.length}</span>
+            <span className="hud-text whitespace-nowrap text-[13px] font-semibold text-[var(--text-primary)]">Live alerts</span>
+            <span className="rounded-full bg-white/[0.06] px-1.5 py-0.5 text-[11px] font-medium tabular-nums text-[var(--text-muted)]">{news.length + quakes.length + warnings.length}</span>
           </button>
           <div className="flex items-center gap-0.5 flex-shrink-0">
             {onTogglePins && (
               <button
                 onClick={() => onTogglePins(!pinsOn)}
                 aria-pressed={pinsOn}
-                className={`flex items-center gap-0.5 rounded px-1 py-1 transition-colors ${pinsOn ? 'text-[#FF4081] hover:bg-[#FF4081]/15' : 'text-[var(--text-muted)] hover:bg-white/10'}`}
+                className={`flex items-center gap-1 rounded-lg px-1.5 py-1.5 transition-colors ${pinsOn ? 'text-[#FF4081] hover:bg-[#FF4081]/15' : 'text-[var(--text-muted)] hover:bg-white/10'}`}
                 title={pinsOn
                   ? `${pinned.length} of these reports are pinned on the map — click to hide the pins`
                   : 'Pin these reports on the map'}
                 aria-label={pinsOn ? 'Hide alert pins on the map' : 'Show alert pins on the map'}
               >
-                <MapPin className="w-3 h-3" />
-                <span className="text-[9px] font-mono tabular-nums">{pinned.length}</span>
+                <MapPin className="w-3.5 h-3.5" />
+                <span className="text-[11px] font-medium tabular-nums">{pinned.length}</span>
               </button>
             )}
             {onRefresh && (
-              <button onClick={refresh} disabled={refreshing} className="p-1 rounded hover:bg-white/10 transition-colors" title="Refresh (channels are re-read every 3 minutes)" aria-label="Refresh alerts">
-                <RefreshCw className={`w-3 h-3 text-[var(--text-muted)] ${refreshing ? 'animate-spin' : ''}`} />
+              <button onClick={refresh} disabled={refreshing} className="p-1.5 rounded-lg hover:bg-white/10 transition-colors" title="Refresh (channels are re-read every 3 minutes)" aria-label="Refresh alerts">
+                <RefreshCw className={`w-3.5 h-3.5 text-[var(--text-muted)] ${refreshing ? 'animate-spin' : ''}`} />
               </button>
             )}
             <button
               onClick={() => { setMaximized(!maximized); if (!expanded) setExpanded(true); }}
-              className="p-1 rounded hover:bg-white/10 transition-colors"
+              className="p-1.5 rounded-lg hover:bg-white/10 transition-colors"
               title={maximized ? 'Restore (Esc)' : 'Maximize'}
               aria-label={maximized ? 'Restore panel' : 'Maximize panel'}
             >
-              {maximized ? <Minimize2 className="w-3 h-3 text-[var(--text-muted)]" /> : <Maximize2 className="w-3 h-3 text-[var(--text-muted)]" />}
+              {maximized ? <Minimize2 className="w-3.5 h-3.5 text-[var(--text-muted)]" /> : <Maximize2 className="w-3.5 h-3.5 text-[var(--text-muted)]" />}
             </button>
-            <button onClick={() => setExpanded(!expanded)} className="p-1 rounded hover:bg-white/10 transition-colors" aria-label={expanded ? 'Collapse panel' : 'Expand panel'}>
-              {expanded ? <ChevronUp className="w-3.5 h-3.5 text-[var(--text-muted)]" /> : <ChevronDown className="w-3.5 h-3.5 text-[var(--text-muted)]" />}
+            <button onClick={() => setExpanded(!expanded)} className="p-1.5 rounded-lg hover:bg-white/10 transition-colors" aria-label={expanded ? 'Collapse panel' : 'Expand panel'}>
+              {expanded ? <ChevronUp className="w-4 h-4 text-[var(--text-muted)]" /> : <ChevronDown className="w-4 h-4 text-[var(--text-muted)]" />}
             </button>
           </div>
         </div>
-        <div className="flex items-center gap-1.5 px-3 pb-1.5 text-[9px] font-mono tracking-wider text-[#5C5A54] whitespace-nowrap overflow-hidden">
+        <div className="flex items-center gap-1.5 px-3.5 pb-2 text-[11px] text-[var(--text-muted)] whitespace-nowrap overflow-hidden">
           {sources.length > 0 ? (
             <span
               title={sourcesTitle}
-              className="flex items-center gap-1 cursor-help"
+              className="flex items-center gap-1.5 cursor-help"
               style={{ color: liveSources === sources.length ? '#30D158' : '#FF9F0A' }}
             >
               <span className="h-1.5 w-1.5 rounded-full animate-osiris-pulse" style={{ background: 'currentColor' }} />
-              {liveSources}/{sources.length} SOURCES LIVE
+              {liveSources} of {sources.length} sources live
             </span>
           ) : (
-            <span>CONNECTING…</span>
+            <span>Connecting…</span>
           )}
-          {fetchedAt && <span title={`Feed fetched ${new Date(fetchedAt).toLocaleString()}`}>· UPDATED {timeAgo(fetchedAt, now).toUpperCase()}</span>}
-          {breakingCount > 0 && <span className="text-[#FF6B6B]">· {breakingCount} BREAKING</span>}
+          {fetchedAt && <span title={`Feed fetched ${new Date(fetchedAt).toLocaleString()}`}>· Updated {timeAgo(fetchedAt, now)}</span>}
+          {breakingCount > 0 && <span className="text-[#FF6B6B]">· {breakingCount} breaking</span>}
         </div>
       </div>
 
@@ -1186,19 +1190,19 @@ export default function LiveAlerts({ data, onLocate, onWatchFeed, onRefresh, pin
             animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className={`flex flex-1 min-h-0 ${maximized ? 'flex-row bg-[#0a0a09]' : 'flex-col bg-transparent'}`}
+            className={`flex flex-1 min-h-0 ${maximized ? 'flex-row bg-[var(--bg-panel)]' : 'flex-col bg-transparent'}`}
           >
             {maximized ? (
               <>
-                <aside className="w-[380px] flex-shrink-0 overflow-y-auto styled-scrollbar border-r border-[#2A2A28] bg-[#0e0e0d] p-4">
+                <aside className="w-[380px] flex-shrink-0 overflow-y-auto styled-scrollbar border-r border-[var(--border-secondary)] bg-[var(--bg-panel)] p-4">
                   {controls}
                 </aside>
                 <div ref={listRef} className="flex-1 min-w-0 overflow-y-auto styled-scrollbar px-6 pt-2 pb-6">{listBody}</div>
               </>
             ) : (
               <>
-                <div className="flex-shrink-0 pb-2 border-b border-[rgba(255,255,255,0.05)]">{controls}</div>
-                <div ref={listRef} className="flex-1 min-h-0 overflow-y-auto styled-scrollbar px-3 pb-3">{listBody}</div>
+                <div className="flex-shrink-0 pb-3 border-b border-[var(--border-secondary)]">{controls}</div>
+                <div ref={listRef} className="flex-1 min-h-0 overflow-y-auto styled-scrollbar px-3.5 pt-3 pb-3.5">{listBody}</div>
               </>
             )}
           </motion.div>
@@ -1217,10 +1221,10 @@ export default function LiveAlerts({ data, onLocate, onWatchFeed, onRefresh, pin
 
 function EmptyState({ text, onClear, onRetry }: { text: string; onClear?: () => void; onRetry?: () => void }) {
   return (
-    <div className="py-6 text-center">
-      <div className="text-[11px] font-mono text-[var(--text-muted)]">{text}</div>
-      {onClear && <button onClick={onClear} className="mt-2 text-[10px] font-mono text-[var(--cyan-primary)] hover:underline">CLEAR FILTERS</button>}
-      {onRetry && <button onClick={onRetry} className="mt-2 text-[10px] font-mono text-[var(--cyan-primary)] hover:underline">TRY AGAIN</button>}
+    <div className="py-8 text-center">
+      <div className="text-[12.5px] text-[var(--text-muted)]">{text}</div>
+      {onClear && <button onClick={onClear} className="mt-2.5 text-[12px] font-medium text-[var(--cyan-primary)] hover:underline">Clear filters</button>}
+      {onRetry && <button onClick={onRetry} className="mt-2.5 text-[12px] font-medium text-[var(--cyan-primary)] hover:underline">Try again</button>}
     </div>
   );
 }
